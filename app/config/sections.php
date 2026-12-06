@@ -22,6 +22,11 @@ $buttons = ['key' => 'buttons', 'label' => 'Buttons', 'type' => 'repeater', 'min
 $head = [$eyebrow, $title, $intro];
 
 $types = [
+    'slider' => [
+        'label' => 'Hero image slider', 'icon' => 'image', 'thumb' => 'slider', 'admin_link' => 'slider',
+        'desc' => 'The full-width banner slider. Slides, timing and links are managed in Home Slider.',
+        'fields' => [],
+    ],
     'page_header' => [
         'label' => 'Page hero', 'icon' => 'layout-dashboard', 'thumb' => 'header', 'h1' => 'title',
         'desc' => 'Breadcrumb, the page H1, a short lead and an optional image on the right.',
@@ -34,7 +39,7 @@ $types = [
         ],
     ],
     'intro' => [
-        'label' => 'Welcome intro + quick inquiry', 'icon' => 'house', 'thumb' => 'split-form', 'h1' => 'title', 'phase' => 5,
+        'label' => 'Welcome intro + quick inquiry', 'icon' => 'house', 'thumb' => 'split-form', 'h1' => 'title',
         'desc' => 'Home page H1 with lead, buttons, trust points and the quick inquiry card.',
         'fields' => [
             $eyebrow,
@@ -155,32 +160,32 @@ $types = [
         ],
     ],
     'logos' => [
-        'label' => 'University logo strip', 'icon' => 'building-2', 'thumb' => 'logos', 'phase' => 5,
+        'label' => 'University logo strip', 'icon' => 'building-2', 'thumb' => 'logos',
         'desc' => 'A slow marquee of university logos, each linking to its page.',
         'fields' => [$eyebrow],
     ],
     'levels' => [
-        'label' => 'Study levels', 'icon' => 'layers', 'thumb' => 'cards6', 'phase' => 5,
+        'label' => 'Study levels', 'icon' => 'layers', 'thumb' => 'cards6',
         'desc' => 'The study level cards. Edit the levels themselves under Study Levels.',
         'fields' => [...$head, $foot, $button],
     ],
     'fields' => [
-        'label' => 'Fields of study', 'icon' => 'compass', 'thumb' => 'tiles', 'phase' => 5,
+        'label' => 'Fields of study', 'icon' => 'compass', 'thumb' => 'tiles',
         'desc' => 'Image tiles for each field of study.',
         'fields' => [...$head, ['key' => 'cta_text', 'label' => 'Line above the button', 'type' => 'text', 'rule' => 'footnote'], $button],
     ],
     'process_preview' => [
-        'label' => 'Process preview', 'icon' => 'route', 'thumb' => 'steps', 'phase' => 5,
+        'label' => 'Process preview', 'icon' => 'route', 'thumb' => 'steps',
         'desc' => 'The compact 11-dot journey line linking to the full process page.',
         'fields' => [...$head, $button],
     ],
     'universities_featured' => [
-        'label' => 'Featured universities', 'icon' => 'graduation-cap', 'thumb' => 'cards', 'phase' => 5,
+        'label' => 'Featured universities', 'icon' => 'graduation-cap', 'thumb' => 'cards',
         'desc' => 'University cards marked “featured”, in their featured order.',
         'fields' => [...$head, ['key' => 'count', 'label' => 'How many', 'type' => 'select', 'options' => ['3' => '3', '6' => '6', '9' => '9'], 'default' => '6'], $button],
     ],
     'support' => [
-        'label' => 'Support grid', 'icon' => 'hand-helping', 'thumb' => 'split-list', 'phase' => 5,
+        'label' => 'Support grid', 'icon' => 'hand-helping', 'thumb' => 'split-list',
         'desc' => 'An image with a two-column list of support items.',
         'fields' => [
             ...$head,
@@ -195,7 +200,7 @@ $types = [
         ],
     ],
     'extra_support' => [
-        'label' => 'Link cards', 'icon' => 'heart-handshake', 'thumb' => 'cards4', 'phase' => 5,
+        'label' => 'Link cards', 'icon' => 'heart-handshake', 'thumb' => 'cards4',
         'desc' => 'Cards with an icon, text and a link (e.g. Extra support → service pages).',
         'fields' => [
             ...$head,
@@ -209,7 +214,7 @@ $types = [
         ],
     ],
     'mosaic' => [
-        'label' => 'Image mosaic', 'icon' => 'blocks', 'thumb' => 'mosaic', 'phase' => 5,
+        'label' => 'Image mosaic', 'icon' => 'blocks', 'thumb' => 'mosaic',
         'desc' => 'Three or four photos in a mosaic beside a title and bullet points.',
         'fields' => [
             $eyebrow, $title,
@@ -230,7 +235,7 @@ $types = [
         ],
     ],
     'testimonials' => [
-        'label' => 'Testimonials', 'icon' => 'quote', 'thumb' => 'cards', 'phase' => 8,
+        'label' => 'Testimonials', 'icon' => 'quote', 'thumb' => 'cards',
         'desc' => 'Real student quotes. Stays hidden until at least 3 approved testimonials exist.',
         'fields' => [$eyebrow, $title],
     ],
@@ -262,8 +267,8 @@ return [
     // Which section types each page template may use (PLAN 10.4 "only types allowed for that template").
     'templates' => [
         'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'contact_form', 'map']))],
-        'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro']))],
-        'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['intro']))],
+        'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
+        'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
         'contact'          => ['label' => 'Contact', 'types' => [...$content, 'map', 'contact_form', 'team']],
         'process'          => ['label' => 'Our process', 'types' => [...$content, 'process_preview']],
         'legal'            => ['label' => 'Legal page', 'types' => ['page_header', 'rich_text']],

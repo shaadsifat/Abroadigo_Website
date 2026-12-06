@@ -171,6 +171,29 @@
   $$('[data-dialog]').forEach((b) => b.addEventListener('click', () => doc.getElementById(b.dataset.dialog)?.showModal()));
   $$('dialog.modal').forEach((d) => d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }));
 
+  /* ---------- Page modules: <el data-js="/assets/js/x.js"> → import(x).default(el) ---------- */
+  $$('[data-js]').forEach((el) => {
+    import(el.dataset.js).then((m) => m.default(el)).catch(() => {});
+  });
+
+  /* ---------- Process preview: fill the dot line once it scrolls into view ---------- */
+  const pps = $$('[data-pp]');
+  if (pps.length) {
+    if ('IntersectionObserver' in window && !reduced) {
+      const pio = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); pio.unobserve(e.target); }
+      }), { threshold: 0.45 });
+      pps.forEach((el) => pio.observe(el));
+    } else pps.forEach((el) => el.classList.add('in-view'));
+  }
+
+  /* ---------- Popup: loaded only when the page has one ---------- */
+  const pop = doc.getElementById('popup-tpl');
+  if (pop) {
+    const go = () => import(pop.dataset.js).then((m) => m.default(pop)).catch(() => {});
+    'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200);
+  }
+
   /* ---------- Graduation-cap cursor: desktop, fine pointer, motion allowed ---------- */
   const src = root.dataset.cursor;
   if (src && !reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {

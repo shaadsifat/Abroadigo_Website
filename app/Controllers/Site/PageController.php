@@ -60,8 +60,15 @@ final class PageController extends Controller
             'previewNote' => $preview ? 'Preview with your unsaved changes — visitors do not see this yet.' : null,
             'hideCta' => $page['template'] === 'contact',
         ];
+        // Thank-you page after a form: "Continue on WhatsApp" with the visitor's details (PLAN 8.1). Private.
+        $leadWa = $page['template'] === 'thank-you' ? \App\Core\Session::get('lead_wa') : null;
+        if (is_string($leadWa) && $leadWa !== '') {
+            $data['leadWa'] = $leadWa;
+            $data['leadName'] = (string) \App\Core\Session::get('lead_name', '');
+            $data['robots'] = 'noindex, nofollow';
+        }
         $html = View::render('site/pages/page', array_filter($data, static fn ($v) => $v !== null));
         // Previews are private and never cached.
-        return Response::html($html, 200, $preview ? Response::CACHE_PRIVATE : Response::CACHE_PUBLIC);
+        return Response::html($html, 200, $preview || isset($data['leadWa']) ? Response::CACHE_PRIVATE : Response::CACHE_PUBLIC);
     }
 }

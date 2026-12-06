@@ -294,3 +294,11 @@ function og_image_url(?int $mediaId): ?string
     }
     return rtrim((string) setting('general.base_url', config('app.url')), '/') . $pic['base'] . '-' . end($pic['widths']) . '.' . end($pic['formats']);
 }
+
+/** Eyebrow text: "01 / Why Malaysia" → red number + label (PLAN 4.2 eyebrow style). */
+function eyebrow_html(string $text): string
+{
+    return preg_match('~^(\d{1,2})\s*/\s*(.+)$~u', $text, $m)
+        ? '<span class="eyebrow__num">' . e($m[1]) . '</span>' . e($m[2])
+        : e($text);
+}

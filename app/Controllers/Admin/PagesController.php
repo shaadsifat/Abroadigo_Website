@@ -62,7 +62,7 @@ final class PagesController extends Controller
         return $this->admin('page-edit', [
             'page' => $page, 'state' => $state, 'lastEdit' => $editor,
             'types' => Sections::types(), 'allowed' => Sections::allowed($state['page']['template']),
-            'templates' => Sections::templates(), 'links' => $this->linkTargets(),
+            'templates' => Sections::templates(), 'links' => Sections::linkTargets(),
             'revisionCount' => (int) DB::value("SELECT COUNT(*) FROM revisions WHERE entity_type = 'page' AND entity_id = ?", [(int) $id]),
             'minWords' => Sections::config()['min_words'],
         ]);
@@ -198,27 +198,5 @@ final class PagesController extends Controller
         });
         ActivityLog::log('delete', 'page', (int) $id, "Deleted page “{$page['title']}”");
         return $this->back(admin_url('pages'), 'success', "“{$page['title']}” was deleted.");
-    }
-
-    /** Internal link targets for the link picker, grouped. */
-    private function linkTargets(): array
-    {
-        $groups = ['Pages' => []];
-        foreach (DB::all('SELECT id, slug, title FROM pages ORDER BY slug = \'\' DESC, title') as $p) {
-            $groups['Pages']['page:' . $p['id']] = $p['title'] . '  (/' . $p['slug'] . ')';
-        }
-        foreach (SiteData::universities() as $u) {
-            $groups['Universities']['path:/universities/' . $u['slug']] = $u['name'];
-        }
-        foreach (SiteData::levels() as $l) {
-            $groups['Study levels']['path:/study-levels/' . $l['slug']] = $l['name'] ?? $l['title'] ?? $l['slug'];
-        }
-        foreach (SiteData::fields() as $f) {
-            $groups['Fields of study']['path:/fields-of-study/' . $f['slug']] = $f['name'] ?? $f['title'] ?? $f['slug'];
-        }
-        foreach (SiteData::services() as $s) {
-            $groups['Services']['path:/services/' . $s['slug']] = $s['title'] ?? $s['slug'];
-        }
-        return $groups;
     }
 }

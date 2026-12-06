@@ -9,7 +9,11 @@ use App\Controllers\Admin\PlaceholderController;
 use App\Controllers\Admin\SettingsController;
 use App\Controllers\Admin\MediaController;
 use App\Controllers\Admin\PagesController;
+use App\Controllers\Admin\SliderController;
+use App\Controllers\Admin\PopupsController;
 use App\Controllers\Site\PageController;
+use App\Controllers\Site\LeadController;
+use App\Controllers\Site\PopupController;
 use App\Controllers\Admin\SystemController;
 use App\Controllers\Site\HomeController;
 use App\Controllers\Site\StyleGuideController;
@@ -64,6 +68,19 @@ return static function (Router $r): void {
                 $r->post('pages/{id}/revisions/{rev}/restore', [PagesController::class, 'restore']);
                 $r->post('pages/{id}/duplicate', [PagesController::class, 'duplicate']);
                 $r->post('pages/{id}/delete', [PagesController::class, 'delete']);
+
+                // Home slider (PLAN 19.1) + popups (PLAN 19.2)
+                $r->get('slider', [SliderController::class, 'index']);
+                $r->post('slider/save', [SliderController::class, 'save']);
+                $r->post('slider/reorder', [SliderController::class, 'reorder']);
+                $r->post('slider/settings', [SliderController::class, 'settings']);
+                $r->post('slider/{id}/delete', [SliderController::class, 'delete']);
+                $r->get('popups', [PopupsController::class, 'index']);
+                $r->get('popups/new', [PopupsController::class, 'edit']);
+                $r->get('popups/{id}', [PopupsController::class, 'edit']);
+                $r->post('popups/save', [PopupsController::class, 'save']);
+                $r->post('popups/{id}/toggle', [PopupsController::class, 'toggle']);
+                $r->post('popups/{id}/delete', [PopupsController::class, 'delete']);
             });
 
             // Screens that arrive in later build phases (PLAN 23).
@@ -74,6 +91,11 @@ return static function (Router $r): void {
     // ---------------------------------------------------------------- Public site
     $r->get('/', [HomeController::class, 'index']);
     $r->get('/style-guide', [StyleGuideController::class, 'index']);
+    // Forms + small public APIs (no session, no cookies).
+    $r->post('/inquiry', [LeadController::class, 'submit']);
+    $r->get('/api/form-token', [LeadController::class, 'token']);
+    $r->post('/api/slide-click', [LeadController::class, 'slideClick']);
+    $r->post('/api/popup-event', [PopupController::class, 'event']);
     // Pages built with the section builder (must stay last: catches /{slug}).
     $r->get('/{slug}', [PageController::class, 'show']);
 };

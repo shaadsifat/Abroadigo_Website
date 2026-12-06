@@ -18,6 +18,9 @@ $sources = [
     'admin/js/media.js',
     'admin/js/page-editor.js',
     'admin/js/pages.js',
+    'admin/js/link-picker.js',
+    'admin/js/slider-admin.js',
+    'admin/js/popups-admin.js',
     'icons/sprite.svg',
     // Public site assets are added here in Phase 2.
 ];

@@ -8,7 +8,7 @@ $side = $d['side_title'] !== '' || $d['side_text'] !== '';
   <div class="container">
     <div class="checklist card<?= $side ? ' checklist--side' : '' ?>" data-reveal>
       <div class="checklist__main">
-        <?php if ($d['eyebrow'] !== ''): ?><p class="eyebrow"><?= e($d['eyebrow']) ?></p><?php endif; ?>
+        <?php if ($d['eyebrow'] !== ''): ?><p class="eyebrow"><?= eyebrow_html($d['eyebrow']) ?></p><?php endif; ?>
         <?php if ($d['title'] !== ''): ?><h2><?= e($d['title']) ?></h2><?php endif; ?>
         <ul class="ticks">
           <?php foreach ($items as $it): ?><li><span class="ticks__icon"><?= icon('check') ?></span><?= e($it['text']) ?></li><?php endforeach; ?>

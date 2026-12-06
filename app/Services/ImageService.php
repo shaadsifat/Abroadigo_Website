@@ -284,8 +284,8 @@ final class ImageService
 
         // Only widths up to the source; if the source is smaller than every width, keep its own width.
         $use = array_values(array_filter($widths, static fn ($w) => $w <= $w0));
-        if (!$use) {
-            $use = [$w0];
+        if (!$use || ($cropKey !== 'free' && max($use) < $w0 && $w0 < max($widths))) {
+            $use[] = $w0; // small source: keep its full width as the largest file (still no upscaling)
         }
 
         $old = DB::all('SELECT path FROM media_variants WHERE media_id = ? AND crop_key = ?', [$id, $cropKey]);

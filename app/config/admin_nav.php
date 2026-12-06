@@ -26,8 +26,10 @@ return [
         'items' => [
             ['key' => 'pages', 'label' => 'Pages', 'icon' => 'files', 'path' => 'pages', 'roles' => $content,
                 'help' => 'Edit every page with the section builder: add, reorder, hide and duplicate sections.'],
-            ['key' => 'slider', 'label' => 'Home Slider', 'icon' => 'image', 'path' => 'soon/slider', 'roles' => $content, 'phase' => 5,
+            ['key' => 'slider', 'label' => 'Home Slider', 'icon' => 'image', 'path' => 'slider', 'roles' => $content,
                 'help' => 'The full-width image slider at the top of the home page.'],
+            ['key' => 'popups', 'label' => 'Popups', 'icon' => 'sparkle', 'path' => 'popups', 'roles' => $content,
+                'help' => 'A square image popup with one link — for intakes, events and offers.'],
             ['key' => 'universities', 'label' => 'Universities', 'icon' => 'building-2', 'path' => 'soon/universities', 'roles' => $content, 'phase' => 6,
                 'help' => 'All 15 universities, each with its own landing page.'],
             ['key' => 'levels', 'label' => 'Study Levels', 'icon' => 'layers', 'path' => 'soon/levels', 'roles' => $content, 'phase' => 6,

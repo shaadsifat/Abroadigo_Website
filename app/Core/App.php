@@ -32,7 +32,7 @@ final class App
 
         // 2. Sessions only where needed, so public pages stay cookie-free and cacheable.
         $sessionCookie = isset($request->cookies[(string) config('session.name', 'abroadigo_sess')]);
-        if ($isAdmin || $request->method === 'POST' || $sessionCookie) {
+        if ($isAdmin || ($request->method === 'POST' && !str_starts_with($request->path, '/api/')) || $sessionCookie) {
             Session::start($request->isSecure());
         }
 

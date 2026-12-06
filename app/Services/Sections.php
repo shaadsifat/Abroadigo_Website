@@ -212,6 +212,36 @@ final class Sections
         return $out;
     }
 
+    /** Public wrapper: validate a link-picker value (used by Home Slider and Popups). Returns [link, error|null]. */
+    public static function validLink(mixed $raw): array
+    {
+        $errors = [];
+        $l = self::cleanLink($raw, 'link', $errors);
+        return [$l, $errors['link'] ?? null];
+    }
+
+    /** Internal link targets for the link picker, grouped. */
+    public static function linkTargets(): array
+    {
+        $groups = ['Pages' => []];
+        foreach (DB::all('SELECT id, slug, title FROM pages ORDER BY slug = \'\' DESC, title') as $p) {
+            $groups['Pages']['page:' . $p['id']] = $p['title'] . '  (/' . $p['slug'] . ')';
+        }
+        foreach (SiteData::universities() as $u) {
+            $groups['Universities']['path:/universities/' . $u['slug']] = $u['name'];
+        }
+        foreach (SiteData::levels() as $l) {
+            $groups['Study levels']['path:/study-levels/' . $l['slug']] = $l['name'] ?? $l['title'] ?? $l['slug'];
+        }
+        foreach (SiteData::fields() as $f) {
+            $groups['Fields of study']['path:/fields-of-study/' . $f['slug']] = $f['name'] ?? $f['title'] ?? $f['slug'];
+        }
+        foreach (SiteData::services() as $s) {
+            $groups['Services']['path:/services/' . $s['slug']] = $s['title'] ?? $s['slug'];
+        }
+        return $groups;
+    }
+
     private static function cleanLink(mixed $raw, string $path, array &$errors): array
     {
         $l = is_array($raw) ? $raw : [];

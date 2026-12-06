@@ -109,6 +109,14 @@ return [
             ['key' => 'footer_disclaimer', 'label' => 'Footer disclaimer', 'type' => 'textarea', 'rule' => 'long_text'],
         ],
     ],
+    'popups' => [
+        'label' => 'Popups', 'icon' => 'sparkle',
+        'intro' => 'Pages where a popup never appears, whatever its own rules say. Manage the popups themselves under Popups.',
+        'fields' => [
+            ['key' => 'excluded', 'label' => 'Never show popups on', 'type' => 'textarea',
+             'help' => 'One page address per line, e.g. /contact. Sub-pages are included (/blog also covers /blog/any-post). The 404 page never shows popups.'],
+        ],
+    ],
     'maintenance' => [
         'label' => 'Maintenance', 'icon' => 'triangle-alert',
         'intro' => 'Temporarily close the public site. Signed-in admins still see everything.',

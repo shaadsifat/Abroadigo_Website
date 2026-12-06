@@ -6,6 +6,11 @@ $box = static fn ($x, $y, $w, $h, $c = '#EDF2F8', $r = 4) => "<rect x=\"$x\" y=\
 $head = $line(12, 10, 22, $R, 3) . $line(12, 17, 58, $N, 6);
 $out = '';
 switch ($kind) {
+    case 'slider':
+        $out = $box(0, 6, 184, 58, '#C9D4E3', 0) . "<path d=\"M0 50 L50 30 L90 46 L130 22 L184 44 L184 64 L0 64Z\" fill=\"#AFC0D6\"/>"
+            . "<circle cx=\"14\" cy=\"35\" r=\"6\" fill=\"#fff\"/><circle cx=\"170\" cy=\"35\" r=\"6\" fill=\"#fff\"/>"
+            . "<circle cx=\"84\" cy=\"71\" r=\"2.5\" fill=\"$R\"/><circle cx=\"92\" cy=\"71\" r=\"2.5\" fill=\"$L\"/><circle cx=\"100\" cy=\"71\" r=\"2.5\" fill=\"$L\"/>";
+        break;
     case 'header':
         $out = $line(12, 12, 30, $L, 3) . $line(12, 22, 70, $N, 8) . $line(12, 36, 86) . $line(12, 44, 64) . $box(12, 54, 30, 9, $R, 5) . $box(112, 12, 60, 52, $S, 6);
         break;

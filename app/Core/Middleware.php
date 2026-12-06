@@ -37,7 +37,7 @@ final class Middleware
             return null;
         }
         if ($request->isAjax()) {
-            return Response::json(['ok' => false, 'message' => 'Your session expired. Please reload the page.'], 419);
+            return Response::json(['ok' => false, 'message' => 'Your session expired. Please reload the page.'], 403);
         }
         Session::flash('error', 'Your session expired. Please try again.');
         return Response::redirect($request->server['HTTP_REFERER'] ?? admin_url());

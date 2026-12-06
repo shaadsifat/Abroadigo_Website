@@ -56,5 +56,6 @@ $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => (string) setting('contact.address', ''), 'addressLocality' => 'Khulna', 'addressCountry' => 'BD'],
     'sameAs' => array_column(\App\Services\SiteData::social(), 'url'),
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+<?php if (empty($code) && empty($noPopup) && empty($previewNote)): ?><?= $this->partial('site/partials/popup') ?><?php endif; ?>
 </body>
 </html>

@@ -27,6 +27,7 @@ $palette = [];
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="csrf-token" content="<?= e(Csrf::token()) ?>">
+<meta name="admin-base" content="<?= e(admin_url()) ?>">
 <meta name="theme-color" content="#ffffff">
 <title><?= e($title) ?> · Abroadigo Admin</title>
 <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32">

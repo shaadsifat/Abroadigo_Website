@@ -280,3 +280,17 @@ function media_picture(?int $mediaId, string $slotOrCrop = 'free', array $opts =
     $opts['sizes'] ??= $slots[$slotOrCrop]['sizes'] ?? '100vw';
     return picture($data, $opts);
 }
+
+/** Absolute URL of a social share image (og_image crop, JPG). Falls back to Settings → SEO default. */
+function og_image_url(?int $mediaId): ?string
+{
+    $mediaId = $mediaId ?: (int) setting('seo.og_default_image', 0);
+    if (!$mediaId) {
+        return null;
+    }
+    $pic = \App\Services\ImageService::picture($mediaId, 'og_image');
+    if (!$pic) {
+        return null;
+    }
+    return rtrim((string) setting('general.base_url', config('app.url')), '/') . $pic['base'] . '-' . end($pic['widths']) . '.' . end($pic['formats']);
+}

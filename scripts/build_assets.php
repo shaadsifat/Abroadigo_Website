@@ -16,6 +16,8 @@ $sources = [
     'admin/css/admin.css',
     'admin/js/admin.js',
     'admin/js/media.js',
+    'admin/js/page-editor.js',
+    'admin/js/pages.js',
     'icons/sprite.svg',
     // Public site assets are added here in Phase 2.
 ];

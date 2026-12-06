@@ -24,7 +24,7 @@ return [
     [
         'title' => 'Content',
         'items' => [
-            ['key' => 'pages', 'label' => 'Pages', 'icon' => 'files', 'path' => 'soon/pages', 'roles' => $content, 'phase' => 4,
+            ['key' => 'pages', 'label' => 'Pages', 'icon' => 'files', 'path' => 'pages', 'roles' => $content,
                 'help' => 'Edit every page with the section builder: add, reorder, hide and duplicate sections.'],
             ['key' => 'slider', 'label' => 'Home Slider', 'icon' => 'image', 'path' => 'soon/slider', 'roles' => $content, 'phase' => 5,
                 'help' => 'The full-width image slider at the top of the home page.'],

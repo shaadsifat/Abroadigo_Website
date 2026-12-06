@@ -8,6 +8,8 @@ use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\PlaceholderController;
 use App\Controllers\Admin\SettingsController;
 use App\Controllers\Admin\MediaController;
+use App\Controllers\Admin\PagesController;
+use App\Controllers\Site\PageController;
 use App\Controllers\Admin\SystemController;
 use App\Controllers\Site\HomeController;
 use App\Controllers\Site\StyleGuideController;
@@ -50,6 +52,18 @@ return static function (Router $r): void {
                 $r->post('media/{id}/crop', [MediaController::class, 'crop']);
                 $r->post('media/{id}/replace', [MediaController::class, 'replace']);
                 $r->post('media/{id}/delete', [MediaController::class, 'delete']);
+
+                // Pages + section builder (PLAN 10.4)
+                $r->get('pages', [PagesController::class, 'index']);
+                $r->post('pages', [PagesController::class, 'create']);
+                $r->get('pages/{id}', [PagesController::class, 'edit']);
+                $r->post('pages/{id}/save', [PagesController::class, 'save']);
+                $r->post('pages/{id}/preview', [PagesController::class, 'preview']);
+                $r->post('pages/{id}/cards', [PagesController::class, 'cards']);
+                $r->get('pages/{id}/revisions', [PagesController::class, 'revisions']);
+                $r->post('pages/{id}/revisions/{rev}/restore', [PagesController::class, 'restore']);
+                $r->post('pages/{id}/duplicate', [PagesController::class, 'duplicate']);
+                $r->post('pages/{id}/delete', [PagesController::class, 'delete']);
             });
 
             // Screens that arrive in later build phases (PLAN 23).
@@ -60,4 +74,6 @@ return static function (Router $r): void {
     // ---------------------------------------------------------------- Public site
     $r->get('/', [HomeController::class, 'index']);
     $r->get('/style-guide', [StyleGuideController::class, 'index']);
+    // Pages built with the section builder (must stay last: catches /{slug}).
+    $r->get('/{slug}', [PageController::class, 'show']);
 };

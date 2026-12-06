@@ -24,7 +24,7 @@ $maxMb = (int) config('media.max_upload_mb', 10);
 $widthsText = count($slot['widths']) === 1 ? 'width ' . (int) $slot['widths'][0] . ' px' : 'widths ' . (int) $slot['widths'][0] . '–' . (int) end($slot['widths']) . ' px';
 $tipId = $id . '-tip';
 ?>
-<div class="field<?= $error ? ' has-error' : '' ?>">
+<div class="field<?= $error ? ' has-error' : '' ?><?= !empty($wrapClass) ? ' ' . e($wrapClass) : '' ?>"<?= $wrapAttrs ?? '' ?>>
   <div class="field__labelrow">
     <span class="field__label" id="<?= e($id) ?>-label"><?= e($field['label']) ?></span>
     <span class="tip" data-tip-wrap>
@@ -39,7 +39,7 @@ $tipId = $id . '-tip';
     </span>
   </div>
   <div class="if" data-image-field data-slot="<?= e($field['slot']) ?>" role="group" aria-labelledby="<?= e($id) ?>-label">
-    <input type="hidden" name="<?= e($name) ?>" value="<?= $mediaId ?: '' ?>">
+    <input type="hidden"<?= $name !== '' ? ' name="' . e($name) . '"' : '' ?> data-v value="<?= $mediaId ?: '' ?>">
     <div class="if__preview<?= $preview ? '' : ' is-empty' ?>" style="aspect-ratio:<?= $slot['ratio'] ? (int) $slot['ratio'][0] . ' / ' . (int) $slot['ratio'][1] : '16 / 9' ?>">
       <?php if ($preview): ?><img src="<?= e($preview['src']) ?>" alt="<?= e($preview['alt']) ?>"><?php else: ?><?= icon('image') ?><?php endif; ?>
     </div>

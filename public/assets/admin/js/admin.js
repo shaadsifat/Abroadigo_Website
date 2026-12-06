@@ -240,6 +240,7 @@
       .html(chars + ' / ' + d.max + ' chars · ' + words + ' word' + (words === 1 ? '' : 's') + (note ? ' <span class="counter__note">· ' + note + '</span>' : ''));
   }
   $doc.on('input', '[data-counter]', function () { updateCounter(this); });
+  window.AdmCounter = updateCounter;
   $(function () { $('[data-counter]').each(function () { updateCounter(this); }); });
 
   /* ---------------------------------------------------------------- Unsaved-changes guard */

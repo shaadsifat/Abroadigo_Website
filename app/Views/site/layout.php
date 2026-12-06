@@ -8,7 +8,9 @@ use App\Core\Response;
 
 $siteName = (string) setting('general.site_name', 'Abroadigo Education');
 $title ??= $siteName;
-$fullTitle = $title === $siteName ? $siteName . ' — Study in Malaysia from Bangladesh' : $title . ' | ' . $siteName;
+$fullTitle = !empty($metaTitle) ? $metaTitle : ($title === $siteName ? $siteName . ' — Study in Malaysia from Bangladesh' : $title . ' | ' . $siteName);
+$robots ??= !empty($noindex) ? 'noindex, follow' : null;
+$ogImage ??= og_image_url(null);
 $description ??= (string) setting('seo.default_description', '');
 $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/') . current_path();
 ?><!DOCTYPE html>
@@ -18,12 +20,14 @@ $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($fullTitle) ?></title>
 <?php if ($description !== ''): ?><meta name="description" content="<?= e($description) ?>"><?php endif; ?>
-<?php if (!empty($noindex)): ?><meta name="robots" content="noindex, follow"><?php else: ?><link rel="canonical" href="<?= e($canonical) ?>"><?php endif; ?>
+<?php if ($robots): ?><meta name="robots" content="<?= e($robots) ?>"><?php endif; ?>
+<?php if (!$robots || !str_starts_with($robots, 'noindex')): ?><link rel="canonical" href="<?= e($canonical) ?>"><?php endif; ?>
 <meta name="theme-color" content="#093561">
 <meta property="og:site_name" content="<?= e($siteName) ?>">
 <meta property="og:type" content="website">
-<meta property="og:title" content="<?= e($title) ?>">
-<?php if ($description !== ''): ?><meta property="og:description" content="<?= e($description) ?>"><?php endif; ?>
+<meta property="og:title" content="<?= e(!empty($ogTitle) ? $ogTitle : $title) ?>">
+<?php if (!empty($ogDescription) || $description !== ''): ?><meta property="og:description" content="<?= e(!empty($ogDescription) ? $ogDescription : $description) ?>"><?php endif; ?>
+<?php if ($ogImage): ?><meta property="og:image" content="<?= e($ogImage) ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><?php endif; ?>
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -34,6 +38,7 @@ $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/
 <?= $this->block('head') ?>
 </head>
 <body class="<?= e($bodyClass ?? '') ?>">
+<?php if (!empty($previewNote)): ?><div class="preview-ribbon" role="status"><?= icon('eye') ?><?= e($previewNote) ?></div><?php endif; ?>
 <a class="skip-link" href="#main">Skip to content</a>
 <?= $this->partial('site/partials/header') ?>
 <main id="main" tabindex="-1">

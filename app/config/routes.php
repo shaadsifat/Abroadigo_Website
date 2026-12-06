@@ -9,6 +9,7 @@ use App\Controllers\Admin\PlaceholderController;
 use App\Controllers\Admin\SettingsController;
 use App\Controllers\Admin\SystemController;
 use App\Controllers\Site\HomeController;
+use App\Controllers\Site\StyleGuideController;
 use App\Core\Router;
 
 return static function (Router $r): void {
@@ -43,4 +44,5 @@ return static function (Router $r): void {
 
     // ---------------------------------------------------------------- Public site
     $r->get('/', [HomeController::class, 'index']);
+    $r->get('/style-guide', [StyleGuideController::class, 'index']);
 };

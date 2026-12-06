@@ -13,6 +13,6 @@ final class HomeController extends Controller
     /** Phase 1: a branded holding page. The real home page arrives in Phase 5. */
     public function index(Request $request): Response
     {
-        return $this->page('pages/holding');
+        return $this->page('pages/home-holding', ['unis' => \App\Services\SiteData::universities()]);
     }
 }

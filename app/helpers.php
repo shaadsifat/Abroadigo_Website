@@ -139,3 +139,123 @@ function is_cli(): bool
 {
     return PHP_SAPI === 'cli';
 }
+
+/**
+ * Responsive <picture> (PLAN 12.5). $img describes one generated image set:
+ *   base     '/media/2026/12/a1b2-16x9'  → files are {base}-{w}.{avif|webp}
+ *   widths   [400, 640, 960, 1600]        width/height  intrinsic size of the largest crop
+ *   alt      string ('' = decorative)     formats       ['avif','webp']
+ *   color    '#C9D6E3' dominant colour    lqip          'data:image/webp;base64,…'
+ *   focal    [0.5, 0.35] focal point       mobile        same shape (art direction < 768 px)
+ * $opts: sizes, class, priority (LCP image: eager + fetchpriority=high), img_class
+ */
+function picture(array $img, array $opts = []): string
+{
+    $formats = $img['formats'] ?? ['avif', 'webp'];
+    $widths = $img['widths'] ?? [];
+    sort($widths);
+    $sizes = $opts['sizes'] ?? '100vw';
+    $srcset = static fn (array $set, string $fmt): string => implode(', ', array_map(
+        static fn ($w) => e($set['base'] . '-' . $w . '.' . $fmt) . ' ' . $w . 'w',
+        $set['widths']
+    ));
+
+    $html = '<picture' . (!empty($opts['class']) ? ' class="' . e($opts['class']) . '"' : '') . '>';
+    if (!empty($img['mobile'])) {
+        $m = $img['mobile'];
+        sort($m['widths']);
+        foreach ($m['formats'] ?? $formats as $fmt) {
+            $html .= '<source media="(max-width: 767px)" type="image/' . $fmt . '" srcset="' . $srcset($m, $fmt) . '" sizes="100vw" width="' . (int) $m['width'] . '" height="' . (int) $m['height'] . '">';
+        }
+    }
+    foreach ($formats as $fmt) {
+        if ($fmt === end($formats) && count($formats) > 1) {
+            break; // last format is the <img> fallback
+        }
+        $html .= '<source type="image/' . $fmt . '" srcset="' . $srcset($img, $fmt) . '" sizes="' . e($sizes) . '">';
+    }
+    $fallback = end($formats);
+    $mid = $widths[(int) floor((count($widths) - 1) / 2)] ?? 0;
+
+    $style = [];
+    if (!empty($img['color'])) {
+        $style[] = 'background-color:' . $img['color'];
+    }
+    if (!empty($img['lqip'])) {
+        $style[] = 'background-image:url(' . $img['lqip'] . ');background-size:cover';
+    }
+    if (!empty($img['focal'])) {
+        $style[] = sprintf('object-position:%s%% %s%%', round($img['focal'][0] * 100, 1), round($img['focal'][1] * 100, 1));
+    }
+    $priority = !empty($opts['priority']);
+    $html .= '<img src="' . e($img['base'] . '-' . $mid . '.' . $fallback) . '"'
+        . ' srcset="' . $srcset($img, $fallback) . '" sizes="' . e($sizes) . '"'
+        . ' width="' . (int) $img['width'] . '" height="' . (int) $img['height'] . '"'
+        . ' alt="' . e($img['alt'] ?? '') . '"'
+        . ($priority ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"')
+        . ' decoding="async"'
+        . (!empty($opts['img_class']) ? ' class="' . e($opts['img_class']) . '"' : '')
+        . ($style ? ' style="' . e(implode(';', $style)) . '"' : '')
+        . '>';
+    return $html . '</picture>';
+}
+
+/** Public text: strips the "[DUMMY]" admin marker so it never shows on the site (PLAN 22.3). */
+function pt(?string $text): string
+{
+    return e(trim((string) preg_replace('/\[DUMMY[^\]]*\]\s*/i', '', (string) $text)));
+}
+
+/** Current request path, for active navigation states. */
+function current_path(): string
+{
+    return '/' . trim((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH), '/');
+}
+
+function is_current(string $url): bool
+{
+    $path = current_path();
+    $url = '/' . trim((string) parse_url($url, PHP_URL_PATH), '/');
+    return $url === '/' ? $path === '/' : ($path === $url || str_starts_with($path, $url . '/'));
+}
+
+/** Display + link pair for the WhatsApp number (never tel: — PLAN 8.3). */
+function wa_display(): string
+{
+    return (string) setting('contact.whatsapp_display', '+880 1345-992211');
+}
+
+/** Default WhatsApp message for a context: generic|university|service|level|notice. */
+function wa_msg(string $context = 'generic', array $vars = []): string
+{
+    $text = (string) setting('whatsapp.msg_' . $context, (string) setting('whatsapp.msg_generic', "Hi Abroadigo, I'd like free guidance about studying in Malaysia."));
+    foreach ($vars as $k => $v) {
+        $text = str_replace('{' . $k . '}', (string) $v, $text);
+    }
+    return $text;
+}
+
+/** Brand logo icon from the sprite (Simple Icons): whatsapp, facebook, instagram, youtube, tiktok, linkedin, x. */
+function brand_icon(string $name, string $class = 'icon icon--brand', ?string $label = null): string
+{
+    $aria = $label !== null ? 'role="img" aria-label="' . e($label) . '"' : 'aria-hidden="true"';
+    return '<svg class="' . e($class) . '" ' . $aria . ' focusable="false"><use href="' . e(asset('icons/sprite.svg')) . '#b-' . e($name) . '"></use></svg>';
+}
+
+/** The standard white "Chat on WhatsApp" button (PLAN 4.5 btn-whatsapp). */
+function wa_button(string $label = 'Chat on WhatsApp', ?string $message = null, string $extraClass = '', array $track = []): string
+{
+    $href = wa_link($message ?? wa_msg());
+    $attrs = '';
+    foreach ($track as $k => $v) {
+        $attrs .= ' data-' . e($k) . '="' . e($v) . '"';
+    }
+    return '<a class="btn btn-whatsapp ' . e($extraClass) . '" href="' . e($href) . '" target="_blank" rel="noopener" data-wa' . $attrs . '>'
+        . '<span class="wa-dot">' . brand_icon('whatsapp') . '</span>' . e($label) . '</a>';
+}
+
+/** Resolve an admin-entered link: "whatsapp" → wa.me link, otherwise the URL as given. */
+function resolve_link(string $url): string
+{
+    return strtolower(trim($url)) === 'whatsapp' ? wa_link(wa_msg()) : $url;
+}

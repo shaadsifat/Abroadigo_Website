@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers\Site;
+
+use App\Controllers\Controller;
+use App\Core\Request;
+use App\Core\Response;
+use App\Services\SiteData;
+
+/** Living style guide of every public component (PLAN 23 Phase 2). noindex. */
+final class StyleGuideController extends Controller
+{
+    public function index(Request $request): Response
+    {
+        return $this->page('pages/style-guide', [
+            'unis' => SiteData::universities(),
+            'levels' => SiteData::levels(),
+            'fields' => SiteData::fields(),
+            'services' => SiteData::services(),
+        ]);
+    }
+}

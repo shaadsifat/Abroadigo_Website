@@ -11,6 +11,10 @@ use App\Controllers\Admin\MediaController;
 use App\Controllers\Admin\PagesController;
 use App\Controllers\Admin\SliderController;
 use App\Controllers\Admin\PopupsController;
+use App\Controllers\Admin\UniversitiesController;
+use App\Controllers\Admin\LevelsController;
+use App\Controllers\Admin\FieldsController;
+use App\Controllers\Site\CollectionController;
 use App\Controllers\Site\PageController;
 use App\Controllers\Site\LeadController;
 use App\Controllers\Site\PopupController;
@@ -81,6 +85,28 @@ return static function (Router $r): void {
                 $r->post('popups/save', [PopupsController::class, 'save']);
                 $r->post('popups/{id}/toggle', [PopupsController::class, 'toggle']);
                 $r->post('popups/{id}/delete', [PopupsController::class, 'delete']);
+
+                // Universities, study levels, fields of study (PLAN 10.5)
+                $r->get('universities', [UniversitiesController::class, 'index']);
+                $r->get('universities/featured', [UniversitiesController::class, 'featured']);
+                $r->post('universities/featured', [UniversitiesController::class, 'featuredSave']);
+                $r->get('universities/{id}/programmes-csv', [UniversitiesController::class, 'programmesCsv']);
+                $r->post('universities/{id}/feature', [UniversitiesController::class, 'feature']);
+                foreach (['universities' => UniversitiesController::class, 'study-levels' => LevelsController::class, 'fields-of-study' => FieldsController::class] as $base => $ctl) {
+                    if ($base !== 'universities') {
+                        $r->get($base, [$ctl, 'index']);
+                    }
+                    $r->post("$base/new", [$ctl, 'create']);
+                    $r->post("$base/reorder", [$ctl, 'reorder']);
+                    $r->get("$base/{id}", [$ctl, 'edit']);
+                    $r->post("$base/{id}/save", [$ctl, 'save']);
+                    $r->post("$base/{id}/preview", [$ctl, 'preview']);
+                    $r->post("$base/{id}/panels", [$ctl, 'panels']);
+                    $r->get("$base/{id}/revisions", [$ctl, 'revisions']);
+                    $r->post("$base/{id}/revisions/{rev}/restore", [$ctl, 'restore']);
+                    $r->post("$base/{id}/toggle", [$ctl, 'toggle']);
+                    $r->post("$base/{id}/delete", [$ctl, 'delete']);
+                }
             });
 
             // Screens that arrive in later build phases (PLAN 23).
@@ -96,6 +122,10 @@ return static function (Router $r): void {
     $r->get('/api/form-token', [LeadController::class, 'token']);
     $r->post('/api/slide-click', [LeadController::class, 'slideClick']);
     $r->post('/api/popup-event', [PopupController::class, 'event']);
+    // Universities, study levels, fields of study (PLAN 6.5–6.8). Index pages are section-builder pages.
+    $r->get('/universities/{slug}', [CollectionController::class, 'university']);
+    $r->get('/study-levels/{slug}', [CollectionController::class, 'level']);
+    $r->get('/fields-of-study/{slug}', [CollectionController::class, 'field']);
     // Pages built with the section builder (must stay last: catches /{slug}).
     $r->get('/{slug}', [PageController::class, 'show']);
 };

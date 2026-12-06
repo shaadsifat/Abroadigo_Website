@@ -49,7 +49,7 @@ $help = $f['help'] ?? null;
 if ($type === 'image') {
     echo $this->partial('admin/partials/image-field', [
         'field' => ['label' => $f['label'], 'slot' => $f['slot'], 'help' => $help], 'name' => '', 'value' => $v, 'error' => null, 'id' => $id,
-        'wrapClass' => 'sf', 'wrapAttrs' => ' data-f="' . e($key) . '" data-ft="image"',
+        'wrapClass' => 'sf' . (!empty($f['half']) ? ' sf--half' : ''), 'wrapAttrs' => ' data-f="' . e($key) . '" data-ft="image"',
     ]);
     return;
 }
@@ -102,6 +102,20 @@ if ($type === 'repeater'):
 </div>
 <?php return; endif;
 
+// ---------------------------------------------------------------- checks (multi-select pills)
+if ($type === 'checks'):
+    $sel = array_map('strval', is_array($v) ? $v : []); ?>
+<fieldset class="field sf chk" data-f="<?= e($key) ?>" data-ft="checks">
+  <legend class="field__label"><?= e($f['label']) ?></legend>
+  <div class="chk__list">
+    <?php foreach ($f['options'] as $ov => $ol): $cid = $id . '-' . preg_replace('/[^a-z0-9]/i', '', (string) $ov); ?>
+      <label class="chk__item" for="<?= e($cid) ?>"><input type="checkbox" id="<?= e($cid) ?>" value="<?= e((string) $ov) ?>" data-chk<?= in_array((string) $ov, $sel, true) ? ' checked' : '' ?>><span><?= icon('check', 'icon chk__tick') ?><?= e($ol) ?></span></label>
+    <?php endforeach; ?>
+  </div>
+  <?php if ($help): ?><div class="field__foot"><p class="field__help"><?= e($help) ?></p></div><?php endif; ?>
+</fieldset>
+<?php return; endif;
+
 // ---------------------------------------------------------------- toggle
 if ($type === 'toggle'): ?>
 <div class="field field--switch sf" data-f="<?= e($key) ?>" data-ft="toggle">
@@ -112,7 +126,7 @@ if ($type === 'toggle'): ?>
   </label>
 </div>
 <?php return; endif; ?>
-<div class="field sf sf--<?= e($type) ?>" data-f="<?= e($key) ?>" data-ft="<?= e($type) ?>"<?= $req ? ' data-required' : '' ?>>
+<div class="field sf sf--<?= e($type) ?><?= !empty($f['half']) ? ' sf--half' : '' ?>" data-f="<?= e($key) ?>" data-ft="<?= e($type) ?>"<?= $req ? ' data-required' : '' ?>>
   <div class="field__labelrow">
     <?php if (in_array($type, ['text', 'textarea', 'select'], true)): ?>
       <label class="field__label" for="<?= e($id) ?>"><?= $label ?></label>
@@ -124,10 +138,10 @@ if ($type === 'toggle'): ?>
 
   <?php switch ($type):
     case 'text': ?>
-      <input class="input" type="text" id="<?= e($id) ?>" data-v value="<?= e((string) $v) ?>"<?= $counterAttrs($rule) ?><?= $rule ? ' aria-describedby="' . e($tipId) . '"' : '' ?>>
+      <input class="input<?= !empty($f['mono']) ? ' mono' : '' ?>" type="text" id="<?= e($id) ?>" data-v value="<?= e((string) $v) ?>"<?= !empty($f['inputmode']) ? ' inputmode="' . e($f['inputmode']) . '"' : '' ?><?= !empty($f['placeholder']) ? ' placeholder="' . e($f['placeholder']) . '"' : '' ?><?= $counterAttrs($rule) ?><?= $rule ? ' aria-describedby="' . e($tipId) . '"' : '' ?>>
       <?php break;
     case 'textarea': ?>
-      <textarea class="input" id="<?= e($id) ?>" data-v rows="3"<?= $counterAttrs($rule) ?><?= $rule ? ' aria-describedby="' . e($tipId) . '"' : '' ?>><?= e((string) $v) ?></textarea>
+      <textarea class="input" id="<?= e($id) ?>" data-v rows="<?= (int) ($f['rows'] ?? 3) ?>"<?= !empty($f['placeholder']) ? ' placeholder="' . e($f['placeholder']) . '"' : '' ?><?= $counterAttrs($rule) ?><?= $rule ? ' aria-describedby="' . e($tipId) . '"' : '' ?>><?= e((string) $v) ?></textarea>
       <?php break;
     case 'select': ?>
       <div class="select">

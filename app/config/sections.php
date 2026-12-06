@@ -184,6 +184,22 @@ $types = [
         'desc' => 'University cards marked “featured”, in their featured order.',
         'fields' => [...$head, ['key' => 'count', 'label' => 'How many', 'type' => 'select', 'options' => ['3' => '3', '6' => '6', '9' => '9'], 'default' => '6'], $button],
     ],
+    'universities_index' => [
+        'label' => 'Universities with filters', 'icon' => 'building-2', 'thumb' => 'cards',
+        'desc' => 'Every published university as cards, with instant search and filters by level, field and city. Edit the universities under Universities.',
+        'fields' => [
+            ['key' => 'footnote', 'label' => 'Disclaimer under the grid', 'type' => 'text', 'rule' => 'footnote'],
+            ['key' => 'compare', 'label' => 'Show “Add to compare” on cards', 'type' => 'toggle', 'default' => true],
+        ],
+    ],
+    'compare' => [
+        'label' => 'Compare universities', 'icon' => 'git-compare', 'thumb' => 'facts',
+        'desc' => 'Pick up to 3 universities and see their key facts side by side.',
+        'fields' => [
+            ['key' => 'empty_text', 'label' => 'Text before anything is picked', 'type' => 'textarea', 'rule' => 'section_intro'],
+            ['key' => 'footnote', 'label' => 'Disclaimer', 'type' => 'text', 'rule' => 'footnote'],
+        ],
+    ],
     'support' => [
         'label' => 'Support grid', 'icon' => 'hand-helping', 'thumb' => 'split-list',
         'desc' => 'An image with a two-column list of support items.',
@@ -266,14 +282,14 @@ return [
     'types' => $types,
     // Which section types each page template may use (PLAN 10.4 "only types allowed for that template").
     'templates' => [
-        'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'contact_form', 'map']))],
-        'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
+        'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'contact_form', 'map', 'universities_index', 'compare']))],
+        'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider', 'compare']))],
         'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
         'contact'          => ['label' => 'Contact', 'types' => [...$content, 'map', 'contact_form', 'team']],
         'process'          => ['label' => 'Our process', 'types' => [...$content, 'process_preview']],
         'legal'            => ['label' => 'Legal page', 'types' => ['page_header', 'rich_text']],
         'thank-you'        => ['label' => 'Thank-you page', 'types' => ['page_header', 'rich_text', 'cta']],
-        'index'            => ['label' => 'Listing page header', 'types' => ['page_header', 'rich_text', 'faq', 'cta']],
+        'index'            => ['label' => 'Listing page', 'types' => ['page_header', 'rich_text', 'faq', 'cta', 'universities_index', 'levels', 'fields', 'compare', 'features']],
     ],
     // Recommended words of visible text per template (SEO checklist "word count").
     'min_words' => ['home' => 500, 'legal' => 400, 'thank-you' => 40, 'index' => 80, 'default' => 300],

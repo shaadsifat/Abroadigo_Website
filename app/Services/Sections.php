@@ -77,7 +77,7 @@ final class Sections
         $out = [];
         foreach ($fields as $f) {
             $out[$f['key']] = match ($f['type']) {
-                'repeater' => [],
+                'repeater', 'checks' => [],
                 'toggle'   => (bool) ($f['default'] ?? false),
                 'select'   => (string) ($f['default'] ?? array_key_first($f['options'])),
                 'image'    => null,
@@ -203,6 +203,11 @@ final class Sections
                     $out[$key] = filter_var($raw, FILTER_VALIDATE_BOOLEAN);
                     break;
 
+                case 'checks':
+                    $vals = is_array($raw) ? array_map('strval', $raw) : [];
+                    $out[$key] = array_values(array_filter(array_unique($vals), static fn ($v) => array_key_exists($v, $f['options'])));
+                    break;
+
                 case 'select':
                     $v = is_scalar($raw) ? (string) $raw : '';
                     $out[$key] = array_key_exists($v, $f['options']) ? $v : (string) ($f['default'] ?? array_key_first($f['options']));
@@ -210,6 +215,18 @@ final class Sections
             }
         }
         return $out;
+    }
+
+    /**
+     * Clean a free list of field definitions (entity editors: universities, levels, fields).
+     * @return array{0: array, 1: array<string,string>, 2: array<string,string>} [data, errors, warnings] — paths prefixed with $prefix
+     */
+    public static function cleanSet(array $fields, array $data, string $prefix = ''): array
+    {
+        $errors = [];
+        $warnings = [];
+        $out = self::cleanFields($fields, $data, $prefix, $errors, $warnings);
+        return [$out, $errors, $warnings];
     }
 
     /** Public wrapper: validate a link-picker value (used by Home Slider and Popups). Returns [link, error|null]. */

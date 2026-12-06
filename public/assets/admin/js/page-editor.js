@@ -9,7 +9,8 @@
   const CFG = JSON.parse($('#pe-config').text());
   const CSRF = $('meta[name="csrf-token"]').attr('content');
   const SPRITE = (document.querySelector('use[href*="sprite"]')?.getAttribute('href') || '/assets/icons/sprite.svg').split('#')[0];
-  const DRAFT_KEY = `abg-page-draft-${CFG.id}`;
+  const DRAFT_KEY = CFG.draftKey || `abg-page-draft-${CFG.id}`;
+  const TITLE = CFG.titleKey || 'title';
   const icon = (n, c = 'icon') => `<svg class="${c}" aria-hidden="true" focusable="false"><use href="${SPRITE}#i-${n}"></use></svg>`;
   const toast = (t, m, ms) => (window.AdmToast ? window.AdmToast.show(t, m, ms || (t === 'error' ? 7000 : 4000)) : console.log(t, m));
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -40,6 +41,7 @@
       case 'repeater':
         return $f.children('[data-rep-list]').children('.rep__item').map(function () { return collect(this); }).get();
       case 'toggle': return $v.is(':checked');
+      case 'checks': return $f.find('[data-chk]:checked').map(function () { return this.value; }).get();
       case 'image': return parseInt($v.val(), 10) || null;
       case 'link': return readLink($f.find('[data-linkf]').first());
       case 'button': return { label: $f.find('[data-b="label"]').val().trim(), style: $f.find('[data-b="style"]').val(), link: readLink($f.find('[data-linkf]').first()) };
@@ -511,6 +513,7 @@
       if (v === undefined) return;
       switch ($f.data('ft')) {
         case 'toggle': $v.prop('checked', !!v); break;
+        case 'checks': $f.find('[data-chk]').each(function () { this.checked = (v || []).map(String).includes(this.value); }); break;
         case 'image': if (String($v.val() || '') !== String(v || '')) { $v.val(v || ''); $f.find('.if__preview').addClass('is-empty').html(icon(v ? 'refresh-cw' : 'image')); } break;
         case 'text': case 'textarea': case 'select': $v.val(v); if ($v.is('[data-counter]') && window.AdmCounter) window.AdmCounter($v[0]); break;
         default: break;
@@ -526,6 +529,18 @@
     $('#pe-draft').prop('hidden', false);
     $('[data-pe-draft-discard]').one('click', () => { localStorage.removeItem(DRAFT_KEY); $('#pe-draft').prop('hidden', true); toast('info', 'Draft discarded.', 2200); });
     $('[data-pe-draft-restore]').one('click', () => {
+      if (CFG.entity) {
+        // Entity editors: the server re-renders all tabs from the draft (lists and rich text included).
+        $.post(`${CFG.endpoint}/panels`, { _csrf: CSRF, state: JSON.stringify(d.state) }).done((r) => {
+          $('[data-pe-scope="page"]').html(r.html); hydrate($('[data-pe-scope="page"]'));
+          fillScope($('[data-pe-scope="seo"]')[0], d.state.seo);
+          $('#pe-status').val(d.state.page.status); statusDot();
+          $('#pe-draft').prop('hidden', true);
+          markChanged();
+          toast('success', 'Your unsaved changes are back. Save to keep them.');
+        }).fail(failToast);
+        return;
+      }
       renderCards(d.state.sections).done((r) => {
         $secs.html(r.html); hydrate($secs);
         fillScope($('[data-pe-scope="seo"]')[0], d.state.seo);
@@ -550,7 +565,7 @@
           <span class="rev__dot"></span>
           <div class="rev__meta"><b>${esc(new Date(it.at.replace(' ', 'T')).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</b>
             <small>${esc(it.by)} · ${esc(it.note)}</small>
-            <small>${esc(it.title)} · ${it.sections} section${it.sections === 1 ? '' : 's'} · ${esc(it.status)}</small></div>
+            <small>${esc(it.title)}${it.sections == null ? '' : ` · ${it.sections} section${it.sections === 1 ? '' : 's'}`} · ${esc(it.status)}</small></div>
           <button class="btn btn--secondary btn--sm" type="button" data-rev-restore="${it.id}">${icon('rotate-ccw')}Restore</button>
         </li>`).join(''));
     }).fail(failToast);
@@ -588,25 +603,25 @@
     return out;
   }
   function seoUpdate() {
-    const st = state(), seo = st.seo, page = st.page;
-    const vis = st.sections.filter((s) => s.visible);
+    const st = state(), seo = st.seo, page = Object.assign({}, st.page, { title: st.page[TITLE] || '' });
+    const vis = CFG.entity ? [{ type: 'entity', visible: true, data: st.page }] : st.sections.filter((s) => s.visible);
     const h1s = vis.filter((s) => CFG.h1Types.includes(s.type));
     const h1 = h1s.length ? (h1s[0].data.title || page.title) : page.title;
     const title = seo.meta_title || CFG.titlePattern.replace('{page}', page.title);
     const desc = seo.meta_description || CFG.defaultDescription;
     const kw = (seo.focus_keyword || '').trim().toLowerCase();
-    const url = `${CFG.host}${page.slug ? ' › ' + page.slug.split('/').join(' › ') : ''}`;
+    const path = (CFG.prefix || '') + (page.slug || '');
 
     // Google snippet
     $('[data-serp-site]').text(CFG.site);
-    $('[data-serp-url]').text(`https://${CFG.host}/${page.slug}`);
+    $('[data-serp-url]').text(`https://${CFG.host}/${path}`);
     $('[data-serp-title]').text(cut(title, 62));
     const d = cut(desc || 'Google will pick some text from the page because there is no description.', 158);
     $('[data-serp-desc]').html(kw ? esc(d).replace(new RegExp(`(${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'), '<b>$1</b>') : esc(d));
 
     // Share card
     const ogImg = $('[data-pe-scope="seo"] [data-f="og_media_id"] .if__preview img').attr('src')
-      || $('[data-pe-scope="page"] [data-f="hero_media_id"] .if__preview img').attr('src') || CFG.defaultOg;
+      || $(`[data-pe-scope="page"] [data-f="${CFG.imageKey || 'hero_media_id'}"] .if__preview img`).attr('src') || CFG.defaultOg;
     $('[data-share-img]').html(ogImg ? `<img src="${esc(ogImg)}" alt="">` : icon('image')).toggleClass('is-empty', !ogImg);
     $('[data-share-host]').text(CFG.host.toUpperCase());
     $('[data-share-title]').text(cut(seo.og_title || title, 90));
@@ -615,12 +630,12 @@
     // Checklist
     const all = vis.flatMap(textsOf);
     const wordCount = words(all.join(' '));
-    const firstPara = (vis.map((s) => s.data.lead || s.data.intro || (s.data.body ? stripTags(s.data.body) : '') || s.data.text || '').find((x) => x) || '').toLowerCase();
+    const firstPara = (vis.map((s) => s.data.lead || s.data.intro || s.data.card_excerpt || s.data.short_text || (s.data.overview ? stripTags(s.data.overview) : '') || (s.data.body ? stripTags(s.data.body) : '') || s.data.text || '').find((x) => x) || '').toLowerCase();
     const json = JSON.stringify(vis);
     const internal = /"type":"(page|path)"/.test(json) || /"url":"\/[^/]/.test(json) || /href=\\"\/(?!\/)/.test(json);
-    const imgs = $pe.find('#pe-p-sections .sec[data-visible="1"] [data-ft="image"] .if__preview img');
+    const imgs = $pe.find(CFG.entity ? '[data-pe-scope="page"] [data-ft="image"] .if__preview img' : '#pe-p-sections .sec[data-visible="1"] [data-ft="image"] .if__preview img');
     const noAlt = imgs.filter(function () { return !$(this).attr('alt'); }).length + vis.reduce((n, s) => n + ((s.data.body || '').match(/<img(?![^>]*alt="[^"]+")[^>]*>/g) || []).length, 0);
-    const hasOwnOg = !!(seo.og_media_id || page.hero_media_id);
+    const hasOwnOg = !!(seo.og_media_id || page[CFG.imageKey || 'hero_media_id']);
     const tl = title.length, dl = (seo.meta_description || '').length;
     const kwSlug = slugify(kw);
 
@@ -633,9 +648,9 @@
       items.push([title.toLowerCase().includes(kw) ? 2 : 0, 'Keyword in the title', 'Put it near the start of the meta title.']);
       items.push([h1.toLowerCase().includes(kw) ? 2 : 0, 'Keyword in the H1', 'Use it in the page hero title.']);
       items.push([firstPara.includes(kw) ? 2 : 1, 'Keyword in the first paragraph', 'Mention it naturally in the first lines.']);
-      items.push([kwSlug && page.slug.includes(kwSlug) ? 2 : (CFG.system ? 1 : 0), 'Keyword in the address', CFG.system ? 'System page address is fixed — fine to skip.' : 'e.g. /' + kwSlug]);
+      items.push([kwSlug && path.includes(kwSlug) ? 2 : (CFG.system ? 1 : 0), 'Keyword in the address', CFG.system ? 'System page address is fixed — fine to skip.' : 'e.g. /' + kwSlug]);
     }
-    items.push([h1s.length <= 1 ? 2 : 0, h1s.length > 1 ? `${h1s.length} H1 titles — keep only one` : 'Exactly one H1', 'One page hero (or welcome intro) per page.']);
+    if (!CFG.entity) items.push([h1s.length <= 1 ? 2 : 0, h1s.length > 1 ? `${h1s.length} H1 titles — keep only one` : 'Exactly one H1', 'One page hero (or welcome intro) per page.']);
     items.push([internal ? 2 : 1, internal ? 'Links to another page' : 'No internal links yet', 'Link to at least one related page (a button or a link in text).']);
     items.push([noAlt ? 0 : 2, noAlt ? `${noAlt} image${noAlt > 1 ? 's' : ''} without alt text` : 'All images have alt text', 'Describe each image in the media library.']);
     items.push([wordCount >= CFG.minWords ? 2 : (wordCount >= CFG.minWords / 2 ? 1 : 0), `${wordCount} words on the page`, `Recommended: at least ${CFG.minWords} for this kind of page.`]);
@@ -661,5 +676,16 @@
   checkDraft();
   // Open a section from the URL hash (#s-3) or the first one with an error later.
   if (!$secs.children('.sec').length) $('[data-pe-add]').addClass('is-pulse');
-  window.AbgPageEditor = { state, save };
+  // Add rows to a repeater from outside (CSV import of programmes).
+  function addItems(key, rows, replace) {
+    const $rep = $(`[data-pe-scope="page"] .rep[data-f="${key}"]`).first();
+    if (!$rep.length) return 0;
+    const $list = $rep.children('[data-rep-list]');
+    if (replace) $list.empty();
+    const room = Math.max(0, +$rep.data('max') - $list.children('.rep__item').length);
+    rows.slice(0, room).forEach((r) => { const $it = newItem($rep).appendTo($list); hydrate($it); fillScope($it[0], r); });
+    repSync($rep); markChanged();
+    return Math.min(rows.length, room);
+  }
+  window.AbgPageEditor = { state, save, addItems };
 })(jQuery);

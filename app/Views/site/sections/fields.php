@@ -17,7 +17,7 @@ $btn = Sections::button($d['button'] ?? null);
             <span class="tile__art" aria-hidden="true"><svg class="tile__deco" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice"><circle cx="160" cy="40" r="90" fill="rgb(255 255 255 / .06)"/><path d="M-10 210 C 50 160, 90 230, 140 160 S 200 90, 215 80" fill="none" stroke="rgb(255 255 255 / .28)" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round"/></svg><?= icon($f['icon'] ?: 'compass', 'icon tile__icon') ?></span>
           <?php endif; ?>
           <div class="tile__cap">
-            <h3 class="tile__title"><?= e($f['name']) ?></h3>
+            <h3 class="tile__title"><a class="tile__link" href="/fields-of-study/<?= e($f['slug']) ?>"><?= e($f['name']) ?></a></h3>
             <?php if ($f['subtitle'] !== ''): ?><p><?= e($f['subtitle']) ?></p><?php endif; ?>
           </div>
         </li>

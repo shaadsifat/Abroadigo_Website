@@ -302,3 +302,33 @@ function eyebrow_html(string $text): string
         ? '<span class="eyebrow__num">' . e($m[1]) . '</span>' . e($m[2])
         : e($text);
 }
+
+/** URL of one rendition of an image crop (smallest width ≥ $width, WebP/JPG/PNG — works in <img> everywhere). */
+function media_src(?int $mediaId, string $slotOrCrop = 'free', int $width = 400): string
+{
+    $pic = $mediaId ? \App\Services\ImageService::picture($mediaId, $slotOrCrop) : null;
+    if (!$pic) {
+        return '';
+    }
+    $w = $pic['widths'][0];
+    foreach ($pic['widths'] as $cand) {
+        $w = $cand;
+        if ($cand >= $width) {
+            break;
+        }
+    }
+    $fmt = in_array('webp', $pic['formats'], true) ? 'webp' : end($pic['formats']);
+    return $pic['base'] . '-' . $w . '.' . $fmt;
+}
+
+/** Saved rich text for the public site: already sanitised on save; strips the "[DUMMY]" admin marker (PLAN 22.3). */
+function rich(?string $html): string
+{
+    return trim((string) preg_replace('/\[DUMMY[^\]]*\]\s*/i', '', (string) $html));
+}
+
+/** True if saved rich text has visible words. */
+function has_text(?string $html): bool
+{
+    return trim(html_entity_decode(strip_tags((string) $html))) !== '';
+}

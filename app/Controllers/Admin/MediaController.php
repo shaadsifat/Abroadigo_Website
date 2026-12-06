@@ -271,6 +271,12 @@ final class MediaController extends Controller
     {
         return match ($u['entity_type']) {
             'settings' => 'Settings → ' . ucfirst(str_replace(['.', '_'], [' → ', ' '], $u['field_key'])),
+            'university', 'level', 'field' => (static function () use ($u) {
+                $def = \App\Services\EntityService::def($u['entity_type']);
+                $name = (string) DB::value("SELECT name FROM {$def['table']} WHERE id = ?", [(int) $u['entity_id']]);
+                $key = str_starts_with($u['field_key'], 'gallery') ? 'gallery' : preg_replace('/_media_id$/', '', $u['field_key']);
+                return $def['label'] . ' → ' . ($name ?: '#' . $u['entity_id']) . ' · ' . str_replace('_', ' ', $key);
+            })(),
             default => ucfirst($u['entity_type']) . ' #' . $u['entity_id'] . ' · ' . $u['field_key'],
         };
     }

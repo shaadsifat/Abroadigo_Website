@@ -13,6 +13,8 @@ use App\Controllers\Admin\SliderController;
 use App\Controllers\Admin\PopupsController;
 use App\Controllers\Admin\UniversitiesController;
 use App\Controllers\Admin\LevelsController;
+use App\Controllers\Admin\ProcessController;
+use App\Controllers\Admin\ServicesController;
 use App\Controllers\Admin\FieldsController;
 use App\Controllers\Site\CollectionController;
 use App\Controllers\Site\PageController;
@@ -92,7 +94,7 @@ return static function (Router $r): void {
                 $r->post('universities/featured', [UniversitiesController::class, 'featuredSave']);
                 $r->get('universities/{id}/programmes-csv', [UniversitiesController::class, 'programmesCsv']);
                 $r->post('universities/{id}/feature', [UniversitiesController::class, 'feature']);
-                foreach (['universities' => UniversitiesController::class, 'study-levels' => LevelsController::class, 'fields-of-study' => FieldsController::class] as $base => $ctl) {
+                foreach (['universities' => UniversitiesController::class, 'study-levels' => LevelsController::class, 'fields-of-study' => FieldsController::class, 'services' => ServicesController::class] as $base => $ctl) {
                     if ($base !== 'universities') {
                         $r->get($base, [$ctl, 'index']);
                     }
@@ -107,6 +109,13 @@ return static function (Router $r): void {
                     $r->post("$base/{id}/toggle", [$ctl, 'toggle']);
                     $r->post("$base/{id}/delete", [$ctl, 'delete']);
                 }
+
+                // Process steps (PLAN 10.6)
+                $r->get('process', [ProcessController::class, 'index']);
+                $r->post('process/save', [ProcessController::class, 'save']);
+                $r->post('process/panels', [ProcessController::class, 'panels']);
+                $r->get('process/revisions', [ProcessController::class, 'revisions']);
+                $r->post('process/revisions/{rev}/restore', [ProcessController::class, 'restore']);
             });
 
             // Screens that arrive in later build phases (PLAN 23).
@@ -126,6 +135,7 @@ return static function (Router $r): void {
     $r->get('/universities/{slug}', [CollectionController::class, 'university']);
     $r->get('/study-levels/{slug}', [CollectionController::class, 'level']);
     $r->get('/fields-of-study/{slug}', [CollectionController::class, 'field']);
+    $r->get('/services/{slug}', [CollectionController::class, 'service']);
     // Pages built with the section builder (must stay last: catches /{slug}).
     $r->get('/{slug}', [PageController::class, 'show']);
 };

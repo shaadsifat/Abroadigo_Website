@@ -603,6 +603,7 @@
     return out;
   }
   function seoUpdate() {
+    if (CFG.noSeo) return; // editors without an SEO panel (process steps)
     const st = state(), seo = st.seo, page = Object.assign({}, st.page, { title: st.page[TITLE] || '' });
     const vis = CFG.entity ? [{ type: 'entity', visible: true, data: st.page }] : st.sections.filter((s) => s.visible);
     const h1s = vis.filter((s) => CFG.h1Types.includes(s.type));

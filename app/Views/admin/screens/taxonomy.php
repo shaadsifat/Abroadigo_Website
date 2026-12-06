@@ -1,9 +1,15 @@
 <?php
 /** Study levels / fields of study list: drag order, show/hide, open the editor. Vars: $rows, $def, $type, $imgKey */
 $isLevel = $type === 'level';
+$isSvc = $type === 'service';
+$groups = $isSvc ? (array_column(\App\Services\EntityService::fields($def), 'options', 'key')['group_key'] ?? []) : [];
 $this->layout('admin/layout', [
     'title'       => $def['plural'],
-    'description' => $isLevel ? 'The study levels shown as cards and as their own pages. Drag to change the order.' : 'The fields of study shown as image tiles and as their own pages. Drag to change the order.',
+    'description' => match ($type) {
+        'level' => 'The study levels shown as cards and as their own pages. Drag to change the order.',
+        'service' => 'Every service has its own page. Drag to change the order on the Services page.',
+        default => 'The fields of study shown as image tiles and as their own pages. Drag to change the order.',
+    },
     'active'      => $def['nav'],
     'crumbs'      => [[$def['plural'], null]],
 ]);
@@ -16,26 +22,34 @@ $base = admin_url($def['admin']);
 
 <?php $this->start('help'); ?>
   <p>The order here is the order on the home page, in menus and on the <?= e($def['plural']) ?> page.</p>
+  <?php if ($isSvc): ?>
+  <h3>Groups</h3>
+  <p>The Services page groups services by <b>Stage of the journey</b> (Basic tab).</p>
+  <h3>WhatsApp message</h3>
+  <p>Each service page has a WhatsApp button. Leave the message empty to use “Hi, I need help with {service}”.</p>
+  <?php else: ?>
   <h3>Which universities appear</h3>
   <p>Each page lists the universities that have this <?= e(strtolower($def['label'])) ?> ticked on their <b>Basic</b> tab.</p>
+  <?php endif; ?>
   <h3>Hidden</h3>
   <p>A hidden <?= e(strtolower($def['label'])) ?> disappears from cards, menus and filters, and its page shows “not found”.</p>
 <?php $this->stop(); ?>
 
 <section class="card card--flush">
   <ol class="tax" data-ent-sort="<?= e($base . '/reorder') ?>">
-    <?php foreach ($rows as $i => $r): $thumb = $r[$imgKey] ? media_src((int) $r[$imgKey], $isLevel ? 'page_hero' : 'field_tile_4x5', 200) : ''; ?>
+    <?php foreach ($rows as $i => $r): $thumb = $r[$imgKey] ? media_src((int) $r[$imgKey], $isLevel || $isSvc ? 'page_hero' : 'field_tile_4x5', 200) : ''; ?>
       <li class="tax__item<?= $r['is_visible'] ? '' : ' is-off' ?>" data-id="<?= (int) $r['id'] ?>">
         <button class="ent-grip" type="button" data-ent-grip aria-label="Drag to reorder <?= e($r['name']) ?>"><?= icon('grip-vertical') ?></button>
         <a class="tax__main" href="<?= e($base . '/' . $r['id']) ?>">
-          <span class="tax__art<?= $isLevel ? '' : ' tax__art--tile' ?>"><?php if ($thumb): ?><img src="<?= e($thumb) ?>" alt="" loading="lazy"><?php else: ?><?= icon($r['icon'] ?: $def['icon']) ?><?php endif; ?></span>
+          <span class="tax__art<?= $isLevel || $isSvc ? '' : ' tax__art--tile' ?>"><?php if ($thumb): ?><img src="<?= e($thumb) ?>" alt="" loading="lazy"><?php else: ?><?= icon($r['icon'] ?: $def['icon']) ?><?php endif; ?></span>
           <span class="tax__text">
             <b><?= e($r['name']) ?></b>
-            <small><?= e($isLevel ? ($r['short_text'] ?? '') : ($r['subtitle'] ?? '')) ?></small>
+            <small><?= e((string) ($isSvc ? $r['summary'] : ($isLevel ? ($r['short_text'] ?? '') : ($r['subtitle'] ?? '')))) ?></small>
             <span class="tax__meta">
-              <span><?= icon('building-2', 'icon icon--xs') ?><?= (int) $r['n_unis'] ?> universit<?= (int) $r['n_unis'] === 1 ? 'y' : 'ies' ?></span>
+              <?php if ($isSvc): ?><span><?= icon('route', 'icon icon--xs') ?><?= e($groups[$r['group_key']] ?? '') ?></span><span><?= icon('list-checks', 'icon icon--xs') ?><?= count(\App\Services\EntityService::jsonList($r['included'])) ?> included</span>
+              <?php else: ?><span><?= icon('building-2', 'icon icon--xs') ?><?= (int) $r['n_unis'] ?> universit<?= (int) $r['n_unis'] === 1 ? 'y' : 'ies' ?></span><?php endif; ?>
               <span><?= icon('circle-help', 'icon icon--xs') ?><?= (int) $r['n_faqs'] ?> FAQ<?= (int) $r['n_faqs'] === 1 ? '' : 's' ?></span>
-              <?php if (!$r[$imgKey]): ?><span class="tax__warn"><?= icon('image', 'icon icon--xs') ?>No image</span><?php endif; ?>
+              <?php if (!$r[$imgKey] && !$isSvc): ?><span class="tax__warn"><?= icon('image', 'icon icon--xs') ?>No image</span><?php endif; ?>
             </span>
           </span>
         </a>

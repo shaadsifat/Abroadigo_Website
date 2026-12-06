@@ -179,6 +179,21 @@ $types = [
         'desc' => 'The compact 11-dot journey line linking to the full process page.',
         'fields' => [...$head, $button],
     ],
+    'process_timeline' => [
+        'label' => 'Process timeline (full)', 'icon' => 'route', 'thumb' => 'steps',
+        'desc' => 'The scroll-animated step-by-step timeline. Edit the steps under Process Steps.',
+        'fields' => [
+            ['key' => 'note', 'label' => 'Note under the timeline', 'type' => 'textarea', 'rule' => 'footnote', 'default' => 'Official admission and Student Pass decisions are made by universities and Malaysian authorities. We guide you through the process; approvals are not guaranteed.'],
+            ['key' => 'wa_label', 'label' => 'WhatsApp button text (beside the counter)', 'type' => 'text', 'rule' => 'cta_label', 'default' => 'Chat on WhatsApp'],
+        ],
+    ],
+    'services_grid' => [
+        'label' => 'Services grid', 'icon' => 'briefcase', 'thumb' => 'cards',
+        'desc' => 'Every visible service as a card, grouped by stage of the journey. Edit the services under Services.',
+        'fields' => [
+            ['key' => 'grouped', 'label' => 'Group by stage (Before you apply, Visa & travel …)', 'type' => 'toggle', 'default' => true],
+        ],
+    ],
     'universities_featured' => [
         'label' => 'Featured universities', 'icon' => 'graduation-cap', 'thumb' => 'cards',
         'desc' => 'University cards marked “featured”, in their featured order.',
@@ -282,14 +297,14 @@ return [
     'types' => $types,
     // Which section types each page template may use (PLAN 10.4 "only types allowed for that template").
     'templates' => [
-        'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'contact_form', 'map', 'universities_index', 'compare']))],
+        'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'contact_form', 'map', 'universities_index', 'compare', 'process_timeline']))],
         'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider', 'compare']))],
         'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
         'contact'          => ['label' => 'Contact', 'types' => [...$content, 'map', 'contact_form', 'team']],
-        'process'          => ['label' => 'Our process', 'types' => [...$content, 'process_preview']],
+        'process'          => ['label' => 'Our process', 'types' => [...$content, 'process_preview', 'process_timeline', 'extra_support']],
         'legal'            => ['label' => 'Legal page', 'types' => ['page_header', 'rich_text']],
         'thank-you'        => ['label' => 'Thank-you page', 'types' => ['page_header', 'rich_text', 'cta']],
-        'index'            => ['label' => 'Listing page', 'types' => ['page_header', 'rich_text', 'faq', 'cta', 'universities_index', 'levels', 'fields', 'compare', 'features']],
+        'index'            => ['label' => 'Listing page', 'types' => ['page_header', 'rich_text', 'faq', 'cta', 'universities_index', 'levels', 'fields', 'compare', 'features', 'services_grid', 'extra_support']],
     ],
     // Recommended words of visible text per template (SEO checklist "word count").
     'min_words' => ['home' => 500, 'legal' => 400, 'thank-you' => 40, 'index' => 80, 'default' => 300],

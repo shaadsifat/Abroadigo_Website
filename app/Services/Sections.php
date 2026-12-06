@@ -400,6 +400,12 @@ final class Sections
                 continue;
             }
             $data = array_replace(self::defaults($s['type']), (array) $s['data']);
+            // The "[DUMMY]" admin marker never reaches the public page (PLAN 22.3).
+            array_walk_recursive($data, static function (&$v): void {
+                if (is_string($v) && stripos($v, '[DUMMY') !== false) {
+                    $v = trim((string) preg_replace('/\[DUMMY[^\]]*\]\s*/i', '', $v));
+                }
+            });
             $html .= View::render($view, [
                 'd' => $data, 'bg' => $s['background'] ?? 'white', 'anchor' => $s['anchor'] ?? '',
                 'index' => $i, 'context' => $context,

@@ -71,7 +71,11 @@ final class EntityService
     public static function find(string $type, int $id): ?array
     {
         $def = self::def($type);
-        return $def ? DB::one("SELECT * FROM {$def['table']} WHERE id = ?", [$id]) : null;
+        $row = $def ? DB::one("SELECT * FROM {$def['table']} WHERE id = ?", [$id]) : null;
+        if ($row) {
+            $row['name'] ??= $row[$def['title_key']]; // one display name for every type
+        }
+        return $row;
     }
 
     public static function url(array $def, array $row): string
@@ -176,7 +180,7 @@ final class EntityService
             }
         }
         // Column length limits that are tighter than the shared rules
-        foreach (['name' => $type === 'field' ? 50 : ($type === 'level' ? 40 : 100), 'short_name' => 20, 'typical_duration' => 60, 'short_text' => 140, 'subtitle' => 90] as $k => $max) {
+        foreach (['name' => $type === 'field' ? 50 : ($type === 'level' ? 40 : 100), 'title' => 60, 'summary' => 200, 'whatsapp_text' => 200, 'short_name' => 20, 'typical_duration' => 60, 'short_text' => 140, 'subtitle' => 90] as $k => $max) {
             if (isset($data[$k]) && is_string($data[$k]) && mb_strlen($data[$k]) > $max && !isset($errors["page.$k"])) {
                 $errors["page.$k"] = "Keep this under $max characters.";
             }
@@ -189,6 +193,13 @@ final class EntityService
             $data['entry_requirements'] = array_values(array_filter($data['entry_requirements'] ?? [], static fn ($r) => trim(strip_tags($r['body'])) !== ''));
             if ($data['is_featured'] && !$data['card_excerpt']) {
                 $warnings['page.card_excerpt'] = 'Featured universities show this text on the home page.';
+            }
+        }
+        if ($type === 'service') {
+            $data['included'] = array_values(array_filter($data['included'] ?? [], static fn ($r) => trim($r['text']) !== ''));
+            $data['how_it_works'] = array_values(array_filter($data['how_it_works'] ?? [], static fn ($r) => trim($r['title']) !== '' || trim($r['text']) !== ''));
+            if (($data['summary'] ?? '') === '') {
+                $errors['page.summary'] = 'Add a short summary — it is shown on the service card.';
             }
         }
         if (isset($data['faqs'])) {
@@ -367,8 +378,11 @@ final class EntityService
             $slug = "$base-$n";
         }
         $order = (int) DB::value("SELECT COALESCE(MAX(sort_order), 0) + 1 FROM {$def['table']}");
-        $row = ['slug' => $slug, 'name' => $name, 'sort_order' => $order, 'created_by' => Auth::id(), 'updated_by' => Auth::id()];
+        $row = ['slug' => $slug, $def['title_key'] => $name, 'sort_order' => $order, 'created_by' => Auth::id(), 'updated_by' => Auth::id()];
         $row += $def['status'] === 'status' ? ['status' => 'draft'] : ['is_visible' => 0];
+        if ($type === 'service') {
+            $row['summary'] = '';
+        }
         $id = DB::insert($def['table'], $row);
         ActivityLog::log('create', $type, $id, 'Created ' . strtolower($def['label']) . " “{$name}”");
         return $id;
@@ -389,7 +403,7 @@ final class EntityService
             } elseif ($type === 'level') {
                 DB::query('DELETE FROM university_levels WHERE level_id = ?', [$id]);
                 DB::query('UPDATE university_programmes SET level_id = NULL WHERE level_id = ?', [$id]);
-            } else {
+            } elseif ($type === 'field') {
                 DB::query('DELETE FROM university_fields WHERE field_id = ?', [$id]);
                 DB::query('UPDATE university_programmes SET field_id = NULL WHERE field_id = ?', [$id]);
             }

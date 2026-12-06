@@ -15,7 +15,7 @@ use App\Services\EntityService;
 use App\Services\PageService;
 
 /**
- * /universities/{slug}, /study-levels/{slug}, /fields-of-study/{slug} (PLAN 6.5, 6.6, 6.8).
+ * /universities/{slug}, /study-levels/{slug}, /fields-of-study/{slug}, /services/{slug} (PLAN 6.5, 6.6, 6.8, 6.10).
  * ?preview=token shows an admin's unsaved changes (private, noindex).
  */
 final class CollectionController extends Controller
@@ -33,6 +33,11 @@ final class CollectionController extends Controller
     public function field(Request $request, string $slug): Response
     {
         return $this->show($request, 'field', $slug);
+    }
+
+    public function service(Request $request, string $slug): Response
+    {
+        return $this->show($request, 'service', $slug);
     }
 
     private function show(Request $request, string $type, string $slug): Response
@@ -83,6 +88,7 @@ final class CollectionController extends Controller
         $src = match ($type) {
             'university' => pt($p['card_excerpt'] ?? '') ?: 'Study at ' . $p['name'] . ' in Malaysia with free guidance from Abroadigo Education — programmes, entry requirements, intakes and campus life.',
             'level' => pt($p['short_text'] ?? '') . ' ' . html_entity_decode(pt($p['who_for'] ?? '')),
+            'service' => pt($p['summary'] ?? '') . ' Free guidance from Abroadigo Education — ask us on WhatsApp.',
             default => pt($p['subtitle'] ?? '') . '. ' . 'Explore subjects, career directions and Malaysian universities with Abroadigo Education.',
         };
         $src = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($src))) ?? '');

@@ -7,6 +7,7 @@ use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\PlaceholderController;
 use App\Controllers\Admin\SettingsController;
+use App\Controllers\Admin\MediaController;
 use App\Controllers\Admin\SystemController;
 use App\Controllers\Site\HomeController;
 use App\Controllers\Site\StyleGuideController;
@@ -35,6 +36,20 @@ return static function (Router $r): void {
                 $r->get('system', [SystemController::class, 'health']);
                 $r->post('system/clear-cache', [SystemController::class, 'clearCache']);
                 $r->get('activity', [ActivityController::class, 'index']);
+            });
+
+            // Media library (PLAN 13) — super admins and editors.
+            $r->group('', ['role:super_admin,editor'], static function (Router $r): void {
+                $r->get('media', [MediaController::class, 'index']);
+                $r->get('media/list', [MediaController::class, 'list']);
+                $r->post('media/upload', [MediaController::class, 'upload']);
+                $r->post('media/regenerate', [MediaController::class, 'regenerate']);
+                $r->get('media/{id}', [MediaController::class, 'show']);
+                $r->get('media/{id}/original', [MediaController::class, 'download']);
+                $r->post('media/{id}', [MediaController::class, 'update']);
+                $r->post('media/{id}/crop', [MediaController::class, 'crop']);
+                $r->post('media/{id}/replace', [MediaController::class, 'replace']);
+                $r->post('media/{id}/delete', [MediaController::class, 'delete']);
             });
 
             // Screens that arrive in later build phases (PLAN 23).

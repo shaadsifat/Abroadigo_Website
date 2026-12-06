@@ -160,7 +160,16 @@ function picture(array $img, array $opts = []): string
         $set['widths']
     ));
 
-    $html = '<picture' . (!empty($opts['class']) ? ' class="' . e($opts['class']) . '"' : '') . '>';
+    // Placeholder (dominant colour + blurred LQIP) sits on the wrapper; the image fades in over it.
+    $bg = [];
+    if (!empty($img['color'])) {
+        $bg[] = 'background-color:' . $img['color'];
+    }
+    if (!empty($img['lqip'])) {
+        $bg[] = 'background-image:url(' . $img['lqip'] . ')';
+    }
+    $html = '<picture class="pic' . (!empty($opts['class']) ? ' ' . e($opts['class']) : '') . '"'
+        . ($bg ? ' style="' . e(implode(';', $bg)) . '"' : '') . '>';
     if (!empty($img['mobile'])) {
         $m = $img['mobile'];
         sort($m['widths']);
@@ -178,12 +187,6 @@ function picture(array $img, array $opts = []): string
     $mid = $widths[(int) floor((count($widths) - 1) / 2)] ?? 0;
 
     $style = [];
-    if (!empty($img['color'])) {
-        $style[] = 'background-color:' . $img['color'];
-    }
-    if (!empty($img['lqip'])) {
-        $style[] = 'background-image:url(' . $img['lqip'] . ');background-size:cover';
-    }
     if (!empty($img['focal'])) {
         $style[] = sprintf('object-position:%s%% %s%%', round($img['focal'][0] * 100, 1), round($img['focal'][1] * 100, 1));
     }
@@ -192,7 +195,7 @@ function picture(array $img, array $opts = []): string
         . ' srcset="' . $srcset($img, $fallback) . '" sizes="' . e($sizes) . '"'
         . ' width="' . (int) $img['width'] . '" height="' . (int) $img['height'] . '"'
         . ' alt="' . e($img['alt'] ?? '') . '"'
-        . ($priority ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"')
+        . ($priority ? ' loading="eager" fetchpriority="high"' : ' loading="lazy" data-fade')
         . ' decoding="async"'
         . (!empty($opts['img_class']) ? ' class="' . e($opts['img_class']) . '"' : '')
         . ($style ? ' style="' . e(implode(';', $style)) . '"' : '')
@@ -258,4 +261,22 @@ function wa_button(string $label = 'Chat on WhatsApp', ?string $message = null, 
 function resolve_link(string $url): string
 {
     return strtolower(trim($url)) === 'whatsapp' ? wa_link(wa_msg()) : $url;
+}
+
+/**
+ * Responsive image for a media library item in a slot (PLAN 12.5).
+ * Returns '' when the item or its crop is missing, so templates can fall back.
+ */
+function media_picture(?int $mediaId, string $slotOrCrop = 'free', array $opts = []): string
+{
+    if (!$mediaId) {
+        return '';
+    }
+    $data = \App\Services\ImageService::picture($mediaId, $slotOrCrop, $opts['alt'] ?? null);
+    if ($data === null) {
+        return '';
+    }
+    $slots = \App\Services\ImageService::slots();
+    $opts['sizes'] ??= $slots[$slotOrCrop]['sizes'] ?? '100vw';
+    return picture($data, $opts);
 }

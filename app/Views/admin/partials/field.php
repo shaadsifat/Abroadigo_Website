@@ -13,6 +13,10 @@ $data = $hasRule ? sprintf(
     $rule['chars'][0] ?? 0, $rule['chars'][1] ?? 0, $rule['words'][0] ?? 0, $rule['words'][1] ?? 0, $rule['max'] ?? 0
 ) : '';
 $maxAttr = $hasRule && !empty($rule['max']) ? ' maxlength="' . (int) $rule['max'] . '"' : '';
+if ($type === 'image') {
+    echo $this->partial('admin/partials/image-field', ['field' => $field, 'name' => $name, 'value' => $value, 'error' => $error, 'id' => $id]);
+    return;
+}
 ?>
 <div class="field<?= $error ? ' has-error' : '' ?><?= $type === 'bool' ? ' field--switch' : '' ?>">
   <?php if ($type === 'bool'): ?>

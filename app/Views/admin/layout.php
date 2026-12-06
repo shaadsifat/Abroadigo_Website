@@ -34,6 +34,7 @@ $palette = [];
 <link rel="preload" href="/assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('admin/css/admin.css')) ?>">
+<?= $this->block('head') ?>
 <script nonce="<?= e(\App\Core\Response::nonce()) ?>">try{if(localStorage.getItem('adm.rail')==='1')document.documentElement.classList.add('is-rail')}catch(e){}</script>
 </head>
 <body class="adm">
@@ -190,5 +191,6 @@ $palette = [];
 
 <script src="/assets/admin/vendor/jquery-3.7.1.min.js"></script>
 <script src="<?= e(asset('admin/js/admin.js')) ?>"></script>
+<?= $this->block('scripts') ?>
 </body>
 </html>

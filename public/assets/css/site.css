@@ -57,6 +57,9 @@ body { margin: 0; font: 400 var(--fs-body)/1.7 var(--font-body); color: var(--in
 img, svg, video, picture { display: block; max-width: 100%; }
 img { height: auto; }
 picture img { width: 100%; height: 100%; object-fit: cover; }
+.pic { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.js img[data-fade] { opacity: 0; transition: opacity .45s var(--ease, ease); }
+.js img[data-fade].is-loaded { opacity: 1; }
 h1, h2, h3, h4 { font-family: var(--font-head); color: var(--navy-800); margin: 0 0 .5em; text-wrap: balance; }
 h1 { font-size: var(--fs-h1); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
 h2 { font-size: var(--fs-h2); line-height: 1.15; font-weight: 800; letter-spacing: -.015em; }
@@ -637,3 +640,4 @@ select.ff__input { padding-right: 44px; background: #fff url("data:image/svg+xml
   .cta-band { padding: 28px 22px; }
   .btn-row--stack > .btn { white-space: normal; text-align: center; line-height: 1.25; padding-inline: 18px; }
 }
+.sg-pic picture { border-radius: var(--r-lg); overflow: hidden; }

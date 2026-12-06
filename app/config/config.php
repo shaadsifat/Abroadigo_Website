@@ -34,6 +34,10 @@ return [
         'min_password'    => 10,  // PLAN 17
         'reset_minutes'   => 30,
     ],
+    'media' => [
+        'max_upload_mb' => (int) env('MEDIA_MAX_UPLOAD_MB', 10),
+    ],
+
     'logs' => [
         'keep_days' => 14,
     ],

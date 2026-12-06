@@ -91,6 +91,12 @@ return [
                             'why' => 'Shown under the title in link previews.'],
     'alt_text'          => ['label' => 'Image alt text', 'chars' => [30, 125], 'words' => [5, 18], 'max' => 160,
                             'why' => 'Describes the image for screen readers and search engines.'],
+    'image_title'       => ['label' => 'Image title', 'chars' => [5, 60], 'words' => [1, 10], 'max' => 120,
+                            'why' => 'Only for your own reference in the library — visitors rarely see it.'],
+    'image_caption'     => ['label' => 'Image caption', 'chars' => [20, 120], 'words' => [4, 20], 'max' => 255,
+                            'why' => 'Shown under the image in articles and galleries.'],
+    'image_credit'      => ['label' => 'Photo credit', 'chars' => [5, 60], 'words' => [1, 10], 'max' => 160,
+                            'why' => 'Name the photographer or source when the licence asks for it.', 'example' => 'Photo: Abroadigo'],
     'slug'              => ['label' => 'URL slug', 'chars' => [3, 60], 'words' => [1, 7], 'max' => 160,
                             'why' => 'Lowercase a–z, 0–9 and hyphens only. Short, readable URLs rank better.'],
 

@@ -19,6 +19,8 @@ final class StyleGuideController extends Controller
             'levels' => SiteData::levels(),
             'fields' => SiteData::fields(),
             'services' => SiteData::services(),
+            // Newest image that has a hero crop (art-directed), else the newest image at all.
+            'demo' => \App\Core\DB::one("SELECT m.id, (SELECT crop_key FROM media_variants v WHERE v.media_id = m.id AND v.crop_key = 'hero_slide' LIMIT 1) AS crop FROM media m ORDER BY (SELECT COUNT(*) FROM media_variants v WHERE v.media_id = m.id AND v.crop_key = 'hero_slide') DESC, m.id DESC LIMIT 1"),
         ]);
     }
 }

@@ -53,7 +53,7 @@ return [
     [
         'title' => 'Site',
         'items' => [
-            ['key' => 'media', 'label' => 'Media Library', 'icon' => 'image', 'path' => 'soon/media', 'roles' => $content, 'phase' => 3,
+            ['key' => 'media', 'label' => 'Media Library', 'icon' => 'image', 'path' => 'media', 'roles' => $content,
                 'help' => 'Upload any image format; the site serves AVIF and WebP in responsive sizes.'],
             ['key' => 'menus', 'label' => 'Menus', 'icon' => 'menu', 'path' => 'soon/menus', 'roles' => $content, 'phase' => 11,
                 'help' => 'Header, mega menus, footer columns and legal links.'],

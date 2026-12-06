@@ -11,6 +11,8 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
 use App\Core\Settings;
+use App\Core\DB;
+use App\Services\ImageService;
 
 final class SettingsController extends Controller
 {
@@ -50,6 +52,7 @@ final class SettingsController extends Controller
         $rules = require base_path('app/config/field_rules.php');
         $values = [];
         $errors = [];
+        $images = [];
 
         foreach ($groups[$group]['fields'] as $field) {
             $key = $field['key'];
@@ -57,6 +60,16 @@ final class SettingsController extends Controller
 
             if ($field['type'] === 'bool') {
                 $values["$group.$key"] = !empty($raw);
+                continue;
+            }
+            if ($field['type'] === 'image') {
+                $id = (int) $raw;
+                if ($id && !DB::value('SELECT id FROM media WHERE id = ?', [$id])) {
+                    $errors[$key] = 'This image no longer exists. Please choose another.';
+                    continue;
+                }
+                $values["$group.$key"] = $id ?: '';
+                $images[$key] = $id ?: null;
                 continue;
             }
             $value = is_string($raw) ? trim(str_replace("\r\n", "\n", $raw)) : '';
@@ -90,6 +103,9 @@ final class SettingsController extends Controller
 
         Session::forget('_errors');
         Settings::save($values);
+        foreach ($images as $key => $mediaId) {
+            ImageService::track('settings', 0, "$group.$key", $mediaId); // "Used on" + delete protection
+        }
         ActivityLog::log('update', 'settings', null, 'Updated settings: ' . $groups[$group]['label']);
         return $this->back(admin_url("settings/$group"), 'success', $groups[$group]['label'] . ' settings saved.');
     }

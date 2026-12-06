@@ -300,3 +300,16 @@ $steps = [
     </div>
   </div>
 </section>
+
+<?php if (!empty($demo)): ?>
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><span class="eyebrow__num">13</span> Responsive images</p>
+      <h2>AVIF, WebP and a blurred placeholder</h2><span class="bar" data-reveal></span>
+      <p>Served from the media library. Phones get their own crop; the blurred preview shows instantly and the real image fades in. The focal point keeps faces in view.</p>
+    </div>
+    <div class="media-frame sg-pic"><?= media_picture((int) $demo['id'], $demo['crop'] ?: 'free', ['sizes' => '(max-width: 1279px) 100vw, 1240px']) ?></div>
+  </div>
+</section>
+<?php endif; ?>

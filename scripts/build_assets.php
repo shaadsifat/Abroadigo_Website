@@ -15,6 +15,7 @@ require dirname(__DIR__) . '/app/bootstrap.php';
 $sources = [
     'admin/css/admin.css',
     'admin/js/admin.js',
+    'admin/js/media.js',
     'icons/sprite.svg',
     // Public site assets are added here in Phase 2.
 ];

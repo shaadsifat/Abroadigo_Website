@@ -160,6 +160,13 @@
     $$('[data-reveal]').forEach((el) => el.classList.add('is-in'));
   }
 
+  /* ---------- Image fade-in over the LQIP placeholder (PLAN 12.5) ---------- */
+  const shown = (img) => img.classList.add('is-loaded');
+  $$('img[data-fade]').forEach((img) => {
+    if (img.complete && img.naturalWidth) shown(img);
+    else { img.addEventListener('load', () => shown(img), { once: true }); img.addEventListener('error', () => shown(img), { once: true }); }
+  });
+
   /* ---------- Modals (native <dialog>) ---------- */
   $$('[data-dialog]').forEach((b) => b.addEventListener('click', () => doc.getElementById(b.dataset.dialog)?.showModal()));
   $$('dialog.modal').forEach((d) => d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }));

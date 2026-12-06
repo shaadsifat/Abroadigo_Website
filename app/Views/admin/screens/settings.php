@@ -57,3 +57,11 @@ $old = $_SESSION['_old'] ?? null;
     </footer>
   </form>
 </div>
+<?php if (in_array('image', array_column($group['fields'], 'type'), true)): ?>
+  <?= $this->partial('admin/partials/media-modal') ?>
+  <?php $this->start('head'); ?><link rel="stylesheet" href="/assets/admin/vendor/cropper.min.css"><?php $this->stop(); ?>
+  <?php $this->start('scripts'); ?>
+  <script src="/assets/admin/vendor/cropper.min.js"></script>
+  <script src="<?= e(asset('admin/js/media.js')) ?>"></script>
+  <?php $this->stop(); ?>
+<?php endif; ?>

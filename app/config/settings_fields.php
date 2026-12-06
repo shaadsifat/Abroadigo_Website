@@ -67,6 +67,8 @@ return [
         'label' => 'SEO defaults', 'icon' => 'search-check',
         'intro' => 'Fallbacks used when a page has no SEO fields of its own.',
         'fields' => [
+            ['key' => 'og_default_image', 'label' => 'Default share image', 'type' => 'image', 'slot' => 'og_image',
+             'help' => 'Shown when a page without its own image is shared on Facebook, WhatsApp or LinkedIn.'],
             ['key' => 'title_pattern', 'label' => 'Title pattern', 'type' => 'text', 'rule' => 'short_text',
              'help' => '{page} is replaced by the page title. Keep the full title under 60 characters.'],
             ['key' => 'default_description', 'label' => 'Default meta description', 'type' => 'textarea', 'rule' => 'meta_description'],

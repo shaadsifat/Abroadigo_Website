@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Controllers\Admin\ActivityController;
+use App\Controllers\Admin\AuthController;
+use App\Controllers\Admin\DashboardController;
+use App\Controllers\Admin\PlaceholderController;
+use App\Controllers\Admin\SettingsController;
+use App\Controllers\Admin\SystemController;
+use App\Controllers\Site\HomeController;
+use App\Core\Router;
+
+return static function (Router $r): void {
+    // ---------------------------------------------------------------- Admin
+    $r->group(config('app.admin_path', 'admin'), ['csrf'], static function (Router $r): void {
+        // Sign-in screens
+        $r->get('login', [AuthController::class, 'showLogin'], ['guest']);
+        $r->post('login', [AuthController::class, 'login'], ['guest']);
+        $r->get('forgot-password', [AuthController::class, 'showForgot'], ['guest']);
+        $r->post('forgot-password', [AuthController::class, 'sendReset'], ['guest']);
+        $r->get('reset-password/{token}', [AuthController::class, 'showReset'], ['guest']);
+        $r->post('reset-password/{token}', [AuthController::class, 'reset'], ['guest']);
+        $r->post('logout', [AuthController::class, 'logout'], ['auth']);
+
+        // Every screen below needs a signed-in admin.
+        $r->group('', ['auth'], static function (Router $r): void {
+            $r->get('', [DashboardController::class, 'index']);
+
+            $r->group('', ['role:super_admin'], static function (Router $r): void {
+                $r->get('settings', [SettingsController::class, 'index']);
+                $r->get('settings/{group}', [SettingsController::class, 'edit']);
+                $r->post('settings/{group}', [SettingsController::class, 'update']);
+                $r->get('system', [SystemController::class, 'health']);
+                $r->post('system/clear-cache', [SystemController::class, 'clearCache']);
+                $r->get('activity', [ActivityController::class, 'index']);
+            });
+
+            // Screens that arrive in later build phases (PLAN 23).
+            $r->get('soon/{screen}', [PlaceholderController::class, 'show']);
+        });
+    });
+
+    // ---------------------------------------------------------------- Public site
+    $r->get('/', [HomeController::class, 'index']);
+};

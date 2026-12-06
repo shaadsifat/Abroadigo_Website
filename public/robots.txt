@@ -1,0 +1,7 @@
+# Fallback robots.txt — the dynamic version (editable in Admin → SEO Tools) replaces this in Phase 12.
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /search
+Disallow: /thank-you
+Disallow: /*?preview=

@@ -1,0 +1,14 @@
+.env
+/storage/originals/*
+/storage/cache/*
+/storage/logs/*
+/storage/installed.lock
+/public/media/*
+!/public/media/.htaccess
+/public/assets/build/*
+!/public/assets/build/.gitkeep
+!/storage/**/.gitkeep
+/docs/lighthouse/*.json
+node_modules/
+.DS_Store
+Thumbs.db

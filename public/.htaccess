@@ -1,0 +1,103 @@
+# =========================================================================
+# Abroadigo Education — Apache rules (PLAN 15.7, 17)
+# Works on Apache 2.4 and LiteSpeed (cPanel). nginx equivalent: docs/nginx.conf
+# =========================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset utf-8
+FileETag MTime Size
+
+# ---- MIME types ---------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType image/avif                 .avif
+  AddType image/webp                 .webp
+  AddType font/woff2                 .woff2
+  AddType image/svg+xml              .svg
+  AddType application/manifest+json  .webmanifest
+  AddType image/x-icon               .ico
+</IfModule>
+
+# ---- Rewrites -----------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS on real domains (skipped for localhost and *.test while developing).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteCond %{HTTP_HOST} !\.test(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # One canonical host: www → non-www (PLAN 15.7). Change if the client prefers www.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Never serve dotfiles (.env, .git …)
+  RewriteRule (^|/)\. - [F]
+
+  # Real files are served directly; everything else goes to the front controller.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# ---- Compression: Brotli if available, else gzip ------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript text/javascript application/json application/xml application/rss+xml image/svg+xml application/manifest+json font/ttf
+</IfModule>
+<IfModule !mod_brotli.c>
+  <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json application/xml application/rss+xml image/svg+xml application/manifest+json font/ttf
+  </IfModule>
+</IfModule>
+
+# ---- Browser caching (PLAN 15.7) ----------------------------------------
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header merge Vary Accept-Encoding "expr=%{CONTENT_TYPE} =~ m#^(text/|application/(javascript|json|xml|rss|manifest)|image/svg)#"
+
+  # Content-hashed CSS/JS/SVG built by scripts/build_assets.php → cache forever
+  <If "%{REQUEST_URI} =~ m#^/assets/build/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # Media variants have content-hashed names → cache forever
+  <ElseIf "%{REQUEST_URI} =~ m#^/media/.+\.(avif|webp|png|jpe?g)$#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </ElseIf>
+  # Fonts never change
+  <ElseIf "%{REQUEST_URI} =~ m#\.woff2$#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header set Access-Control-Allow-Origin "*"
+  </ElseIf>
+  # Logos / favicons: 30 days
+  <ElseIf "%{REQUEST_URI} =~ m#^/assets/brand/|^/favicon\.ico$#">
+    Header set Cache-Control "public, max-age=2592000"
+  </ElseIf>
+  # Unhashed source assets (development fallback): revalidate
+  <ElseIf "%{REQUEST_URI} =~ m#^/assets/.+\.(css|js|svg)$#">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </ElseIf>
+  <ElseIf "%{REQUEST_URI} =~ m#\.webmanifest$|browserconfig\.xml$#">
+    Header set Cache-Control "public, max-age=86400"
+  </ElseIf>
+  <ElseIf "%{REQUEST_URI} =~ m#^/files/#">
+    Header set Cache-Control "public, max-age=604800"
+    Header set X-Content-Type-Options "nosniff"
+  </ElseIf>
+
+  # Static files get the same security headers PHP sends for pages.
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # HSTS only over HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
+# ---- Protect sensitive files that might end up in the web root ----------
+<FilesMatch "\.(env|ini|log|sql|sh|bak|dist|lock|md|json\.example)$">
+  Require all denied
+</FilesMatch>
+<Files "manifest.json">
+  Require all granted
+</Files>

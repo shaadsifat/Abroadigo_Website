@@ -1,0 +1,96 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers\Admin;
+
+use App\Controllers\Controller;
+use App\Core\ActivityLog;
+use App\Core\ErrorPages;
+use App\Core\Request;
+use App\Core\Response;
+use App\Core\Session;
+use App\Core\Settings;
+
+final class SettingsController extends Controller
+{
+    private function groups(): array
+    {
+        return require base_path('app/config/settings_fields.php');
+    }
+
+    public function index(Request $request): Response
+    {
+        return Response::redirect(admin_url('settings/general'));
+    }
+
+    public function edit(Request $request, string $group): Response
+    {
+        $groups = $this->groups();
+        if (!isset($groups[$group])) {
+            return ErrorPages::notFound($request);
+        }
+        $errors = Session::get('_errors', []);
+        Session::forget('_errors');
+        return $this->admin('settings', [
+            'groups' => $groups,
+            'active' => $group,
+            'values' => Settings::group($group),
+            'rules'  => require base_path('app/config/field_rules.php'),
+            'errors' => $errors,
+        ]);
+    }
+
+    public function update(Request $request, string $group): Response
+    {
+        $groups = $this->groups();
+        if (!isset($groups[$group])) {
+            return ErrorPages::notFound($request);
+        }
+        $rules = require base_path('app/config/field_rules.php');
+        $values = [];
+        $errors = [];
+
+        foreach ($groups[$group]['fields'] as $field) {
+            $key = $field['key'];
+            $raw = $request->post[$key] ?? null;
+
+            if ($field['type'] === 'bool') {
+                $values["$group.$key"] = !empty($raw);
+                continue;
+            }
+            $value = is_string($raw) ? trim(str_replace("\r\n", "\n", $raw)) : '';
+
+            if ($field['type'] === 'password' && $value === '') {
+                continue; // keep existing secret
+            }
+
+            $max = $rules[$field['rule'] ?? '']['max'] ?? 1000;
+            $error = match (true) {
+                mb_strlen($value) > $max => "Keep this under $max characters.",
+                $value !== '' && $field['type'] === 'email' && !filter_var($value, FILTER_VALIDATE_EMAIL) => 'Enter a valid email address.',
+                $value !== '' && $field['type'] === 'url' && !preg_match('#^https?://#i', $value) => 'Links must start with https:// (or http://).',
+                $value !== '' && $field['type'] === 'number' && !is_numeric($value) => 'Enter a number.',
+                $value !== '' && isset($field['pattern']) && !preg_match('/' . $field['pattern'] . '/', $value) => 'This format is not valid — see the hint below the field.',
+                $field['type'] === 'select' && !array_key_exists($value, $field['options'] ?? []) => 'Choose one of the options.',
+                default => null,
+            };
+            if ($error !== null) {
+                $errors[$key] = $error;
+            }
+            $values["$group.$key"] = $value;
+        }
+
+        if ($errors) {
+            Session::keepInput($request->post);
+            Session::set('_errors', $errors);
+            Session::set('_old_keep', true);
+            return $this->back(admin_url("settings/$group"), 'error', 'Please fix the highlighted fields.');
+        }
+
+        Session::forget('_errors');
+        Settings::save($values);
+        ActivityLog::log('update', 'settings', null, 'Updated settings: ' . $groups[$group]['label']);
+        return $this->back(admin_url("settings/$group"), 'success', $groups[$group]['label'] . ' settings saved.');
+    }
+}

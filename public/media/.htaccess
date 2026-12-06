@@ -1,0 +1,21 @@
+# Uploaded media: never execute scripts here (PLAN 17).
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag engine off
+</IfModule>
+<IfModule php_module>
+  php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pl .py .cgi .shtml
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh|shtml|html?|svg)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI
+
+# Only images live here; stop the front controller from handling misses.
+<IfModule mod_rewrite.c>
+  RewriteEngine Off
+</IfModule>

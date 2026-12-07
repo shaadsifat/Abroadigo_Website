@@ -3,9 +3,13 @@
 export default function initWhyMap(root) {
   const dots = [...root.querySelectorAll('[data-wm-dot]')];
   const chips = [...root.querySelectorAll('[data-wm-chip]')];
-  if (!chips.length) return;
+  const photos = [...root.querySelectorAll('[data-wm-photo]')];
+  let p = 0;
+  const nextPhoto = () => { if (photos.length < 2) return; photos[p].classList.remove('is-on'); p = (p + 1) % photos.length; photos[p].classList.add('is-on'); };
+  if (!chips.length && photos.length < 2) return;
   let i = 0, timer = 0, visible = false, paused = false;
   const show = (n) => {
+    if (!chips.length) return;
     i = (n + chips.length) % chips.length;
     chips.forEach((c, k) => { c.classList.toggle('is-on', k === i); c.tabIndex = k === i ? 0 : -1; });
     dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
@@ -13,7 +17,13 @@ export default function initWhyMap(root) {
   show(0);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const tick = () => { if (visible && !paused && !document.hidden) show(i + 1); };
-  const run = () => { clearInterval(timer); if (visible) timer = setInterval(tick, 2600); };
+  let ptimer = 0;
+  const run = () => {
+    clearInterval(timer); clearInterval(ptimer);
+    if (!visible) return;
+    timer = setInterval(tick, 2600);
+    ptimer = setInterval(() => { if (!document.hidden) nextPhoto(); }, 2500); // photos keep changing even on hover
+  };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.3 }).observe(root);
   root.addEventListener('pointerenter', () => { paused = true; });
   root.addEventListener('pointerleave', () => { paused = false; });

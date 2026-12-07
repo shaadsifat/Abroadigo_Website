@@ -7,7 +7,9 @@ use App\Services\SiteData;
 
 $points = array_values(array_filter($d['points'] ?? [], static fn ($p) => trim((string) ($p['title'] ?? '')) !== ''));
 $btn = Sections::button($d['button'] ?? null);
-$photo = media_picture(isset($d['image']) ? (int) $d['image'] : null, 'why_photo', ['class' => 'wm__img']);
+$ids = array_values(array_filter(array_map(static fn ($r) => (int) ($r['image'] ?? 0), $d['images'] ?? [])));
+if (!$ids && !empty($d['image'])) { $ids = [(int) $d['image']]; } // older single-photo data
+$photos = array_values(array_filter(array_map(static fn ($id) => media_picture($id, 'why_photo', ['class' => 'wm__img']), $ids)));
 $from = trim((string) ($d['from'] ?? '')) ?: 'Dhaka';
 
 // Map projection (Peninsular Malaysia): x = (lng - 99.9) * 92 + 26, y = (6.8 - lat) * 92 + 14; the bottom 100 px of the 640 × 640 viewBox hold the chip + note.
@@ -92,7 +94,7 @@ $labels = ['Kuala Lumpur' => [3.139, 101.687], 'Cyberjaya' => [2.922, 101.650], 
           <text class="wm__ztitle" x="<?= $zx ?>" y="<?= $zy + $zr + 22 ?>">KLANG VALLEY</text>
         </g>
       </svg>
-      <?php if ($photo !== ''): ?><figure class="wm__photo"><?= $photo ?></figure><?php endif; ?>
+      <?php if ($photos): ?><div class="wm__photo"><?php foreach ($photos as $k => $ph): ?><figure class="wm__ph<?= $k === 0 ? ' is-on' : '' ?>" data-wm-photo><?= $ph ?></figure><?php endforeach; ?></div><?php endif; ?>
       <?php if ($dots): ?>
         <div class="wm__chips" aria-live="off">
           <?php foreach ($dots as $i => $dt): $u = $dt['u']; $logo = $u['logo_media_id'] ? media_picture((int) $u['logo_media_id'], 'uni_logo', ['sizes' => '36px', 'alt' => '']) : ''; ?>

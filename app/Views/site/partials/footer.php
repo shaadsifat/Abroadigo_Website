@@ -83,10 +83,6 @@ $social = SiteData::social();
   </div>
 </footer>
 
-<nav class="bottombar" aria-label="Quick contact">
-  <a class="btn btn-whatsapp" href="<?= e(wa_link(wa_msg())) ?>" target="_blank" rel="noopener" data-wa data-wa-source="bottom_bar"><span class="wa-dot"><?= brand_icon('whatsapp') ?></span>WhatsApp</a>
-  <a class="btn btn-primary" href="/contact#form">Free Consultation</a>
-</nav>
 
 <div class="wa-float">
   <a class="wa-float__btn" href="<?= e(wa_link(wa_msg())) ?>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-wa data-wa-source="float"><?= brand_icon('whatsapp') ?></a>

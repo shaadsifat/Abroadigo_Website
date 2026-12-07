@@ -106,16 +106,17 @@
     matchMedia('(min-width: 1280px)').addEventListener('change', (m) => { if (m.matches) setDrawer(false); });
   }
 
-  /* ---------- Bottom bar: hide on fast scroll down, show on scroll up ---------- */
-  const bar = $('.bottombar');
-  if (bar) {
+  /* ---------- Phones/tablets: header slides away when scrolling down, comes back when scrolling up ---------- */
+  const small = matchMedia('(max-width: 1023px)');
+  {
     let lastY = -1, ticking = false; // read scroll position lazily: no forced layout at startup
     addEventListener('scroll', () => {
       if (ticking) return; ticking = true;
       requestAnimationFrame(() => {
         const y = scrollY, dy = lastY < 0 ? 0 : y - lastY;
-        if (dy > 12 && y > 240) bar.classList.add('is-hidden');
-        else if (dy < -6 || y < 120) bar.classList.remove('is-hidden');
+        if (!small.matches || root.classList.contains('drawer-open')) root.classList.remove('hdr-hide');
+        else if (dy > 8 && y > 160) root.classList.add('hdr-hide');
+        else if (dy < -6 || y < 80) root.classList.remove('hdr-hide');
         lastY = y; ticking = false;
       });
     }, { passive: true });

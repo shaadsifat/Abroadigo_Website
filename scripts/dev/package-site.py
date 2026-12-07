@@ -28,7 +28,9 @@ with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
 
 env = open(os.path.join(root, '.env'), encoding='utf8').read()
 key = re.search(r'^APP_KEY=(.*)$', env, re.M).group(1).strip()
-admin = 'abg-office-' + secrets.token_hex(3)
+prev = os.path.join(out, 'env-production.txt')
+m = re.search(r'^ADMIN_PATH=(.+)$', open(prev, encoding='utf8').read(), re.M) if os.path.exists(prev) else None
+admin = m.group(1).strip() if m else 'abg-office-' + secrets.token_hex(3)  # keep the live admin address once chosen
 open(os.path.join(out, 'env-production.txt'), 'w', encoding='utf8', newline='\n').write(f"""# Rename this file to .env and put it in the website folder (next to app/ and public/).
 APP_ENV=production
 APP_DEBUG=false

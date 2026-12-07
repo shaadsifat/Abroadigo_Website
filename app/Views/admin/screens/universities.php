@@ -12,6 +12,7 @@ $featured = count(array_filter($rows, static fn ($r) => $r['is_featured']));
 $live = count(array_filter($rows, static fn ($r) => $r['status'] === 'published'));
 ?>
 <?php $this->start('actions'); ?>
+  <a class="btn btn--secondary" href="<?= e(admin_url('universities/media')) ?>"><?= icon('image') ?>Photos &amp; logos</a>
   <a class="btn btn--secondary" href="<?= e(admin_url('universities/featured')) ?>"><?= icon('star') ?>Featured order</a>
   <button class="btn btn--primary" type="button" data-dialog-open="uni-new"><?= icon('plus') ?>Add university</button>
 <?php $this->stop(); ?>

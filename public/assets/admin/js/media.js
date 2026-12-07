@@ -487,7 +487,7 @@
         $f.find('input[type=hidden]').val(res.id).trigger('change');
         $f.find('.if__preview').html(`<img src="${esc(res.preview)}" alt="${esc(res.alt)}">`).removeClass('is-empty');
         $f.find('[data-if-remove]').prop('hidden', false);
-        $f.find('[data-if-choose]').html(icon('refresh-cw') + 'Change image');
+        $f.find('[data-if-choose]').not('.if__preview').html(icon('refresh-cw') + 'Change image');
       },
     });
   });
@@ -496,7 +496,7 @@
     $f.find('input[type=hidden]').val('').trigger('change');
     $f.find('.if__preview').addClass('is-empty').html(icon('image'));
     $(this).prop('hidden', true);
-    $f.find('[data-if-choose]').html(icon('image') + 'Choose image');
+    $f.find('[data-if-choose]').not('.if__preview').html(icon('image') + 'Choose image');
   });
 
   window.AbgMedia = { pick };

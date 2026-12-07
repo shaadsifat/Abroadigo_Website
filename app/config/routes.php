@@ -99,6 +99,8 @@ return static function (Router $r): void {
                 // Universities, study levels, fields of study (PLAN 10.5)
                 $r->get('universities', [UniversitiesController::class, 'index']);
                 $r->get('universities/featured', [UniversitiesController::class, 'featured']);
+                $r->get('universities/media', [UniversitiesController::class, 'media']);
+                $r->post('universities/{id}/media', [UniversitiesController::class, 'mediaSave']);
                 $r->post('universities/featured', [UniversitiesController::class, 'featuredSave']);
                 $r->get('universities/{id}/programmes-csv', [UniversitiesController::class, 'programmesCsv']);
                 $r->post('universities/{id}/feature', [UniversitiesController::class, 'feature']);

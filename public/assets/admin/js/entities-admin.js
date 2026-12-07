@@ -238,4 +238,37 @@
       toast('success', r.on ? 'Shown in the announcement bar (the newest switched-on notice is used).' : 'Removed from the announcement bar.', 3000);
     }).fail((x) => { el.checked = !el.checked; fail(x); });
   });
+
+  /* ---------- Photos & logos: save each pick at once, update progress + chips ---------- */
+  const $umed = $('[data-umed]');
+  if ($umed.length) {
+    const base = location.pathname.replace(/\/universities\/media.*$/, '');
+    $umed.on('change', '[data-umed-field] input[type=hidden]', function () {
+      const $f = $(this).closest('[data-umed-field]'), $item = $f.closest('[data-umed-item]');
+      const field = $f.data('umed-field'), val = this.value;
+      $f.addClass('is-saving');
+      $.post(`${base}/universities/${$item.data('id')}/media`, { _csrf: CSRF, field, media_id: val })
+        .done((r) => {
+          toast('success', val ? 'Saved. It is live on the site.' : 'Removed.', 2200);
+          const ok = !!val || (field === 'card' && $f.find('.umed__note').length);
+          $item.find(`[data-chip="${field}"]`).toggleClass('is-ok', ok).find('use').attr('href', (i, h) => h.replace(/#i-[\w-]+$/, ok ? '#i-check' : '#i-minus'));
+          if (!val) {
+            $f.find('.umed__note').remove();
+            if (field === 'logo') $f.find('.if__preview').html(`<span class="umed__mono">${esc($item.find('.umed__text b').text().replace(/[^A-Z]/g, '').slice(0, 4))}</span>`);
+            else $f.find('.if__preview').html(`<span class="umed__add">${$('[data-umed-prog="photos"] .umed-prog__ic').html()}Add student photo</span>`);
+          } else { $f.find('.umed__note').remove(); }
+          $item.attr('data-complete', $item.find('[data-chip].is-ok').length === 2 ? 1 : 0);
+          [['logos', r.logos], ['photos', r.photos]].forEach(([k, v]) => {
+            const $p = $(`[data-umed-prog="${k}"]`);
+            $p.find('[data-n]').text(v); $p.find('i').css('width', `${Math.round(v / r.n * 100)}%`);
+          });
+        })
+        .fail(fail).always(() => $f.removeClass('is-saving'));
+    });
+    $('[data-umed-filter]').on('click', function () {
+      $('[data-umed-filter]').removeClass('is-on'); $(this).addClass('is-on');
+      const missing = $(this).data('umed-filter') === 'missing';
+      $umed.find('[data-umed-item]').each(function () { this.hidden = missing && this.dataset.complete === '1'; });
+    });
+  }
 })(jQuery);

@@ -46,6 +46,32 @@ final class UniversitiesController extends EntityController
         return Response::json(['ok' => true, 'featured' => $on, 'count' => (int) DB::value('SELECT COUNT(*) FROM universities WHERE is_featured = 1')]);
     }
 
+    /** Photos & logos: every university's logo and card photo on one screen; each change saves at once. */
+    public function media(Request $request): Response
+    {
+        $rows = DB::all('SELECT id, slug, name, short_name, city, status, logo_media_id, card_media_id, cover_media_id FROM universities ORDER BY sort_order, name');
+        return $this->admin('universities-media', ['rows' => $rows]);
+    }
+
+    public function mediaSave(Request $request, string $id): Response
+    {
+        $u = DB::one('SELECT id, name FROM universities WHERE id = ?', [(int) $id]);
+        $col = ['logo' => 'logo_media_id', 'card' => 'card_media_id'][$request->str('field')] ?? null;
+        if (!$u || !$col) {
+            return Response::json(['error' => 'Not found.'], 404);
+        }
+        $mid = (int) $request->str('media_id') ?: null;
+        if ($mid && !DB::value('SELECT id FROM media WHERE id = ?', [$mid])) {
+            return Response::json(['error' => 'That image no longer exists. Choose it again.'], 422);
+        }
+        DB::update('universities', [$col => $mid, 'updated_at' => date('Y-m-d H:i:s')], 'id = ?', [(int) $id]);
+        \App\Services\ImageService::track('university', (int) $id, $col, $mid);
+        $what = $col === 'logo_media_id' ? 'logo' : 'card photo';
+        ActivityLog::log('update', 'university', (int) $id, ($mid ? 'Set the ' : 'Removed the ') . $what . " of “{$u['name']}”");
+        $done = DB::one('SELECT SUM(logo_media_id IS NOT NULL) AS logos, SUM(card_media_id IS NOT NULL OR cover_media_id IS NOT NULL) AS photos, COUNT(*) AS n FROM universities');
+        return Response::json(['ok' => true, 'logos' => (int) $done['logos'], 'photos' => (int) $done['photos'], 'n' => (int) $done['n']]);
+    }
+
     public function featured(Request $request): Response
     {
         $rows = DB::all('SELECT id, slug, name, short_name, city, logo_media_id, status FROM universities WHERE is_featured = 1 ORDER BY featured_order, name');

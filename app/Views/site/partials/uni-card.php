@@ -9,7 +9,6 @@ $levelNames ??= [];
 $imgId = $u['card_media_id'] ?: null;
 $cover = $imgId ? media_picture((int) $imgId, 'uni_card', ['alt' => '']) : ($u['cover_media_id'] ? media_picture((int) $u['cover_media_id'], 'uni_cover', ['alt' => '', 'sizes' => '(max-width:767px) 100vw, 400px']) : '');
 $logo = $u['logo_media_id'] ? media_picture((int) $u['logo_media_id'], 'uni_logo', ['alt' => '', 'sizes' => '52px']) : '';
-$lv = array_values(array_intersect_key($levelNames, array_flip($u['levels'] ?? [])));
 $city = trim((string) ($u['city'] ?? ''));
 ?>
 <article class="card card--hover card-uni" data-reveal style="--d:<?= ($i ?? 0) % 3 ?>" data-uni="<?= e($u['slug']) ?>">
@@ -22,11 +21,6 @@ $city = trim((string) ($u['city'] ?? ''));
   <div class="card__body">
     <<?= $heading ?> class="card__title"><a class="card__link" href="/universities/<?= e($u['slug']) ?>"><?= e($u['name']) ?></a></<?= $heading ?>>
     <p class="card-uni__city"><?= icon('map-pin', 'icon icon--sm') ?><?= e(\App\Services\SiteData::location($u)) ?></p>
-    <?php if ($lv): ?>
-      <div class="card-uni__lv">
-        <ul role="list" aria-label="Study levels"><?php foreach ($lv as $l): ?><li><?= e(level_short($l)) ?></li><?php endforeach; ?></ul>
-      </div>
-    <?php endif; ?>
     <?php if (($ex = uni_excerpt($u)) !== ''): ?><p class="card-uni__excerpt"><?= e($ex) ?></p><?php endif; ?>
     <div class="card-uni__foot">
       <span class="link-arrow">View university <?= icon('arrow-right') ?></span>

@@ -1,5 +1,5 @@
 <?php
-/** S3 University gallery ribbon: photo + logo + name + study levels, in an endless strip that scrolls by itself.
+/** S3 University gallery ribbon: photo + logo + name, in an endless strip that scrolls by itself.
  *  Drag with the mouse, swipe, or use the arrows; it pauses only while a card is hovered or touched (ugal.js).
  *  Photo = the university's Featured photo (else Cover photo); logo = its Logo (else monogram). */
 use App\Core\DB;
@@ -12,12 +12,6 @@ $eb = (string) ($d['eyebrow'] ?? '');
 $title = trim((string) ($d['title'] ?? ''));
 $btn = Sections::button($d['button'] ?? null);
 $per = ($d['speed'] ?? 'slow') === 'normal' ? 5 : 8; // seconds per card
-// Study levels per university as short tags.
-$short = ['diploma' => 'Diploma', 'bachelors' => "Bachelor's", 'masters' => "Master's", 'phd' => 'PhD'];
-$lv = [];
-foreach (DB::all('SELECT ul.university_id, l.slug, l.name FROM university_levels ul JOIN programme_levels l ON l.id = ul.level_id AND l.is_visible = 1 ORDER BY l.sort_order') as $r) {
-    $lv[(int) $r['university_id']][] = $short[$r['slug']] ?? $r['name'];
-}
 ?>
 <?= $this->partial('site/sections/_open', ['extra' => 'section--tight ugal-sec']) ?>
   <?php if ($eb !== '' || $title !== '' || $btn !== ''): ?>
@@ -53,7 +47,6 @@ foreach (DB::all('SELECT ul.university_id, l.slug, l.name FROM university_levels
           <span class="ucard__body">
             <span class="ucard__name"><?= e($u['name']) ?></span>
             <span class="ucard__city"><?= icon('map-pin', 'icon icon--xs') ?><?= e(SiteData::location($u)) ?></span>
-            <?php if (!empty($lv[(int) $u['id']])): ?><span class="ucard__lv"><?php foreach ($lv[(int) $u['id']] as $l): ?><span><?= e($l) ?></span><?php endforeach; ?></span><?php endif; ?>
           </span>
           <span class="ucard__go" aria-hidden="true"><?= icon('arrow-up-right') ?></span>
         </a>

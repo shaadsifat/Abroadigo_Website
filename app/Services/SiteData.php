@@ -36,7 +36,7 @@ final class SiteData
 
     public static function levels(): array
     {
-        return self::memo('levels', static fn () => DB::all('SELECT id, slug, name, short_text, icon FROM programme_levels WHERE is_visible = 1 ORDER BY sort_order'));
+        return self::memo('levels', static fn () => DB::all('SELECT id, slug, name, short_text, card_desc, card_media_id, typical_duration, icon FROM programme_levels WHERE is_visible = 1 ORDER BY sort_order'));
     }
 
     public static function fields(): array
@@ -144,7 +144,7 @@ final class SiteData
                 ['label' => 'Accommodation', 'url' => '/life-in-malaysia#accommodation', 'icon' => 'house'],
                 ['label' => 'Starter Checklist', 'url' => '/checklist', 'icon' => 'list-checks'],
             ],
-            'Study Levels' => array_map(static fn ($l) => ['label' => $l['name'], 'url' => '/study-levels/' . $l['slug']], self::levels()),
+            'Study Levels' => array_map(static fn ($l) => ['label' => $l['name'], 'url' => '/study-levels/' . $l['slug'], 'icon' => $l['icon'] ?: 'graduation-cap', 'desc' => (string) $l['short_text']], self::levels()),
             'Fields of Study' => array_map(static fn ($f) => ['label' => $f['name'], 'url' => '/fields-of-study/' . $f['slug']], self::fields()),
         ];
     }

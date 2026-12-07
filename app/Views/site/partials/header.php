@@ -104,9 +104,13 @@ $barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
                     <?php foreach (SiteData::studyMega() as $title => $links): ?>
                       <div>
                         <p class="mega__title"><?= e($title) ?></p>
-                        <ul class="mega__list">
+                        <ul class="mega__list<?= isset($links[0]['desc']) ? ' mega__list--rich' : '' ?>">
                           <?php foreach ($links as $l): ?>
-                            <li><a href="<?= e($l['url']) ?>"><?= icon($l['icon'] ?? 'chevron-right') ?><?= e($l['label']) ?></a></li>
+                            <?php if (isset($l['desc'])): ?>
+                              <li><a href="<?= e($l['url']) ?>"><?= icon($l['icon'] ?? 'chevron-right') ?><span><?= e($l['label']) ?><small><?= pt($l['desc']) ?></small></span></a></li>
+                            <?php else: ?>
+                              <li><a href="<?= e($l['url']) ?>"><?= icon($l['icon'] ?? 'chevron-right') ?><?= e($l['label']) ?></a></li>
+                            <?php endif; ?>
                           <?php endforeach; ?>
                         </ul>
                       </div>
@@ -118,7 +122,7 @@ $barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
                         <g transform="translate(268 34) rotate(-28)"><path d="M14 0 L-2 -3 L-8 -12 L-11 -12 L-6 -3 L-12 -2 L-15 -6 L-17 -6 L-15 0 L-17 6 L-15 6 L-12 2 L-6 3 L-11 12 L-8 12 L-2 3 Z" fill="#DC0D1D"/></g>
                       </svg>
                       <h3>Not sure where to start?</h3>
-                      <p>Tell us your results and goals. A counsellor will suggest options that fit — free.</p>
+                      <p>Tell us your results and goals. A counsellor will suggest options that fit - free.</p>
                       <?= wa_button('Chat on WhatsApp', null, 'btn--sm', ['wa-source' => 'mega_study']) ?>
                     </div>
                   </div>

@@ -152,6 +152,8 @@ return [
                             'why' => 'Fits under an icon on phones.', 'example' => 'Library'],
     'level_short'       => ['label' => 'Card text', 'chars' => [30, 110], 'words' => [5, 18], 'max' => 140,
                             'why' => 'Two lines on the study-level card.', 'example' => 'A pathway towards higher education.'],
+    'level_card'        => ['label' => 'Card description', 'chars' => [90, 200], 'words' => [15, 35], 'max' => 240,
+                            'why' => 'Two or three short lines under the level name on the home page card.', 'example' => 'Learn job-ready skills after SSC or O Levels. A diploma can also lead into a related bachelor\'s degree.'],
     'field_subtitle'    => ['label' => 'Subtitle', 'chars' => [20, 70], 'words' => [3, 10], 'max' => 90,
                             'why' => 'One line under the field name on the image tile.', 'example' => 'Business, marketing and entrepreneurship'],
     'who_for'           => ['label' => 'Who it’s for', 'chars' => [100, 360], 'words' => [18, 60], 'max' => 600,

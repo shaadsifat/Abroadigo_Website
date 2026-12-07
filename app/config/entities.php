@@ -111,7 +111,9 @@ return [
             'basic' => ['label' => 'Basic', 'icon' => 'info', 'fields' => [
                 ['key' => 'name', 'label' => 'Level name', 'type' => 'text', 'rule' => 'card_title', 'required' => true],
                 ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
-                ['key' => 'short_text', 'label' => 'Card text', 'type' => 'textarea', 'rule' => 'level_short', 'help' => 'Shown on the level card (home page and the Study Levels page) and as the page intro.'],
+                ['key' => 'short_text', 'label' => 'Card text', 'type' => 'textarea', 'rule' => 'level_short', 'help' => 'One bold line on the level card (home page and the Study Levels page) and the page intro.'],
+                ['key' => 'card_desc', 'label' => 'Card description', 'type' => 'textarea', 'rule' => 'level_card', 'rows' => 3, 'help' => 'The longer text under the bold line on the home page "Choose your path" card.'],
+                ['key' => 'card_media_id', 'label' => 'Card photo', 'type' => 'image', 'slot' => 'level_card', 'help' => 'Shown on the right of the home page card with a soft fade. Students who fit this level.'],
                 ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon', 'half' => true],
                 ['key' => 'typical_duration', 'label' => 'Typical duration', 'type' => 'text', 'rule' => 'duration', 'half' => true, 'help' => 'A typical range. The page adds “varies by university”.'],
                 ['key' => 'image_media_id', 'label' => 'Page image', 'type' => 'image', 'slot' => 'page_hero'],

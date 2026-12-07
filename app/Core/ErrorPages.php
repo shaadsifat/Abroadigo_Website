@@ -19,6 +19,15 @@ final class ErrorPages
                 Response::CACHE_PRIVATE
             );
         }
+        try { // saved 301s (renamed or retired pages)
+            $to = DB::value('SELECT to_url FROM redirects WHERE from_path = ? AND is_active = 1', [rtrim($request->path, '/') ?: '/']);
+            if ($to) {
+                DB::query('UPDATE redirects SET hits = hits + 1 WHERE from_path = ?', [rtrim($request->path, '/') ?: '/']);
+                return Response::redirect((string) $to, 301);
+            }
+        } catch (\Throwable) {
+            // database not ready: fall through to the 404 page
+        }
         self::logNotFound($request);
         return Response::html(View::render('site/errors/404', ['code' => 404]), 404, Response::CACHE_PRIVATE);
     }

@@ -110,7 +110,7 @@ final class SiteData
         return [
             ['label' => 'Home', 'url' => '/', 'mobile_only' => true], // the logo is the home link on desktop
             ['label' => 'About', 'url' => '/about'],
-            ['label' => 'Study in Malaysia', 'url' => '/study-in-malaysia', 'type' => 'mega_study'],
+            ['label' => 'Study in Malaysia', 'url' => '/study-levels', 'type' => 'mega_study'],
             ['label' => 'Universities', 'url' => '/universities', 'type' => 'mega_universities'],
             ['label' => 'Apply Process', 'url' => '/process'],
             ['label' => 'Notices', 'url' => '/notices', 'dot' => self::hasFreshNotice()],
@@ -142,7 +142,7 @@ final class SiteData
                 ['Notices', '/notices'], ['Blog', '/blog'], ['FAQ', '/faq'], ['Contact', '/contact'],
             ],
             'Study in Malaysia' => [
-                ['Why Malaysia', '/study-in-malaysia'], ['Study Levels', '/study-levels'], ['Fields of Study', '/fields-of-study'],
+                ['Why Malaysia', '/#why-malaysia'], ['Study Levels', '/study-levels'], ['Fields of Study', '/fields-of-study'],
             ],
         ];
     }

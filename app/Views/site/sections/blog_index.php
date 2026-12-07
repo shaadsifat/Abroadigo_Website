@@ -1,15 +1,15 @@
 <?php
 /**
  * /blog (PLAN 6.13): category chips (real links), search, featured post, grid 3/2/1, server-side
- * pagination (9 per page); "Load more" enhances it with skeleton cards (blog.js).
+ * pagination (20 per page by default); "Load more" enhances it with skeleton cards (blog.js).
  */
 use App\Services\Blog;
 
-$per = max(3, min(24, (int) ($d['per_page'] ?? 9)));
+$per = max(3, min(50, (int) ($d['per_page'] ?? 20)));
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $q = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 80);
 $cats = array_filter(Blog::categories(), static fn ($c) => (int) $c['n'] > 0);
-$featured = !empty($d['show_featured']) && $q === '' ? Blog::featured() : null;
+$featured = !empty($d['show_featured']) && $q === '' ? Blog::featured(((int) ($d['featured_post'] ?? 0)) ?: null) : null;
 $exclude = $featured ? [(int) $featured['id']] : [];
 [$rows, $total] = Blog::posts(['page' => $page, 'per' => $per, 'q' => $q, 'exclude' => $exclude]);
 $pg = Blog::pager('/blog', $page, $total, $per, ['q' => $q]);

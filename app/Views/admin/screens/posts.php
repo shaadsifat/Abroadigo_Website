@@ -1,4 +1,5 @@
 <?php
+$featuredId = (int) (\App\Services\Blog::featured(((int) (json_decode((string) \App\Core\DB::value("SELECT data FROM page_sections WHERE section_type = 'blog_index' ORDER BY id LIMIT 1"), true)['featured_post'] ?? 0)) ?: null)['id'] ?? 0);
 /** Blog posts list (PLAN 10.8). Vars: $rows, $def, $status, $cat, $q, $counts, $cats */
 $this->layout('admin/layout', [
     'title' => 'Blog',
@@ -71,7 +72,7 @@ $link = static fn (array $over) => $base . (($qs = http_build_query(array_filter
             <td data-label="Post">
               <a class="post-row" href="<?= e($edit) ?>">
                 <span class="post-row__thumb"><?php if ($r['cover_media_id'] && ($src = media_src((int) $r['cover_media_id'], 'card_16x9', 200))): ?><img src="<?= e($src) ?>" alt="" loading="lazy"><?php else: ?><?= icon('newspaper') ?><?php endif; ?></span>
-                <span class="post-row__text"><b><?= e($r['title']) ?><?php if ($r['is_featured']): ?> <span class="post-row__star" title="Featured at the top of the blog"><?= icon('star', 'icon icon--xs') ?></span><?php endif; ?></b><small class="mono">/blog/<?= e($r['slug']) ?></small></span>
+                <span class="post-row__text"><b><?= e($r['title']) ?><?php if ((int) $r['id'] === $featuredId): ?> <span class="post-row__star" title="Featured at the top of the blog"><?= icon('star', 'icon icon--xs') ?></span><?php endif; ?></b><small class="mono">/blog/<?= e($r['slug']) ?></small></span>
               </a>
             </td>
             <td data-label="Category" class="hide-sm"><?= $r['cat_name'] ? e($r['cat_name']) : '<span class="muted">None</span>' ?></td>

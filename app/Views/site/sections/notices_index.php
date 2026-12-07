@@ -1,8 +1,8 @@
 <?php
-/** /notices (PLAN 6.12): type tabs, search, pinned first, 15 per page (?page=N with rel links), Archived tab. */
+/** /notices (PLAN 6.12): type tabs, search, pinned first, 20 per page by default (?page=N with rel links), Archived tab. */
 use App\Services\Blog;
 
-$per = max(5, min(50, (int) ($d['per_page'] ?? 15)));
+$per = max(5, min(50, (int) ($d['per_page'] ?? 20)));
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $type = isset(Blog::NOTICE_TYPES[$_GET['type'] ?? '']) ? (string) $_GET['type'] : '';
 $archived = !empty($_GET['archived']);
@@ -38,6 +38,5 @@ $tab = static fn (array $o) => '/notices' . (($qs = http_build_query(array_filte
     <?php else: ?>
       <div class="blog-empty"><span class="icon-circle"><?= icon('megaphone') ?></span><h2>No notices<?= $type ? ' of this type' : '' ?> right now</h2><p>Follow us here for intake openings, deadlines and events — or ask on WhatsApp.</p></div>
     <?php endif; ?>
-    <p class="nfeed"><a href="/notices/feed.xml"><?= icon('rss', 'icon icon--xs') ?>RSS feed</a></p>
   </div>
 </section>

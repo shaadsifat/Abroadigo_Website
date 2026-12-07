@@ -227,15 +227,16 @@ $types = [
         'label' => 'Blog posts list', 'icon' => 'newspaper', 'thumb' => 'cards',
         'desc' => 'Category chips, search, the featured post and all published posts with pages and “Load more”. Write posts under Blog.',
         'fields' => [
-            ['key' => 'per_page', 'label' => 'Posts per page', 'type' => 'select', 'options' => ['6' => '6', '9' => '9', '12' => '12'], 'default' => '9'],
+            ['key' => 'per_page', 'label' => 'Posts per page', 'type' => 'select', 'options' => ['10' => '10', '20' => '20', '30' => '30', '50' => '50'], 'default' => '20', 'help' => 'Newest posts first. Extra posts go on page 2, 3 and so on.'],
             ['key' => 'show_featured', 'label' => 'Show the featured post large at the top', 'type' => 'toggle', 'default' => true],
+            ['key' => 'featured_post', 'label' => 'Featured post', 'type' => 'select', 'options' => $postOptions, 'default' => '', 'help' => 'The post shown large at the top of the blog. Leave on "Newest post" and the latest post takes this place automatically.'],
         ],
     ],
     'notices_index' => [
         'label' => 'Notices list', 'icon' => 'megaphone', 'thumb' => 'list',
         'desc' => 'All live notices, pinned first, with type tabs, search, pages and the Archived tab. Write notices under Notices.',
         'fields' => [
-            ['key' => 'per_page', 'label' => 'Notices per page', 'type' => 'select', 'options' => ['10' => '10', '15' => '15', '20' => '20'], 'default' => '15'],
+            ['key' => 'per_page', 'label' => 'Notices per page', 'type' => 'select', 'options' => ['10' => '10', '20' => '20', '30' => '30', '50' => '50'], 'default' => '20', 'help' => 'Pinned notices first, then the newest. Extra notices go on page 2, 3 and so on.'],
         ],
     ],
     'events_list' => [

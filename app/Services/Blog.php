@@ -88,7 +88,7 @@ final class Blog
         return array_slice($rows, 0, $n);
     }
 
-    /** The newest featured live post (or the newest post) for the top of /blog. */
+    /** The post chosen in the Blog page settings (if live), else the newest live post, for the top of /blog. */
     public static function featured(?int $categoryPick = null): ?array
     {
         if ($categoryPick) {
@@ -97,7 +97,7 @@ final class Blog
                 return $r;
             }
         }
-        return DB::one('SELECT ' . self::POST_COLS . ' ' . self::postFrom() . ' WHERE ' . self::liveP() . ' ORDER BY p.is_featured DESC, p.published_at DESC LIMIT 1');
+        return DB::one('SELECT ' . self::POST_COLS . ' ' . self::postFrom() . ' WHERE ' . self::liveP() . ' ORDER BY p.published_at DESC, p.id DESC LIMIT 1');
     }
 
     public static function post(string $slug): ?array
@@ -314,7 +314,7 @@ final class Blog
             return $base . ($q ? '?' . http_build_query($q) : '');
         };
         return [
-            'page' => $page, 'pages' => $pages, 'total' => $total,
+            'page' => $page, 'pages' => $pages, 'total' => $total, 'per' => $per,
             'prev' => $page > 1 ? $link($page - 1) : null,
             'next' => $page < $pages ? $link($page + 1) : null,
             'link' => $link,

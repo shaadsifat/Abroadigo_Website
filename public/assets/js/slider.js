@@ -24,15 +24,39 @@ export default function slider(el) {
     el.classList.toggle('is-running', run);
     if (run) timer = setTimeout(() => go(cur + 1), ms);
   };
+  // Endless loop (slide mode): copies of the last and first slide sit at each end, so "next" after the
+  // last slide keeps moving forward; when the copy settles, we jump to the real slide without animation.
+  let head = null, tail = null;
+  const jump = (left) => { track.style.scrollBehavior = 'auto'; track.style.scrollSnapType = 'none'; track.scrollLeft = left; track.offsetWidth; track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; };
+  if (!fade && n > 1) {
+    const copy = (s) => { const c = s.cloneNode(true); c.removeAttribute('data-hs-slide'); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; }); c.querySelectorAll('img').forEach((im) => { im.loading = 'lazy'; im.removeAttribute('fetchpriority'); }); return c; };
+    head = copy(slides[n - 1]); tail = copy(slides[0]);
+    track.prepend(head); track.append(tail);
+    jump(slides[0].offsetLeft);
+    addEventListener('resize', () => jump(slides[cur].offsetLeft), { passive: true });
+    let t = 0;
+    track.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        if (Math.abs(track.scrollLeft - tail.offsetLeft) < 4) jump(slides[0].offsetLeft);
+        else if (Math.abs(track.scrollLeft - head.offsetLeft) < 4) jump(slides[n - 1].offsetLeft);
+      }, 120);
+    }, { passive: true });
+  }
   const go = (i) => {
-    i = (i + n) % n;
-    if (fade) { mark(i); arm(); } else track.scrollTo({ left: slides[i].offsetLeft, behavior: still ? 'auto' : 'smooth' });
+    if (fade) { mark((i + n) % n); arm(); return; }
+    const target = i >= n && tail ? tail : i < 0 && head ? head : slides[(i + n) % n];
+    track.scrollTo({ left: target.offsetLeft, behavior: still ? 'auto' : 'smooth' });
   };
   const pause = (v) => { hold = Math.max(0, hold + (v ? 1 : -1)); arm(); };
 
   if (!fade) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { mark(slides.indexOf(e.target)); arm(); } }), { root: track, threshold: 0.6 });
-    slides.forEach((s) => io.observe(s));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const k = e.target === tail ? 0 : e.target === head ? n - 1 : slides.indexOf(e.target);
+      if (k !== cur || e.target === tail || e.target === head) { mark(k); arm(); }
+    }), { root: track, threshold: 0.6 });
+    [...slides, head, tail].filter(Boolean).forEach((s) => io.observe(s));
   }
   q('[data-hs-prev]')?.addEventListener('click', () => go(cur - 1));
   q('[data-hs-next]')?.addEventListener('click', () => go(cur + 1));

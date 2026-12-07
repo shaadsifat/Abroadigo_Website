@@ -14,7 +14,7 @@ $ogImage ??= og_image_url(null);
 $description ??= (string) setting('seo.default_description', '');
 $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/') . current_path();
 ?><!DOCTYPE html>
-<html lang="en" data-cursor="<?= e(asset('js/cursor.js')) ?>">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

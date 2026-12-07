@@ -108,6 +108,23 @@ return [
                 ['key' => 'body', 'label' => 'About this level', 'type' => 'richtext', 'rule' => 'section_body'],
                 ['key' => 'entry_requirements', 'label' => 'Typical entry requirements', 'type' => 'richtext', 'rule' => 'section_body', 'help' => 'The page always adds “Requirements vary by university and programme.”'],
             ]],
+            'help' => ['label' => 'How we help', 'icon' => 'heart-handshake', 'fields' => [
+                ['key' => 'help_points', 'label' => 'How we help you (one-line points)', 'type' => 'repeater', 'store' => 'json', 'min' => 0, 'max' => 8, 'item' => 'Point',
+                 'help' => 'Shown 4 per row. Eight points fill two even rows.',
+                 'fields' => [
+                    ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon'],
+                    ['key' => 'title', 'label' => 'Title', 'type' => 'text', 'rule' => 'card_title'],
+                    ['key' => 'text', 'label' => 'One line', 'type' => 'text', 'rule' => 'feature_line'],
+                 ]],
+                ['key' => 'outcomes', 'label' => 'Where it can take you', 'type' => 'repeater', 'store' => 'json', 'min' => 0, 'max' => 4, 'item' => 'Outcome',
+                 'help' => 'Up to 4 cards. Describe what students can achieve; never promise results.',
+                 'fields' => [
+                    ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon'],
+                    ['key' => 'title', 'label' => 'Title', 'type' => 'text', 'rule' => 'card_title'],
+                    ['key' => 'text', 'label' => 'Text', 'type' => 'text', 'rule' => 'feature_line'],
+                 ]],
+                ['key' => 'subjects', 'label' => 'Popular subjects at this level', 'type' => 'textarea', 'rule' => 'list_lines', 'rows' => 8, 'help' => 'One subject per line. Shown as chips. General subject names only, no university names.'],
+            ]],
             'faq' => ['label' => 'FAQ', 'icon' => 'circle-help', 'fields' => [$faqRepeater]],
         ],
     ],

@@ -1,6 +1,6 @@
 /* Abroadigo — public site script (vanilla, no dependencies).
    Header state, menus, mobile drawer, bottom bar, announcement, tabs,
-   scroll reveal, and lazy-loading of the graduation-cap cursor. */
+   scroll reveal */
 (() => {
   'use strict';
   const doc = document, root = doc.documentElement;
@@ -192,12 +192,5 @@
   if (pop) {
     const go = () => import(pop.dataset.js).then((m) => m.default(pop)).catch(() => {});
     'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200);
-  }
-
-  /* ---------- Graduation-cap cursor: desktop, fine pointer, motion allowed ---------- */
-  const src = root.dataset.cursor;
-  if (src && !reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const load = () => import(src).then((m) => m.default()).catch(() => {});
-    'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 800);
   }
 })();

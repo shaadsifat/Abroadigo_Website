@@ -181,6 +181,8 @@ return [
                             'why' => 'Optional. Shown under “More detail” on the process page only.'],
     'review_alt'        => ['label' => 'Review text', 'chars' => [40, 600], 'words' => [8, 110], 'max' => 900,
                             'why' => 'The words inside the image, typed out, so Google and screen readers can read the review. Copy it exactly; do not edit what the student wrote.'],
+    'feature_line'      => ['label' => 'One line', 'chars' => [30, 90], 'words' => [5, 16], 'max' => 110,
+                            'why' => 'One short line keeps the 4-per-row cards even.', 'example' => 'We match your results and interests to a major that suits you.'],
     'intake_option'     => ['label' => 'Start option', 'chars' => [4, 30], 'words' => [1, 5], 'max' => 30,
                             'why' => 'Short so it fits the dropdown on a phone. Use intakes the universities have confirmed.', 'example' => 'September 2027 intake'],
     'duration_hint'     => ['label' => 'Estimated time', 'chars' => [3, 20], 'words' => [1, 4], 'max' => 40,

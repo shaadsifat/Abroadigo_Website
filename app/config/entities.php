@@ -137,8 +137,7 @@ return [
                 ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
                 ['key' => 'subtitle', 'label' => 'Subtitle', 'type' => 'text', 'rule' => 'field_subtitle'],
                 ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon', 'half' => true],
-                ['key' => 'art', 'label' => 'Home page animation', 'type' => 'select', 'half' => true, 'options' => ['business' => 'Business (chart + coin)', 'computing' => 'Computing (laptop + gears)', 'engineering' => 'Engineering (gears + atom)', 'creative' => 'Creative (easel + play)', 'hospitality' => 'Hospitality (dish + bell)', 'research' => 'Research (books + magnifier)'],
-                 'help' => 'The moving picture above this field on the home page "Find your direction" section. The first two Example subjects (Content tab) show as chips under it.'],
+                ['key' => 'card_media_id', 'label' => 'Home page photo', 'type' => 'image', 'slot' => 'field_card', 'help' => 'Landscape photo of real students in this field, shown on the home page card. Keep faces well inside the frame. The first two Example subjects (Content tab) show as chips under it.'],
                 ['key' => 'image_media_id', 'label' => 'Page image', 'type' => 'image', 'slot' => 'field_tile_4x5', 'help' => 'Portrait photo for the field page.'],
             ]],
             'content' => ['label' => 'Content', 'icon' => 'book-open', 'fields' => [

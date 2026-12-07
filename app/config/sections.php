@@ -323,6 +323,22 @@ $types = [
             ['key' => 'show_posts', 'label' => 'Show blog posts', 'type' => 'toggle', 'default' => true],
         ],
     ],
+    'review_images' => [
+        'label' => 'Student reviews (images)', 'icon' => 'star', 'thumb' => 'cards',
+        'desc' => 'Review cards from real Abroadigo students, in a slider that moves by itself and can be dragged. Hidden until at least one review is added. Only use real reviews of Abroadigo.',
+        'fields' => [
+            ...$head,
+            ['key' => 'reviews', 'label' => 'Reviews', 'type' => 'repeater', 'min' => 0, 'max' => 12, 'item' => 'Review',
+             'fields' => [
+                ['key' => 'image', 'label' => 'Review image', 'type' => 'image', 'slot' => 'review_card'],
+                ['key' => 'name', 'label' => 'Student name', 'type' => 'text', 'rule' => 'author_name'],
+                ['key' => 'text', 'label' => 'Review text (as written in the image)', 'type' => 'textarea', 'rule' => 'review_alt', 'rows' => 4],
+                ['key' => 'link', 'label' => 'Link to the original review (optional)', 'type' => 'link'],
+             ]],
+            ['key' => 'speed', 'label' => 'Moves on every', 'type' => 'select', 'options' => ['4' => '4 seconds', '5' => '5 seconds', '7' => '7 seconds', '0' => 'Do not move by itself'], 'default' => '5'],
+            $button,
+        ],
+    ],
     'blog_picks' => [
         'label' => 'Blog: 3 picked posts', 'icon' => 'newspaper', 'thumb' => 'cards',
         'desc' => 'Three blog posts you choose, as cards with their cover photos. An empty pick shows the newest post.',

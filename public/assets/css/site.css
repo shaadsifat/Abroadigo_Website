@@ -2105,3 +2105,33 @@ main > .section:last-child { padding-bottom: clamp(48px, 5vw, 72px); }
 .cf .ff--tel { grid-template-columns: 92px 1fr; }
 .cf .ff--tel .ff__label { left: calc(92px + 8px + 17px); }
 .cf__head { margin-bottom: 20px; padding-bottom: 0; border-bottom: 0; }
+
+/* ---------- Student reviews (image cards) ---------- */
+.rv__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
+.rv__top .section-head { margin-bottom: 0; }
+.rv__nav { display: none; gap: 10px; padding-bottom: 6px; }
+@media (min-width: 768px) { .rv__nav { display: flex; } }
+.rv__arrow { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; color: var(--navy-800); cursor: pointer; transition: background-color .25s, color .25s, border-color .25s, transform .3s var(--ease); }
+.rv__arrow:hover { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+.rv__arrow:active { transform: scale(.94); }
+.rv__arrow .icon { width: 20px; height: 20px; }
+.rv { position: relative; margin-top: clamp(26px, 3vw, 40px); }
+.rv__track { --gap: 16px; --w: 84%; list-style: none; margin: 0; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 8px var(--gutter) 26px; scroll-padding-inline: var(--gutter); scrollbar-width: none; cursor: grab; outline: none; overscroll-behavior-x: contain; }
+.rv__track::-webkit-scrollbar { display: none; }
+.rv__track.is-drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.rv__track:focus-visible { box-shadow: inset 0 0 0 3px var(--focus, #2F6FB8); }
+@media (min-width: 640px) { .rv__track { --w: calc((100% - var(--gap)) / 2.15); } }
+@media (min-width: 1024px) {
+  .rv__track { --gap: 24px; --edge: max(var(--gutter), calc((100vw - var(--container)) / 2)); --w: calc((min(100vw - 2 * var(--gutter), var(--container)) - 2 * var(--gap)) / 3);
+    padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
+}
+.rv__item { flex: 0 0 var(--w); scroll-snap-align: start; }
+.rv__card { margin: 0; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(6 38 74 / .04), 0 22px 40px -30px rgb(6 38 74 / .4); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.rv__item:hover .rv__card { transform: translateY(-4px); box-shadow: 0 1px 2px rgb(6 38 74 / .04), 0 30px 50px -30px rgb(6 38 74 / .5); }
+.rv__card picture, .rv__img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 8; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.rv__card figcaption { padding: 10px 16px 12px; border-top: 1px solid var(--line); }
+.rv__src { display: inline-flex; gap: 4px; align-items: center; font-size: .8125rem; font-weight: 600; color: var(--navy-600); }
+.rv__dots { display: flex; justify-content: center; gap: 6px; }
+.rv__dot { width: 7px; height: 7px; border-radius: 999px; background: var(--line-strong, #C5D2E0); transition: width .3s var(--ease), background-color .3s; }
+.rv__dot.is-on { width: 22px; background: var(--red-600); }

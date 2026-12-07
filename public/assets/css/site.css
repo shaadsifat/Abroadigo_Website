@@ -1078,27 +1078,6 @@ select.ff__input { padding-right: 44px; background: #fff url("data:image/svg+xml
 @media (max-width: 599px) { .cmp-bar__list li:not(.is-empty) span { max-width: 72px; } .cmp-bar__list li.is-empty, .cmp-bar__clear { display: none; } .cmp-bar__icon { display: none; } }
 
 /* ---------- University page ---------- */
-.uni-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 5vw, 56px) 0 clamp(36px, 5vw, 64px); background: linear-gradient(180deg, var(--navy-50), #fff); border-bottom: 1px solid var(--line); }
-.uni-hero__path { position: absolute; right: -40px; top: 0; width: min(720px, 70vw); height: 100%; pointer-events: none; z-index: -1; }
-.uni-hero--cover { background: var(--navy-900); color: #fff; padding-top: clamp(200px, 30vw, 340px); border-bottom: 0; }
-.uni-hero__media { position: absolute; inset: 0; z-index: -2; }
-.uni-hero__media .pic { position: absolute; inset: 0; }
-.uni-hero__media img { width: 100%; height: 100%; object-fit: cover; }
-.uni-hero--cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(6 38 74 / .35) 0%, rgb(6 38 74 / .35) 40%, rgb(6 38 74 / .88) 100%); }
-.uni-hero--cover h1, .uni-hero--cover .breadcrumb a, .uni-hero--cover .breadcrumb [aria-current], .uni-hero--cover .uni-hero__place, .uni-hero--cover .uni-hero__tag { color: #fff; }
-.uni-hero--cover .breadcrumb ol { color: rgb(255 255 255 / .75); }
-.uni-hero .breadcrumb { margin-bottom: 22px; }
-.uni-hero__head { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 24px); }
-.uni-hero__logo { display: grid; place-items: center; flex: none; width: clamp(68px, 9vw, 88px); aspect-ratio: 1; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-md); font: 800 clamp(1rem, 1.6vw, 1.25rem)/1 var(--font-head); color: var(--navy-800); overflow: hidden; }
-.uni-hero__logo.has-logo { padding: 10px; }
-.uni-hero__logo .pic, .uni-hero__logo img { width: 100%; height: 100%; object-fit: contain; background: none !important; }
-.uni-hero h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); line-height: 1.12; margin: 0 0 6px; max-width: 24ch; }
-.uni-hero__tag { margin: 0 0 6px; font-size: var(--fs-lead); color: var(--ink-600); }
-.uni-hero__place { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ink-600); font-weight: 500; }
-.uni-hero__chips { margin-top: 22px; }
-.uni-hero--cover .chip { background: rgb(255 255 255 / .14); color: #fff; backdrop-filter: blur(6px); }
-.uni-hero__btns { margin-top: 26px; }
-@media (max-width: 599px) { .uni-hero__head { align-items: flex-start; } .uni-hero__btns .btn { width: 100%; } }
 
 .uni-tabs { position: sticky; top: var(--header-h); z-index: 40; background: rgb(255 255 255 / .97); border-bottom: 1px solid var(--line); transition: top .25s; }
 @supports (backdrop-filter: blur(8px)) { .uni-tabs { background: rgb(255 255 255 / .88); backdrop-filter: blur(10px); } }
@@ -1916,38 +1895,6 @@ html:not(.js) .proc__plane, .proc:not(.is-ready) .proc__plane { display: none; }
 }
 }
 
-/* Illustration motion: transform/opacity only, plays while the item is on screen, faster on hover. */
-.fa-grow, .fa-bob, .fa-type, .fa-rise, .fa-scan, .fa-pop, .fa-blink { transform-box: fill-box; }
-.fa-orbit { transform-box: view-box; animation: fa-spin 28s linear infinite; }
-.fa-spin { transform-box: view-box; animation: fa-spin 9s linear infinite; }
-.fa-spin-r { transform-box: view-box; animation: fa-spin 6s linear infinite reverse; }
-.fa-spin-slow { transform-box: view-box; animation: fa-spin 16s linear infinite; }
-.fa-grow { transform-origin: 50% 100%; animation: fa-grow 3.2s var(--ease) var(--t, 0s) infinite; }
-.fa-draw { stroke-dasharray: 100; animation: fa-draw 3.2s var(--ease) var(--t, 0s) infinite; }
-.fa-pop { animation: fa-pop 3.2s var(--ease) infinite; }
-.fa-bob { animation: fa-bob 3s ease-in-out var(--t, 0s) infinite; }
-.fa-type { transform-origin: 0 50%; animation: fa-type 3.6s var(--ease) var(--t, 0s) infinite; }
-.fa-blink { animation: fa-blink 1.6s ease-in-out var(--t, 0s) infinite; }
-.fa-rise { animation: fa-rise 2.4s ease-out var(--t, 0s) infinite; }
-.fa-swing { transform-box: view-box; animation: fa-swing 2.6s ease-in-out infinite; }
-.fa-pulse { transform-box: view-box; animation: fa-pulse 2s ease-in-out infinite; }
-.fa-scan { animation: fa-scan 5s ease-in-out infinite; }
-.fa-glow { transform-box: view-box; animation: fa-glow 2.4s ease-in-out infinite; }
-@keyframes fa-spin { to { transform: rotate(360deg); } }
-@keyframes fa-grow { 0% { transform: scaleY(.15); } 30%, 80% { transform: scaleY(1); } 100% { transform: scaleY(.15); } }
-@keyframes fa-draw { 0% { stroke-dashoffset: 100; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; opacity: 0; } }
-@keyframes fa-pop { 0%, 35% { opacity: 0; transform: scale(.4); } 50%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes fa-bob { 50% { transform: translateY(-8px); } }
-@keyframes fa-type { 0% { transform: scaleX(0); } 25%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
-@keyframes fa-blink { 50% { opacity: .15; } }
-@keyframes fa-rise { 0% { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
-@keyframes fa-swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
-@keyframes fa-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-@keyframes fa-scan { 0%, 100% { transform: translate(-14px, -18px); } 50% { transform: translate(14px, 22px); } }
-@keyframes fa-glow { 0%, 100% { transform: scale(.85); opacity: .6; } 50% { transform: scale(1.15); opacity: 1; } }
-.fx .fa * { animation-play-state: paused; }
-.fx.is-in .fa *, .no-js .fx .fa * { animation-play-state: running; }
-@media (prefers-reduced-motion: reduce) { .fa * { animation: none !important; } }
 
 /* ---------- Your study journey: picture story (pinned + scroll-scrubbed on desktop, swipe on phones) ---------- */
 .jr__stage { position: relative; display: flex; flex-direction: column; }
@@ -2260,14 +2207,12 @@ html.rvx-lock { overflow: hidden; }
 .office__social b { font: 700 .8125rem/1.3 var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-500); }
 
 /* ---------- University page ---------- */
-.uni-hero2__place { display: flex; align-items: center; gap: 6px; margin: -6px 0 0; color: var(--ink-600); font-size: .9375rem; }
-.uni-hero2 .page-hero__btns { margin-top: 24px; }
 .uh-media { max-width: 560px; }
 .uh-ic .ic__main { aspect-ratio: 16 / 10; }
 .uh-logo { position: absolute; z-index: 3; left: 4px; top: 0; display: grid; place-items: center; width: 76px; height: 76px; padding: 10px; border-radius: 20px; background: #fff;
   box-shadow: 0 18px 34px -14px rgb(6 38 74 / .45); color: var(--navy-800); font: 800 1rem/1 var(--font-head); }
 .uh-logo picture, .uh-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.uh-logo--solo { width: 140px; height: 140px; border-radius: 32px; padding: 18px; justify-self: center; }
+.uh-logo--solo { position: relative; left: auto; top: auto; width: 140px; height: 140px; border-radius: 32px; padding: 18px; margin-inline: auto; border: 1px solid var(--line); }
 .uh-prose { font-size: 1.0625rem; line-height: 1.75; }
 .uh-prose p { margin-bottom: 1em; }
 .ug { margin-top: 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(6 38 74 / .04), 0 24px 48px -36px rgb(6 38 74 / .4); overflow: hidden; }

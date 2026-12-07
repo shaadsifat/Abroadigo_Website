@@ -1488,3 +1488,32 @@ button.segtabs__a.is-on { background: #fff; }
 .ll__del:hover { color: #DC2626; }
 .ll__empty { margin: 8px 0 12px; padding: 14px; border: 1px dashed var(--line, #E2E8F0); border-radius: 12px; color: #64748B; font-size: .875rem; text-align: center; }
 @media (max-width: 640px) { .ll__row { grid-template-columns: 22px 1fr auto; } .ll__url { grid-column: 2 / -1; } }
+
+/* Leads */
+.lead-grid { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 1100px) { .lead-grid { grid-template-columns: minmax(0, 1fr) 360px; } }
+.lead-side { display: grid; gap: 20px; }
+.lead-dl { margin: 0; padding: 8px 24px 20px; display: grid; gap: 0; }
+@media (min-width: 700px) { .lead-dl { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+.lead-dl > div { padding: 14px 0; border-bottom: 1px solid var(--line, #E2E8F0); }
+.lead-dl__wide { grid-column: 1 / -1; }
+.lead-dl dt { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #64748B; margin-bottom: 4px; }
+.lead-dl dd { margin: 0; color: #0F172A; line-height: 1.5; word-break: break-word; }
+.lead-notes { list-style: none; margin: 0; padding: 0 20px 18px; display: grid; gap: 10px; }
+.lead-notes li { padding: 12px 14px; border-radius: 12px; background: #F8FAFC; border: 1px solid var(--line, #E2E8F0); }
+.lead-notes p { margin: 0 0 4px; line-height: 1.5; }
+.lead-notes small { color: #64748B; }
+.card__pad { padding: 16px 20px 20px; }
+.btn--whatsapp { background: #25D366; border-color: #25D366; color: #fff; }
+.btn--whatsapp:hover { background: #1EBE5B; border-color: #1EBE5B; color: #fff; }
+.btn--whatsapp svg { width: 18px; height: 18px; }
+/* SEO tools */
+.seo-add { display: grid; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line, #E2E8F0); align-items: end; }
+@media (min-width: 900px) { .seo-add { grid-template-columns: 1fr 1fr 170px auto; } }
+.seo-add label { display: grid; gap: 6px; font-size: .8125rem; font-weight: 600; color: #475569; }
+.seo-act { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+.seo-act form { margin: 0; }
+tr.is-muted td { opacity: .55; }
+
+.adm-bell { position: relative; }
+.adm-bell__n { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #DC0D1D; color: #fff; font: 700 .6875rem/18px var(--font-body, sans-serif); text-align: center; }

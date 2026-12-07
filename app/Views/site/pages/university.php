@@ -104,7 +104,7 @@ $ld = array_filter([
           <?php if ($levels): ?><p class="ic__badge ic__badge--bottom" data-reveal style="--d:3"><span class="ic__bi ic__bi--red"><?= icon('graduation-cap') ?></span><?= count($levels) ?> study level<?= count($levels) === 1 ? '' : 's' ?></p><?php endif; ?>
         </div>
       <?php else: ?>
-        <span class="uni-hero__logo has-logo uh-logo--solo"><?= $logo !== '' ? $logo : '<span aria-hidden="true">' . e($mono) . '</span>' ?></span>
+        <span class="uh-logo uh-logo--solo"><?= $logo !== '' ? $logo : '<span aria-hidden="true">' . e($mono) . '</span>' ?></span>
       <?php endif; ?>
     </div>
   </div>

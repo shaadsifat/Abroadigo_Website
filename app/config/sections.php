@@ -179,18 +179,6 @@ $types = [
             $buttons,
         ],
     ],
-    'gallery' => [
-        'label' => 'Photo gallery', 'icon' => 'image', 'thumb' => 'gallery', 'phase' => 6,
-        'desc' => 'A grid of photos that open in a lightbox.',
-        'fields' => [
-            $eyebrow, $title,
-            ['key' => 'items', 'label' => 'Photos', 'type' => 'repeater', 'min' => 2, 'max' => 12, 'item' => 'Photo',
-             'fields' => [
-                ['key' => 'image', 'label' => 'Photo', 'type' => 'image', 'slot' => 'gallery_4x3'],
-                ['key' => 'caption', 'label' => 'Caption', 'type' => 'text', 'rule' => 'image_caption'],
-             ]],
-        ],
-    ],
     'logos' => [
         'label' => 'University gallery ribbon', 'icon' => 'building-2', 'thumb' => 'logos',
         'desc' => 'A slow moving row of university cards: student photo, logo and name. Photos and logos come from each university (Universities > edit > Logo / Card photo).',
@@ -353,11 +341,6 @@ $types = [
         'desc' => 'Real student quotes. Stays hidden until at least 3 approved testimonials exist.',
         'fields' => [$eyebrow, $title],
     ],
-    'team' => [
-        'label' => 'Team', 'icon' => 'users', 'thumb' => 'cards4', 'phase' => 8,
-        'desc' => 'Team members from Team. Hidden when there are none.',
-        'fields' => $head,
-    ],
     'contact_hero' => [
         'label' => 'Contact top', 'icon' => 'message-circle', 'thumb' => 'split', 'h1' => 'title',
         'desc' => 'Page title (H1), a short lead and three quick ways to reach us (WhatsApp, email, office from Settings → Contact), with a two-photo collage.',
@@ -406,7 +389,7 @@ $types = [
 ];
 
 $all = array_keys($types);
-$content = ['page_header', 'rich_text', 'image_text', 'features', 'checklist', 'faq', 'stats', 'facts', 'cta', 'gallery'];
+$content = ['page_header', 'rich_text', 'image_text', 'features', 'checklist', 'faq', 'stats', 'facts', 'cta'];
 
 return [
     'types' => $types,
@@ -415,7 +398,7 @@ return [
         'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'map', 'universities_index', 'compare', 'process_timeline', 'blog_index', 'notices_index', 'events_list']))],
         'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider', 'compare']))],
         'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['slider']))],
-        'contact'          => ['label' => 'Contact', 'types' => [...$content, 'contact_hero', 'map', 'contact_form', 'team', 'review_images']],
+        'contact'          => ['label' => 'Contact', 'types' => [...$content, 'contact_hero', 'map', 'contact_form', 'review_images']],
         'process'          => ['label' => 'Apply process', 'types' => [...$content, 'process_preview', 'process_timeline', 'extra_support', 'contact_form', 'review_images', 'blog_picks']],
         'legal'            => ['label' => 'Legal page', 'types' => ['page_header', 'rich_text']],
         'thank-you'        => ['label' => 'Thank-you page', 'types' => ['page_header', 'rich_text', 'cta']],

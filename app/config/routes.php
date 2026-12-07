@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Controllers\Admin\SeoToolsController;
+use App\Controllers\Admin\LeadsController;
 use App\Controllers\Admin\ActivityController;
 use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\DashboardController;
@@ -48,6 +50,12 @@ return static function (Router $r): void {
         // Every screen below needs a signed-in admin.
         $r->group('', ['auth'], static function (Router $r): void {
             $r->get('', [DashboardController::class, 'index']);
+            // Leads: every role (counsellors work them).
+            $r->get('leads', [LeadsController::class, 'index']);
+            $r->get('leads/export.csv', [LeadsController::class, 'export']);
+            $r->get('leads/{id}', [LeadsController::class, 'show']);
+            $r->post('leads/{id}/status', [LeadsController::class, 'status']);
+            $r->post('leads/{id}/note', [LeadsController::class, 'note']);
 
             $r->group('', ['role:super_admin'], static function (Router $r): void {
                 $r->get('settings', [SettingsController::class, 'index']);
@@ -61,6 +69,11 @@ return static function (Router $r): void {
             // Media library (PLAN 13) — super admins and editors.
             $r->group('', ['role:super_admin,editor'], static function (Router $r): void {
                 $r->get('media', [MediaController::class, 'index']);
+                $r->get('seo', [SeoToolsController::class, 'index']);
+                $r->post('seo/redirects', [SeoToolsController::class, 'create']);
+                $r->post('seo/redirects/{id}/toggle', [SeoToolsController::class, 'toggle']);
+                $r->post('seo/redirects/{id}/delete', [SeoToolsController::class, 'delete']);
+                $r->post('seo/missing/forget', [SeoToolsController::class, 'forget']);
                 $r->get('media/list', [MediaController::class, 'list']);
                 $r->post('media/upload', [MediaController::class, 'upload']);
                 $r->post('media/regenerate', [MediaController::class, 'regenerate']);

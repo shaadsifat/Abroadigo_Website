@@ -101,7 +101,8 @@ $palette = [];
           <?= icon('search') ?><span>Search…</span><kbd>Ctrl K</kbd>
         </button>
         <a class="adm-iconbtn" href="/" target="_blank" rel="noopener" data-tip="View site" aria-label="View site (opens in a new tab)"><?= icon('external-link') ?></a>
-        <a class="adm-iconbtn adm-bell" href="<?= e(admin_url('soon/leads')) ?>" data-tip="New leads" aria-label="New leads"><?= icon('bell') ?></a>
+        <?php $newLeads = (int) (\App\Core\DB::value("SELECT COUNT(*) FROM leads WHERE status = 'new'") ?? 0); ?>
+        <a class="adm-iconbtn adm-bell" href="<?= e(admin_url('leads?status=new')) ?>" data-tip="New leads" aria-label="<?= $newLeads ?> new leads"><?= icon('bell') ?><?php if ($newLeads): ?><span class="adm-bell__n"><?= $newLeads > 99 ? '99+' : $newLeads ?></span><?php endif; ?></a>
 
         <div class="adm-menu" data-menu>
           <button class="adm-avatar-btn" type="button" aria-haspopup="true" aria-expanded="false" data-menu-btn>
@@ -179,9 +180,9 @@ $palette = [];
 <!-- Mobile bottom navigation (PLAN 20.2) -->
 <nav class="adm-bottomnav" aria-label="Quick navigation">
   <a href="<?= e(admin_url()) ?>"<?= $active === 'dashboard' ? ' class="is-active" aria-current="page"' : '' ?>><?= icon('layout-dashboard') ?><span>Dashboard</span></a>
-  <a href="<?= e(admin_url('soon/leads')) ?>"<?= $active === 'leads' ? ' class="is-active" aria-current="page"' : '' ?>><?= icon('inbox') ?><span>Leads</span></a>
+  <a href="<?= e(admin_url('leads')) ?>"<?= $active === 'leads' ? ' class="is-active" aria-current="page"' : '' ?>><?= icon('inbox') ?><span>Leads</span></a>
   <?php if (Auth::hasRole('super_admin', 'editor')): ?>
-  <a href="<?= e(admin_url('soon/pages')) ?>"<?= in_array($active, ['pages', 'universities', 'blog', 'notices'], true) ? ' class="is-active"' : '' ?>><?= icon('files') ?><span>Content</span></a>
+  <a href="<?= e(admin_url('pages')) ?>"<?= in_array($active, ['pages', 'universities', 'blog', 'notices'], true) ? ' class="is-active"' : '' ?>><?= icon('files') ?><span>Content</span></a>
   <?php endif; ?>
   <button type="button" data-open-side><?= icon('ellipsis') ?><span>More</span></button>
 </nav>

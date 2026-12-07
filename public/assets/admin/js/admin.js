@@ -298,3 +298,9 @@
   /* ---------------------------------------------------------------- Misc */
   $doc.on('change', '[data-autosubmit]', function () { $(this).closest('form').trigger('submit'); });
 })(jQuery);
+
+/* Forms with data-confirm ask before they submit (e.g. removing a redirect). */
+document.addEventListener('submit', (e) => {
+  const msg = e.target.getAttribute && e.target.getAttribute('data-confirm');
+  if (msg && !window.confirm(msg)) e.preventDefault();
+}, true);

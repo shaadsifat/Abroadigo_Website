@@ -17,7 +17,7 @@ return [
         'title' => null,
         'items' => [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard', 'path' => '', 'roles' => $all],
-            ['key' => 'leads', 'label' => 'Leads', 'icon' => 'inbox', 'path' => 'soon/leads', 'roles' => $all, 'phase' => 9,
+            ['key' => 'leads', 'label' => 'Leads', 'icon' => 'inbox', 'path' => 'leads', 'roles' => $all,
                 'help' => 'Every consultation request from the website, with status, notes and a one-tap WhatsApp reply.'],
         ],
     ],
@@ -42,12 +42,6 @@ return [
                 'help' => 'Short official announcements: intakes, deadlines, office closures.'],
             ['key' => 'blog', 'label' => 'Blog', 'icon' => 'newspaper', 'path' => 'blog/posts', 'roles' => $content,
                 'help' => 'Guides and articles with categories, tags and authors.'],
-            ['key' => 'faqs', 'label' => 'FAQs', 'icon' => 'circle-help', 'path' => 'soon/faqs', 'roles' => $content, 'phase' => 10,
-                'help' => 'Questions and answers, grouped, shown on the FAQ page and across the site.'],
-            ['key' => 'team', 'label' => 'Team', 'icon' => 'users', 'path' => 'soon/team', 'roles' => $content, 'phase' => 10,
-                'help' => 'Counsellor profiles for the About page.'],
-            ['key' => 'testimonials', 'label' => 'Testimonials', 'icon' => 'quote', 'path' => 'soon/testimonials', 'roles' => $content, 'phase' => 10,
-                'help' => 'Real student quotes — shown only with the student\'s permission.'],
         ],
     ],
     [
@@ -55,20 +49,14 @@ return [
         'items' => [
             ['key' => 'media', 'label' => 'Media Library', 'icon' => 'image', 'path' => 'media', 'roles' => $content,
                 'help' => 'Upload any image format; the site serves AVIF and WebP in responsive sizes.'],
-            ['key' => 'menus', 'label' => 'Menus', 'icon' => 'menu', 'path' => 'soon/menus', 'roles' => $content, 'phase' => 11,
-                'help' => 'Header, mega menus, footer columns and legal links.'],
-            ['key' => 'blocks', 'label' => 'Global Blocks', 'icon' => 'blocks', 'path' => 'soon/blocks', 'roles' => $content, 'phase' => 11,
-                'help' => 'Top bar, announcement bar, pre-footer CTA and footer texts.'],
             ['key' => 'settings', 'label' => 'Settings', 'icon' => 'settings', 'path' => 'settings', 'roles' => $super],
-            ['key' => 'seo', 'label' => 'SEO Tools', 'icon' => 'search-check', 'path' => 'soon/seo', 'roles' => $content, 'phase' => 12,
+            ['key' => 'seo', 'label' => 'SEO Tools', 'icon' => 'search-check', 'path' => 'seo', 'roles' => $content,
                 'help' => 'Redirects, 404 log, sitemap status and robots.txt.'],
         ],
     ],
     [
         'title' => 'System',
         'items' => [
-            ['key' => 'users', 'label' => 'Users & Roles', 'icon' => 'user-cog', 'path' => 'soon/users', 'roles' => $super, 'phase' => 11,
-                'help' => 'Admin accounts: super admin, editor and counsellor roles.'],
             ['key' => 'activity', 'label' => 'Activity Log', 'icon' => 'activity', 'path' => 'activity', 'roles' => $super],
             ['key' => 'system', 'label' => 'System Health', 'icon' => 'heart-pulse', 'path' => 'system', 'roles' => $super],
         ],

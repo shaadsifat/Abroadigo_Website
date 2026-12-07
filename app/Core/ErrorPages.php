@@ -20,10 +20,10 @@ final class ErrorPages
             );
         }
         try { // saved 301s (renamed or retired pages)
-            $to = DB::value('SELECT to_url FROM redirects WHERE from_path = ? AND is_active = 1', [rtrim($request->path, '/') ?: '/']);
-            if ($to) {
+            $rd = DB::one('SELECT to_url, code FROM redirects WHERE from_path = ? AND is_active = 1', [rtrim($request->path, '/') ?: '/']);
+            if ($rd) {
                 DB::query('UPDATE redirects SET hits = hits + 1 WHERE from_path = ?', [rtrim($request->path, '/') ?: '/']);
-                return Response::redirect((string) $to, 301);
+                return Response::redirect((string) $rd['to_url'], (int) $rd['code'] === 302 ? 302 : 301);
             }
         } catch (\Throwable) {
             // database not ready: fall through to the 404 page

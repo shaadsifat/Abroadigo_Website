@@ -14,6 +14,9 @@ final class StyleGuideController extends Controller
 {
     public function index(Request $request): Response
     {
+        if (!\App\Core\Auth::id()) { // developer reference: only for signed-in admins on the live site
+            return \App\Core\ErrorPages::notFound($request);
+        }
         return $this->page('pages/style-guide', [
             'unis' => SiteData::universities(),
             'levels' => SiteData::levels(),

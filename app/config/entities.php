@@ -54,7 +54,7 @@ return [
             'images' => ['label' => 'Images', 'icon' => 'image', 'fields' => [
                 ['key' => 'logo_media_id', 'label' => 'Logo', 'type' => 'image', 'slot' => 'uni_logo', 'help' => 'Only with the university’s permission. Until then the monogram badge is shown.'],
                 ['key' => 'cover_media_id', 'label' => 'Cover photo', 'type' => 'image', 'slot' => 'uni_cover', 'help' => 'The wide photo at the top of the landing page. Use your own or licensed photos — never from the university website.'],
-                ['key' => 'card_media_id', 'label' => 'Card photo', 'type' => 'image', 'slot' => 'uni_card', 'help' => 'Leave empty to use the cover photo.'],
+                ['key' => 'card_media_id', 'label' => 'Card photo', 'type' => 'image', 'slot' => 'uni_card', 'help' => 'Shown on the university card and in the home page gallery ribbon. Best: your own photo of students at this campus. Leave empty to use the cover photo.'],
                 ['key' => 'gallery', 'label' => 'Gallery', 'type' => 'repeater', 'store' => 'gallery', 'min' => 0, 'max' => 12, 'item' => 'Photo',
                  'fields' => [['key' => 'image', 'label' => 'Photo', 'type' => 'image', 'slot' => 'gallery_4x3']]],
             ]],

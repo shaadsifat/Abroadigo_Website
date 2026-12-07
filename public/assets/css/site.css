@@ -1723,3 +1723,50 @@ html:not(.js) .proc__plane, .proc:not(.is-ready) .proc__plane { display: none; }
 .nlist--compact .nrow__ex { display: none; }
 .nlist--compact .nrow__title { font-size: 1rem; }
 .latest__posts .post-card__ex { -webkit-line-clamp: 2; }
+
+/* ---------- S3 University gallery ribbon ---------- */
+.ugal-sec__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 28px; }
+.ugal-sec__head .eyebrow { margin: 0; }
+.ugal-sec__title { margin: 10px 0 0; font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
+.ugal { position: relative; overflow: hidden; padding-block: 12px 28px; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ugal:focus-visible { outline: 2px solid var(--navy-600); outline-offset: -2px; }
+.ugal__track { display: flex; gap: 20px; width: max-content; padding-left: 20px; animation: ugal var(--dur, 120s) linear infinite; }
+.ugal:hover .ugal__track, .ugal:focus-within .ugal__track { animation-play-state: paused; }
+@keyframes ugal { to { transform: translateX(-50%); } }
+.ucard { position: relative; display: flex; flex-direction: column; width: 300px; flex: none; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); text-decoration: none; color: var(--navy-800); overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .25s; }
+.ucard:hover, .ucard:focus-visible { transform: translateY(-6px); box-shadow: 0 24px 44px -18px rgb(6 38 74 / .35); border-color: var(--line-strong); }
+.ucard__media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy-800); }
+.ucard__media .pic, .ucard__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.ucard:hover .ucard__media img { transform: scale(1.06); }
+.ucard__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(6 38 74 / .35)); pointer-events: none; }
+.ucard__art { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 90% at 85% 10%, #1A5FA8 0%, var(--navy-800) 55%, var(--navy-900) 100%); }
+.ucard__art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ucard__mono { position: relative; font: 800 2.75rem/1 var(--font-head); letter-spacing: .04em; color: rgb(255 255 255 / .16); transition: color .35s, transform .5s var(--ease); }
+.ucard:hover .ucard__mono { color: rgb(255 255 255 / .3); transform: scale(1.06); }
+.ucard__logo { position: absolute; left: 18px; top: calc(300px * 9 / 16 - 30px); z-index: 2; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 20px -8px rgb(6 38 74 / .35); overflow: hidden; padding: 6px; transition: transform .35s var(--ease-spring); }
+.ucard:hover .ucard__logo { transform: rotate(-4deg) scale(1.06); }
+.ucard__logo .pic, .ucard__logo img { width: 100%; height: 100%; object-fit: contain; }
+.ucard__lm { font: 800 .9375rem/1 var(--font-head); color: var(--navy-800); letter-spacing: .02em; }
+.ucard__body { display: grid; gap: 6px; padding: 40px 18px 18px; min-height: 108px; align-content: start; }
+.ucard__name { font: 700 1rem/1.35 var(--font-head); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ucard__city { display: inline-flex; align-items: center; gap: 5px; font-size: .8125rem; color: var(--ink-500); }
+.ucard__go { position: absolute; right: 16px; top: calc(300px * 9 / 16 + 14px); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--navy-50); color: var(--navy-800); transition: background-color .25s, color .25s, transform .3s var(--ease); }
+.ucard__go .icon { width: 16px; height: 16px; }
+.ucard:hover .ucard__go { background: var(--red-600); color: #fff; transform: rotate(45deg); }
+.ucard:hover .ucard__name { color: var(--navy-600); }
+@media (max-width: 599px) {
+  .ucard { width: 240px; }
+  .ucard__logo { top: calc(240px * 9 / 16 - 26px); width: 52px; height: 52px; border-radius: 14px; left: 14px; }
+  .ucard__go { top: calc(240px * 9 / 16 + 12px); right: 12px; }
+  .ucard__body { padding: 34px 14px 14px; min-height: 96px; }
+  .ucard__name { font-size: .9375rem; }
+  .ucard__mono { font-size: 2.25rem; }
+}
+/* Reduced motion: no auto-scroll; a swipeable row instead (second copy hidden). */
+@media (prefers-reduced-motion: reduce) {
+  .ugal { overflow-x: auto; mask-image: none; scroll-snap-type: x mandatory; }
+  .ugal__track { animation: none; padding-inline: var(--gutter); }
+  .ugal__track > [aria-hidden="true"] { display: none; }
+  .ucard { scroll-snap-align: start; }
+}
+

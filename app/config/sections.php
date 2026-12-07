@@ -164,9 +164,13 @@ $types = [
         ],
     ],
     'logos' => [
-        'label' => 'University logo strip', 'icon' => 'building-2', 'thumb' => 'logos',
-        'desc' => 'A slow marquee of university logos, each linking to its page.',
-        'fields' => [$eyebrow],
+        'label' => 'University gallery ribbon', 'icon' => 'building-2', 'thumb' => 'logos',
+        'desc' => 'A slow moving row of university cards: student photo, logo and name. Photos and logos come from each university (Universities > edit > Logo / Card photo).',
+        'fields' => [
+            $eyebrow, $title,
+            ['key' => 'speed', 'label' => 'Speed', 'type' => 'select', 'options' => ['slow' => 'Slow (recommended)', 'normal' => 'Normal'], 'default' => 'slow'],
+            $button,
+        ],
     ],
     'levels' => [
         'label' => 'Study levels', 'icon' => 'layers', 'thumb' => 'cards6',

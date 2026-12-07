@@ -318,7 +318,7 @@ $types = [
     ],
     'review_images' => [
         'label' => 'Student reviews (images)', 'icon' => 'star', 'thumb' => 'cards',
-        'desc' => 'Review cards from real Abroadigo students, in a slider that moves by itself and can be dragged. Hidden until at least one review is added. Only use real reviews of Abroadigo.',
+        'desc' => 'Review cards from real Abroadigo students, in a slider that moves by itself and can be dragged. Only use real reviews of Abroadigo. Until reviews are added it shows a "share your experience" card.',
         'fields' => [
             ...$head,
             ['key' => 'reviews', 'label' => 'Reviews', 'type' => 'repeater', 'min' => 0, 'max' => 12, 'item' => 'Review',
@@ -328,7 +328,11 @@ $types = [
                 ['key' => 'text', 'label' => 'Review text (as written in the image)', 'type' => 'textarea', 'rule' => 'review_alt', 'rows' => 4],
                 ['key' => 'link', 'label' => 'Link to the original review (optional)', 'type' => 'link'],
              ]],
+            ['key' => 'use_home', 'label' => 'If this list is empty, show the reviews added on the Home page', 'type' => 'toggle', 'default' => true],
             ['key' => 'speed', 'label' => 'Moves on every', 'type' => 'select', 'options' => ['4' => '4 seconds', '5' => '5 seconds', '7' => '7 seconds', '0' => 'Do not move by itself'], 'default' => '5'],
+            ['key' => 'empty_title', 'label' => 'No reviews yet: card title', 'type' => 'text', 'rule' => 'card_title', 'help' => 'Shown only while there are no reviews.'],
+            ['key' => 'empty_text', 'label' => 'No reviews yet: card text', 'type' => 'textarea', 'rule' => 'card_text', 'rows' => 2],
+            ['key' => 'empty_button', 'label' => 'No reviews yet: button', 'type' => 'button'],
             $button,
         ],
     ],
@@ -396,7 +400,7 @@ return [
     'templates' => [
         'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'map', 'universities_index', 'compare', 'process_timeline', 'blog_index', 'notices_index', 'events_list']))],
         'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider', 'compare']))],
-        'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
+        'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['slider']))],
         'contact'          => ['label' => 'Contact', 'types' => [...$content, 'map', 'contact_form', 'team']],
         'process'          => ['label' => 'Apply process', 'types' => [...$content, 'process_preview', 'process_timeline', 'extra_support', 'contact_form', 'review_images', 'blog_picks']],
         'legal'            => ['label' => 'Legal page', 'types' => ['page_header', 'rich_text']],

@@ -30,7 +30,7 @@ final class SiteData
     public static function universities(): array
     {
         return self::memo('unis', static fn () => DB::all(
-            "SELECT id, slug, name, short_name, city FROM universities WHERE status = 'published' ORDER BY sort_order, name"
+            "SELECT id, slug, name, short_name, city, logo_media_id FROM universities WHERE status = 'published' ORDER BY sort_order, name"
         ));
     }
 
@@ -123,12 +123,6 @@ final class SiteData
     public static function studyMega(): array
     {
         return [
-            'Explore' => [
-                ['label' => 'Why Malaysia', 'url' => '/study-in-malaysia', 'icon' => 'globe'],
-                ['label' => 'Life in Malaysia', 'url' => '/life-in-malaysia', 'icon' => 'map'],
-                ['label' => 'Accommodation', 'url' => '/life-in-malaysia#accommodation', 'icon' => 'house'],
-                ['label' => 'Starter Checklist', 'url' => '/checklist', 'icon' => 'list-checks'],
-            ],
             'Study Levels' => array_map(static fn ($l) => ['label' => $l['name'], 'url' => '/study-levels/' . $l['slug'], 'icon' => $l['icon'] ?: 'graduation-cap', 'desc' => (string) $l['short_text']], self::levels()),
             'Fields of Study' => array_map(static fn ($f) => ['label' => $f['name'], 'url' => '/fields-of-study/' . $f['slug']], self::fields()),
         ];
@@ -143,7 +137,6 @@ final class SiteData
             ],
             'Study in Malaysia' => [
                 ['Why Malaysia', '/study-in-malaysia'], ['Study Levels', '/study-levels'], ['Fields of Study', '/fields-of-study'],
-                ['Life in Malaysia', '/life-in-malaysia'], ['Accommodation', '/life-in-malaysia#accommodation'], ['Starter Checklist', '/checklist'],
             ],
         ];
     }

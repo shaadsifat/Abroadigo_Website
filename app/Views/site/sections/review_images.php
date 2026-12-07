@@ -1,10 +1,33 @@
 <?php
 /** Student reviews as images (real Abroadigo reviews only): scroll-snap slider, auto-advance + drag/swipe.
- *  1 card on phones (with a peek of the next), 3 on desktop. Hidden until at least one review has an image. */
+ *  1 card on phones (with a peek of the next), 3 on desktop. With no reviews it shows a "share your experience" card. */
 use App\Services\Sections;
 
-$reviews = array_values(array_filter($d['reviews'] ?? [], static fn ($r) => !empty($r['image'])));
-if (!$reviews) { return; }
+use App\Core\DB;
+
+$withImg = static fn (array $list) => array_values(array_filter($list, static fn ($r) => !empty($r['image'])));
+$reviews = $withImg($d['reviews'] ?? []);
+// Other pages (e.g. About) can reuse the reviews added on the Home page.
+if (!$reviews && (!array_key_exists('use_home', $d) || !empty($d['use_home']))) {
+    $home = DB::value("SELECT s.data FROM page_sections s JOIN pages p ON p.id = s.page_id WHERE p.template = 'home' AND s.section_type = 'review_images' ORDER BY s.id LIMIT 1");
+    $reviews = $home ? $withImg(json_decode((string) $home, true)['reviews'] ?? []) : [];
+}
+if (!$reviews):
+    // No reviews yet: an honest "share your experience" card instead of an empty gap.
+    $eBtn = Sections::button($d['empty_button'] ?? null) ?: '<a class="btn btn-whatsapp" href="' . e(wa_link('Hi Abroadigo, I studied with your help and I would like to share my experience.')) . '" target="_blank" rel="noopener"><span class="wa-dot">' . brand_icon('whatsapp') . '</span>Share your experience</a>';
+?>
+<?= $this->partial('site/sections/_open', ['extra' => 'rv-sec rv-sec--empty']) ?>
+  <div class="container rv-empty">
+    <?= $this->partial('site/sections/_head', ['d' => $d]) ?>
+    <div class="rv-empty__card" data-reveal>
+      <span class="rv-empty__stars" aria-hidden="true"><?= str_repeat(icon('star'), 5) ?></span>
+      <h3 class="rv-empty__t"><?= e(($d['empty_title'] ?? '') ?: 'Studied with Abroadigo?') ?></h3>
+      <p class="rv-empty__p"><?= e(($d['empty_text'] ?? '') ?: 'We would love to hear how your journey went. Your words help the next student decide with confidence.') ?></p>
+      <?= $eBtn ?>
+    </div>
+  </div>
+</section>
+<?php return; endif;
 $btn = Sections::button($d['button'] ?? null);
 $speed = (int) ($d['speed'] ?? 5);
 ?>

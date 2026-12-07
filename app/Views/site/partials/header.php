@@ -130,10 +130,14 @@ $barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
 
               <?php elseif ($type === 'mega_universities'): $unis = SiteData::universities(); ?>
                 <div class="panel panel--mega" id="<?= $pid ?>">
-                  <p class="mega__title">Partner options in Malaysia</p>
+                  <p class="mega__title">Universities we guide students to</p>
                   <div class="mega-unis">
-                    <?php foreach ($unis as $u): ?>
-                      <a href="/universities/<?= e($u['slug']) ?>"><span class="monogram monogram--sm"><?= e(SiteData::monogram($u)) ?></span><?= e($u['name']) ?></a>
+                    <?php foreach ($unis as $u):
+                      $logo = $u['logo_media_id'] ? media_picture((int) $u['logo_media_id'], 'uni_logo', ['alt' => '', 'sizes' => '64px', 'loading' => 'lazy', 'class' => 'mu__img']) : ''; ?>
+                      <a class="mu" href="/universities/<?= e($u['slug']) ?>">
+                        <span class="mu__logo"><?= $logo !== '' ? $logo : '<span class="monogram">' . e(SiteData::monogram($u)) . '</span>' ?></span>
+                        <span class="mu__txt"><span class="mu__name"><?= e($u['name']) ?></span><?php if (($u['city'] ?? '') !== ''): ?><small class="mu__city"><?= e($u['city']) ?></small><?php endif; ?></span>
+                      </a>
                     <?php endforeach; ?>
                   </div>
                   <div class="mega__foot">

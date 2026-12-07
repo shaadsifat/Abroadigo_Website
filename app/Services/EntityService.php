@@ -233,7 +233,7 @@ final class EntityService
             $data['intakes'] = array_values(array_filter($data['intakes'] ?? [], static fn ($r) => $r['month'] !== ''));
             $data['gallery'] = array_values(array_filter($data['gallery'] ?? [], static fn ($r) => !empty($r['image'])));
             $data['entry_requirements'] = array_values(array_filter($data['entry_requirements'] ?? [], static fn ($r) => trim(strip_tags($r['body'])) !== ''));
-            if ($data['is_featured'] && !$data['card_excerpt']) {
+            if (false) { // card text now comes from the overview
                 $warnings['page.card_excerpt'] = 'Featured universities show this text on the home page.';
             }
         }

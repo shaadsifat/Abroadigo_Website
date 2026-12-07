@@ -81,7 +81,7 @@ final class CollectionController extends Controller
     private function autoDescription(string $type, array $p): string
     {
         $src = match ($type) {
-            'university' => pt($p['card_excerpt'] ?? '') ?: 'Study at ' . $p['name'] . ' in Malaysia with free guidance from Abroadigo Education — programmes, entry requirements, intakes and campus life.',
+            'university' => uni_excerpt($p, 300) ?: 'Study at ' . $p['name'] . ' in Malaysia with free guidance from Abroadigo Education — programmes, entry requirements, intakes and campus life.',
             'level' => pt($p['short_text'] ?? '') . ' ' . html_entity_decode(pt($p['who_for'] ?? '')),
             default => pt($p['subtitle'] ?? '') . '. ' . 'Explore subjects, career directions and Malaysian universities with Abroadigo Education.',
         };

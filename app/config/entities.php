@@ -40,7 +40,6 @@ return [
                 ['key' => 'short_name', 'label' => 'Short name (monogram)', 'type' => 'text', 'rule' => 'uni_short', 'help' => 'Shown in a navy badge until the official logo is uploaded.'],
                 ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
                 ['key' => 'tagline', 'label' => 'Tagline', 'type' => 'text', 'rule' => 'uni_tagline', 'help' => 'Optional line under the name on the landing page.'],
-                ['key' => 'card_excerpt', 'label' => 'Card text', 'type' => 'textarea', 'rule' => 'uni_card_excerpt', 'help' => 'Shown on university cards and in search results inside the site.'],
                 ['key' => 'city', 'label' => 'City', 'type' => 'text', 'rule' => 'city', 'half' => true],
                 ['key' => 'state', 'label' => 'State', 'type' => 'text', 'rule' => 'city', 'half' => true],
                 ['key' => 'country', 'label' => 'Country', 'type' => 'text', 'rule' => 'city', 'half' => true, 'help' => 'Shown with the city, e.g. "Subang Jaya, Malaysia".'],
@@ -60,7 +59,7 @@ return [
                  'fields' => [['key' => 'image', 'label' => 'Photo', 'type' => 'image', 'slot' => 'gallery_4x3']]],
             ]],
             'life' => ['label' => 'Overview & life', 'icon' => 'book-open', 'fields' => [
-                ['key' => 'overview', 'label' => 'Overview', 'type' => 'richtext', 'rule' => 'uni_overview', 'help' => 'Two or three short paragraphs: history, campus, what it is known for. Facts only, no fees or rankings.'],
+                ['key' => 'overview', 'label' => 'Overview', 'type' => 'richtext', 'rule' => 'uni_overview', 'help' => 'Two or three short paragraphs: history, campus, what it is known for. Facts only, no fees or rankings. The first lines also show on university cards across the site.'],
                 ['key' => 'highlights', 'label' => 'Highlights', 'type' => 'textarea', 'rule' => 'list_lines', 'store' => 'lines', 'rows' => 6, 'help' => 'One short fact per line (4 to 6 works best). Shown as ticked boxes under At a glance.'],
                 ['key' => 'campus_life', 'label' => 'Campus life', 'type' => 'richtext', 'rule' => 'section_body'],
                 ['key' => 'accommodation_text', 'label' => 'Accommodation near campus', 'type' => 'richtext', 'rule' => 'section_body'],

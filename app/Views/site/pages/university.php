@@ -73,7 +73,7 @@ $related = Catalog::related(['id' => $p['id'], 'city' => $city, 'levels' => $lev
 $ld = array_filter([
     '@context' => 'https://schema.org', '@type' => 'CollegeOrUniversity', 'name' => $name,
     'url' => url('/universities/' . $slug),
-    'description' => pt($p['card_excerpt'] ?? '') ?: null,
+    'description' => uni_excerpt($p, 300) ?: null,
     'logo' => !empty($p['logo_media_id']) ? url(media_src((int) $p['logo_media_id'], 'uni_logo', 256)) : null,
     'image' => !empty($p['cover_media_id']) ? url(media_src((int) $p['cover_media_id'], 'uni_cover', 1440)) : null,
     'foundingDate' => ($p['established_year'] ?? '') !== '' ? (string) $p['established_year'] : null,

@@ -338,3 +338,19 @@ function ptx(?string $text): string
 {
     return trim(html_entity_decode((string) preg_replace('/\[DUMMY[^\]]*\]\s*/i', '', (string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 }
+
+/** University card text: the first lines of the overview (whole words, about $len characters). */
+function uni_excerpt(array $u, int $len = 165): string
+{
+    $raw = strip_tags(str_replace('</p>', '</p> ', (string) ($u['overview'] ?? '')));
+    $text = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(pt($raw), ENT_QUOTES)));
+    if ($text === '') {
+        $text = trim(html_entity_decode(pt(strip_tags((string) ($u['card_excerpt'] ?? ''))), ENT_QUOTES));
+    }
+    if (mb_strlen($text) <= $len) {
+        return $text;
+    }
+    $cut = mb_substr($text, 0, $len);
+    $cut = preg_replace('/\s+\S*$/u', '', $cut) ?? $cut;
+    return rtrim($cut, " ,.;:") . '…';
+}

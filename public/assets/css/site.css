@@ -1770,3 +1770,68 @@ html:not(.js) .proc__plane, .proc:not(.is-ready) .proc__plane { display: none; }
   .ucard { scroll-snap-align: start; }
 }
 
+
+/* ---------- Why Malaysia: reasons + animated map ---------- */
+.wm { display: grid; gap: clamp(36px, 5vw, 64px); align-items: center; }
+@media (min-width: 1024px) { .wm { grid-template-columns: 46fr 54fr; } }
+.wm__title { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); margin: 12px 0 12px; max-width: 20ch; }
+.wm__intro { margin: 0 0 24px; color: var(--ink-600); font-size: 1.0625rem; line-height: 1.7; max-width: 52ch; }
+.wm__list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 4px; }
+.wm__item { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px 12px 12px; margin-inline: -12px; border-radius: 14px; transition: background-color .25s; }
+.wm__item:hover { background: var(--navy-50); }
+.wm__item b { display: block; font: 700 1rem/1.35 var(--font-head); color: var(--navy-800); }
+.wm__item span:not(.wm__tick) { display: block; margin-top: 2px; font-size: .9375rem; line-height: 1.55; color: var(--ink-600); }
+.wm__tick { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 1px; border-radius: 50%; flex: none; background: var(--red-600); color: #fff; box-shadow: 0 6px 14px -6px rgb(220 13 29 / .6); transition: transform .35s var(--ease-spring); }
+.wm__tick .icon { width: 15px; height: 15px; stroke-width: 3; }
+.wm__item:hover .wm__tick { transform: scale(1.12) rotate(-8deg); }
+.js-motion .wm__item[data-reveal] .wm__tick { scale: .4; opacity: 0; transition: scale .5s var(--ease-spring) calc(var(--d, 0) * 90ms + 150ms), opacity .3s calc(var(--d, 0) * 90ms + 150ms), transform .35s var(--ease-spring); }
+.js-motion .wm__item.is-in .wm__tick { scale: 1; opacity: 1; }
+
+.wm__map { position: relative; border-radius: 28px; padding: 8px 8px 0; background: radial-gradient(120% 90% at 20% 0%, #1A5FA8 0%, var(--navy-800) 45%, var(--navy-900) 100%); box-shadow: 0 40px 70px -30px rgb(6 38 74 / .55); overflow: hidden; isolation: isolate; }
+.wm__map::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1.4px); background-size: 18px 18px; }
+.wm__svg { display: block; width: 100%; height: auto; }
+.wm__land { fill: rgb(255 255 255 / .1); stroke: rgb(255 255 255 / .55); stroke-width: 1.4; stroke-linejoin: round; }
+.wm__isle { fill: rgb(255 255 255 / .1); stroke: rgb(255 255 255 / .55); stroke-width: 1.2; }
+.wm__region { fill: rgb(255 255 255 / .28); font: 800 15px var(--font-head); letter-spacing: .32em; text-anchor: middle; }
+.wm__flight { fill: none; stroke: #fff; stroke-opacity: .7; stroke-width: 1.6; stroke-dasharray: 3 7; stroke-linecap: round; }
+.js-motion .wm__flight { animation: wm-dash 1.4s linear infinite; }
+@keyframes wm-dash { to { stroke-dashoffset: -20; } }
+.wm__plane path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.wm__from rect { fill: #fff; }
+.wm__from circle { fill: var(--red-600); }
+.wm__from text { fill: var(--navy-800); font: 700 12px var(--font-body); }
+.wm__hub { fill: var(--red-600); stroke: #fff; stroke-width: 2.5; }
+.wm__pulse { fill: none; stroke: #fff; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.js-motion .wm__pulse { animation: wm-pulse 2.2s var(--ease) infinite; }
+@keyframes wm-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(4.2); opacity: 0; } }
+.wm__lead { stroke: rgb(255 255 255 / .35); stroke-width: 1; stroke-dasharray: 2 4; }
+.wm__zbg { fill: #0A3463; }
+.wm__zgrid line { stroke: rgb(255 255 255 / .07); stroke-width: 1; }
+.wm__zring { fill: none; stroke: rgb(255 255 255 / .8); stroke-width: 2; }
+.wm__city { fill: rgb(255 255 255 / .8); font: 700 9.5px var(--font-body); text-anchor: middle; paint-order: stroke; stroke: #0A3463; stroke-width: 4px; stroke-linejoin: round; }
+.wm__ztitle { fill: rgb(255 255 255 / .75); font: 800 10px var(--font-body); letter-spacing: .24em; text-anchor: middle; }
+.wm__dot { fill: #fff; stroke: var(--navy-800); stroke-width: 2; transform-box: fill-box; transform-origin: center; cursor: pointer; transition: fill .25s, transform .35s var(--ease-spring); }
+.wm__dot.is-on { fill: var(--red-600); stroke: #fff; transform: scale(1.6); }
+.wm__photo { position: absolute; top: 18px; right: 18px; width: 30%; max-width: 200px; margin: 0; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 16px 30px -12px rgb(0 0 0 / .5); rotate: 3deg; transition: rotate .5s var(--ease-spring); }
+.wm__map:hover .wm__photo { rotate: 0deg; }
+.wm__photo .pic, .wm__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wm__chips { position: absolute; left: 18px; bottom: 18px; width: min(320px, calc(100% - 36px)); height: 60px; }
+.wm__chip { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 16px; background: #fff; box-shadow: 0 14px 30px -12px rgb(0 0 0 / .45); text-decoration: none; color: var(--navy-800); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .35s, transform .45s var(--ease); }
+.wm__chip.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.wm__chip:hover b { color: var(--navy-600); }
+.wm__clogo { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid var(--line); background: #fff; padding: 4px; font: 800 .75rem var(--font-head); color: var(--navy-800); overflow: hidden; }
+.wm__clogo .pic, .wm__clogo img { width: 100%; height: 100%; object-fit: contain; }
+.wm__ctext { min-width: 0; display: grid; gap: 2px; }
+.wm__ctext b { font: 700 .9375rem/1.25 var(--font-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wm__ctext small { display: inline-flex; align-items: center; gap: 4px; font-size: .75rem; color: var(--ink-500); }
+.wm__note { position: absolute; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; margin: 0; max-width: 40%; padding: 8px 12px; border-radius: 12px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .2); color: #fff; font-size: .8125rem; font-weight: 600; line-height: 1.35; backdrop-filter: blur(6px); }
+.wm__note .icon { flex: none; color: #FFB4BA; }
+@media (max-width: 599px) {
+  .wm__map { border-radius: 20px; padding: 4px 4px 22px; }
+  .wm__photo { width: 34%; top: 12px; right: 12px; border-width: 3px; border-radius: 12px; }
+  .wm__chips { left: 10px; right: 10px; bottom: 10px; width: auto; height: 56px; }
+  .wm__chip { padding: 6px 12px 6px 6px; } .wm__clogo { width: 40px; height: 40px; }
+  .wm__ctext b { font-size: .875rem; }
+  .wm__note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wm__plane { display: none; } }

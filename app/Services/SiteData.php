@@ -71,6 +71,26 @@ final class SiteData
         return $out;
     }
 
+    /** Approximate centre of Malaysian university towns [lat, lng], for the Why Malaysia map. */
+    public const CITY_COORDS = [
+        'kuala lumpur' => [3.139, 101.687], 'petaling jaya' => [3.107, 101.607], 'subang jaya' => [3.049, 101.581],
+        'bandar sunway' => [3.067, 101.604], 'shah alam' => [3.073, 101.518], 'kota damansara' => [3.155, 101.583],
+        'cyberjaya' => [2.922, 101.650], 'putrajaya' => [2.926, 101.696], 'nilai' => [2.817, 101.800],
+        'bukit jalil' => [3.055, 101.692], 'cheras' => [3.106, 101.726], 'klang' => [3.044, 101.445],
+        'seremban' => [2.725, 101.938], 'semenyih' => [2.951, 101.843], 'kajang' => [2.993, 101.787],
+        'melaka' => [2.189, 102.251], 'johor bahru' => [1.492, 103.741], 'ipoh' => [4.597, 101.090],
+        'george town' => [5.414, 100.329], 'penang' => [5.414, 100.329], 'kota bharu' => [6.125, 102.238],
+    ];
+
+    /** [lat, lng] for a university: its own coordinates if set, else its city's; null if unknown. */
+    public static function coords(array $u): ?array
+    {
+        if (is_numeric($u['map_lat'] ?? null) && is_numeric($u['map_lng'] ?? null)) {
+            return [(float) $u['map_lat'], (float) $u['map_lng']];
+        }
+        return self::CITY_COORDS[mb_strtolower(trim((string) ($u['city'] ?? '')))] ?? null;
+    }
+
     /** "City, Country" for a university (country defaults to Malaysia). */
     public static function location(array $u): string
     {

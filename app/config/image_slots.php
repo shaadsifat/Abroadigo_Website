@@ -45,6 +45,8 @@ return [
         'sizes' => '(max-width:767px) 100vw, (max-width:1279px) 50vw, 400px', 'kind' => 'photo', 'people' => true],
     'field_tile_4x5' => ['label' => 'Field of study tile', 'ratio' => [4, 5], 'min' => [800, 1000], 'rec' => [1200, 1500], 'widths' => [360, 600, 900, 1200],
         'sizes' => '(max-width:767px) 50vw, 33vw', 'kind' => 'photo', 'people' => true, 'tip' => 'Text sits on the bottom 30% — keep that area calm.'],
+    'why_photo' => ['label' => 'Why Malaysia: student photo', 'ratio' => [4, 3], 'min' => [800, 600], 'rec' => [1200, 900], 'widths' => [320, 480, 640, 960],
+        'sizes' => '(max-width:767px) 40vw, 220px', 'kind' => 'photo', 'people' => true, 'tip' => 'A student in Malaysia. Sits on the top corner of the map card. Keep the whole head inside the frame.'],
     'intro_main' => ['label' => 'Home intro: main photo', 'ratio' => [4, 3], 'min' => [1200, 900], 'rec' => [1600, 1200], 'widths' => [480, 720, 960, 1200, 1600],
         'sizes' => '(max-width:1023px) 92vw, 560px', 'kind' => 'photo', 'people' => true, 'tip' => 'Students should be the focus. Keep every head fully inside the frame.'],
     'intro_small' => ['label' => 'Home intro: small photo', 'ratio' => [6, 5], 'min' => [720, 600], 'rec' => [960, 800], 'widths' => [320, 480, 720, 960],

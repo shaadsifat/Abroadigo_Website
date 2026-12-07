@@ -75,6 +75,24 @@ $types = [
             $button,
         ],
     ],
+    'why_malaysia' => [
+        'label' => 'Why Malaysia + map', 'icon' => 'map', 'thumb' => 'split',
+        'desc' => 'Reasons with ticks on the left; an animated map of Malaysia with every university on the right.',
+        'fields' => [
+            ...$head,
+            ['key' => 'points', 'label' => 'Reasons', 'type' => 'repeater', 'min' => 2, 'max' => 6, 'item' => 'Reason',
+             'help' => 'Four or five reasons read best. Facts only.',
+             'fields' => [
+                ['key' => 'title', 'label' => 'Reason', 'type' => 'text', 'rule' => 'reason_title'],
+                ['key' => 'text', 'label' => 'One-line explanation', 'type' => 'text', 'rule' => 'reason_text'],
+             ]],
+            $button,
+            ['key' => 'image', 'label' => 'Student photo on the map', 'type' => 'image', 'slot' => 'why_photo'],
+            ['key' => 'from', 'label' => 'Flight starts from', 'type' => 'text', 'rule' => 'photo_badge', 'half' => true, 'default' => 'Dhaka'],
+            ['key' => 'map_note', 'label' => 'Map note', 'type' => 'text', 'rule' => 'map_note', 'half' => true,
+             'help' => 'University dots come from each university\'s city (or its latitude/longitude if set). Edit them under Universities.'],
+        ],
+    ],
     'features' => [
         'label' => 'Feature cards', 'icon' => 'layout-grid', 'thumb' => 'cards',
         'desc' => 'Cards with an icon, a title and a line of text.',

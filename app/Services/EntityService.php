@@ -597,8 +597,8 @@ final class EntityService
         $checks = [
             $u['city'] ?? '', $u['card_excerpt'] ?? '', $u['overview'] ?? '', $u['cover_media_id'] ?? '', $u['logo_media_id'] ?? '',
             $u['official_url'] ?? '', $u['institution_type'] ?? '', $u['intakes'] && $u['intakes'] !== '[]' ? 1 : '',
-            $u['entry_requirements'] ?? '', $u['address'] ?? '', $levels ?: '', $programmes ?: '', $gallery ?: '',
-            $u['campus_life'] ?? '', $u['facilities'] && $u['facilities'] !== '[]' ? 1 : '',
+            $u['entry_requirements'] ?? '', $u['address'] ?? '', $levels ?: '', $gallery ?: '',
+            $u['campus_life'] ?? '',
         ];
         $filled = count(array_filter($checks, static fn ($v) => $v !== '' && $v !== null && trim(strip_tags((string) $v)) !== '' && !str_starts_with((string) $v, '[DUMMY]')));
         return (int) round($filled / count($checks) * 100);

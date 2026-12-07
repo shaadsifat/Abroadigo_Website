@@ -101,7 +101,6 @@ return static function (Router $r): void {
                 $r->get('universities/media', [UniversitiesController::class, 'media']);
                 $r->post('universities/{id}/media', [UniversitiesController::class, 'mediaSave']);
                 $r->post('universities/featured', [UniversitiesController::class, 'featuredSave']);
-                $r->get('universities/{id}/programmes-csv', [UniversitiesController::class, 'programmesCsv']);
                 $r->post('universities/{id}/feature', [UniversitiesController::class, 'feature']);
                 foreach (['universities' => UniversitiesController::class, 'study-levels' => LevelsController::class, 'fields-of-study' => FieldsController::class,
                           'blog/posts' => PostsController::class, 'notices' => NoticesController::class, 'blog/categories' => CategoriesController::class,

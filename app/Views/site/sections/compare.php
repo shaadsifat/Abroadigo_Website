@@ -21,8 +21,6 @@ $facts = [
     ['layers', 'Study levels', static fn ($u) => $u['level_names'] ? implode(', ', $u['level_names']) : null],
     ['compass', 'Fields', static fn ($u) => $u['field_names'] ? implode(', ', $u['field_names']) : null],
     ['calendar-days', 'Intakes', static fn ($u) => $u['intake_list'] ? implode(', ', array_unique(array_map(static fn ($i) => $months[$i['month']] ?? '', $u['intake_list']))) : null],
-    ['sparkles', 'Facilities', static fn ($u) => $u['facility_list'] ? implode(', ', array_column($u['facility_list'], 'label')) : null],
-    ['list-ordered', 'Programmes listed', static fn ($u) => $u['programme_count'] ? (string) $u['programme_count'] : null],
     ['wallet', 'Fees', static fn ($u) => ($u['fee_note'] ?? '') !== '' ? html_entity_decode(pt($u['fee_note']), ENT_QUOTES) : 'Ask us for current fees'],
 ];
 ?>

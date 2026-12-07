@@ -59,8 +59,6 @@ $statusLabels = $schedule ? ['draft' => 'Draft (hidden)', 'scheduled' => 'Schedu
     <p>Never type fees, rankings, scholarship amounts or intake dates you have not confirmed with the university. Use the fee note and the WhatsApp button instead.</p>
     <h3>Logo and photos</h3>
     <p>University logos are trademarks — upload one only with the university’s permission. Until then a monogram badge (e.g. “MMU”) is shown. Use your own or licensed photos, never ones copied from the university’s website.</p>
-    <h3>Programmes</h3>
-    <p>Add programmes one by one or import a CSV file. Visitors can filter the table by level and field.</p>
   <?php elseif ($type === 'post'): ?>
     <p>Write in the <b>Write</b> tab; category, tags, author and cover are under <b>Details</b>.</p>
     <h3>Headings make the contents list</h3>
@@ -157,7 +155,7 @@ $statusLabels = $schedule ? ['draft' => 'Draft (hidden)', 'scheduled' => 'Schedu
     </button>
     <div class="card pe-card ent-danger">
       <h2 class="pe-card__title">Delete</h2>
-      <p class="pe-note">Removes the <?= e(strtolower($def['label'])) ?>, its page<?= $isUni ? ', programmes, gallery links' : '' ?><?= $def['faq_scope'] ? ' and FAQs' : '' ?>.<?= in_array($type, ['post_category', 'author'], true) ? ' Its posts stay, without a ' . e(strtolower($def['label'])) . '.' : '' ?> Photos stay in the media library.</p>
+      <p class="pe-note">Removes the <?= e(strtolower($def['label'])) ?>, its page<?= $isUni ? ', gallery links' : '' ?><?= $def['faq_scope'] ? ' and FAQs' : '' ?>.<?= in_array($type, ['post_category', 'author'], true) ? ' Its posts stay, without a ' . e(strtolower($def['label'])) . '.' : '' ?> Photos stay in the media library.</p>
       <button class="btn btn--danger-ghost btn--sm" type="button" data-dialog-open="ent-del"><?= icon('trash-2') ?>Delete <?= e(strtolower($def['label'])) ?>…</button>
     </div>
   </aside>

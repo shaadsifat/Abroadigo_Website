@@ -20,7 +20,7 @@ $live = count(array_filter($rows, static fn ($r) => $r['status'] === 'published'
 <?php $this->start('help'); ?>
   <p>The <?= icon('star', 'icon icon--inline') ?> star puts a university on the home page. Set their order under <b>Featured order</b>.</p>
   <h3>Completeness</h3>
-  <p>The bar shows how many recommended details are filled in: city, card text, overview, cover photo, logo, website, type, intakes, entry requirements, address, levels, programmes, gallery, campus life and facilities. Text still marked [DUMMY] does not count.</p>
+  <p>The bar shows how many recommended details are filled in: city, card text, overview, cover photo, logo, website, type, intakes, entry requirements, address, levels, gallery and campus life. Text still marked [DUMMY] does not count.</p>
   <h3>Order on the site</h3>
   <p>The universities page lists them in this order (A–Z by default). Drag the <?= icon('grip-vertical', 'icon icon--inline') ?> handle to change it.</p>
 <?php $this->stop(); ?>

@@ -24,14 +24,12 @@ $crumbs = [['Home', '/'], ['Universities', '/universities'], [$name, null]];
 $cover = media_picture($p['cover_media_id'] ?? null, 'uni_cover', ['alt' => '', 'priority' => true, 'sizes' => '100vw', 'img_class' => 'uni-hero__img']);
 $logo = media_picture($p['logo_media_id'] ?? null, 'uni_logo', ['alt' => $name . ' logo', 'sizes' => '88px', 'priority' => true]);
 
-$programmes = $p['programmes'] ?? [];
 $reqs = array_values(array_filter($p['entry_requirements'] ?? [], static fn ($r) => has_text($r['body'] ?? '')));
 $intakes = $p['intakes'] ?? [];
-$facilities = $p['facilities'] ?? [];
 $gallery = array_values(array_filter($p['gallery'] ?? [], static fn ($g) => !empty($g['image'])));
 $faqs = $p['faqs'] ?? [];
 $hasOverview = has_text($p['overview'] ?? '');
-$hasCampus = has_text($p['campus_life'] ?? '') || $facilities;
+$hasCampus = has_text($p['campus_life'] ?? '');
 $hasAccom = has_text($p['accommodation_text'] ?? '') || !empty($p['accommodation_media_id']);
 $hasMap = trim((string) ($p['address'] ?? '')) !== '' || (($p['map_lat'] ?? '') !== '' && ($p['map_lng'] ?? '') !== '') || ($p['map_url'] ?? '') !== '';
 $months = EntityService::MONTHS;
@@ -39,7 +37,6 @@ $intakeMonths = array_values(array_unique(array_map(static fn ($i) => $months[$i
 
 $tabs = array_filter([
     'overview' => $hasOverview ? 'Overview' : null,
-    'programmes' => $programmes ? 'Programmes' : null,
     'requirements' => $reqs ? 'Entry requirements' : null,
     'intakes' => $intakes ? 'Intakes' : null,
     'campus' => $hasCampus || $hasAccom ? 'Campus life' : null,
@@ -105,12 +102,13 @@ $ld = array_filter([
         <?php if (($p['institution_type'] ?? '') !== ''): ?><div><dt><?= icon('building-2') ?>Type</dt><dd><?= e($p['institution_type']) ?></dd></div><?php endif; ?>
         <?php if (($p['established_year'] ?? '') !== ''): ?><div><dt><?= icon('calendar') ?>Established</dt><dd><?= e($p['established_year']) ?></dd></div><?php endif; ?>
         <?php if ($levels): ?><div><dt><?= icon('layers') ?>Levels</dt><dd><?= e(implode(', ', $levels)) ?></dd></div><?php endif; ?>
+        <?php if ($fields): ?><div><dt><?= icon('compass') ?>Fields</dt><dd><?= e(implode(', ', $fields)) ?></dd></div><?php endif; ?>
         <div><dt><?= icon('calendar-days') ?>Intakes</dt><dd><?= $intakeMonths ? e(implode(', ', $intakeMonths)) : 'Ask us for the next intake' ?></dd></div>
         <div><dt><?= icon('wallet') ?>Fees</dt><dd><?= ($p['fee_note'] ?? '') !== '' ? pt($p['fee_note']) : 'Ask us on WhatsApp for current fees' ?></dd></div>
         <?php if (($p['official_url'] ?? '') !== ''): ?><div><dt><?= icon('globe') ?>Website</dt><dd><a href="<?= e($p['official_url']) ?>" target="_blank" rel="noopener nofollow"><span><?= e(preg_replace('#^https?://(www\.)?|/$#', '', $p['official_url'])) ?></span><?= icon('arrow-up-right', 'icon icon--xs') ?></a></dd></div><?php endif; ?>
       </dl>
       <div class="uni-facts__cta">
-        <p>Free guidance on <?= e($p['short_name'] ?: $name) ?> — programmes, documents and visa.</p>
+        <p>Free guidance on <?= e($p['short_name'] ?: $name) ?>: choosing a course, documents and visa.</p>
         <?= wa_button('Ask a counsellor', $waText, 'btn--block', ['wa-ctx' => 'university-facts']) ?>
       </div>
     </div>
@@ -122,41 +120,6 @@ $ld = array_filter([
         <h2 id="h-overview">Overview</h2>
         <div class="prose"><?= rich($p['overview']) ?></div>
         <?php if ($fields): ?><div class="uni-sec__sub"><h3>Fields of study</h3><ul class="chips"><?php foreach ($fields as $f): ?><li class="chip chip--outline"><?= e($f) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
-      </section>
-    <?php endif; ?>
-
-    <?php if ($programmes): ?>
-      <section class="uni-sec" id="programmes" aria-labelledby="h-prog">
-        <div class="uni-sec__head">
-          <h2 id="h-prog">Programmes</h2>
-          <p class="uni-sec__count"><span data-prog-count><?= count($programmes) ?></span> programme<?= count($programmes) === 1 ? '' : 's' ?></p>
-        </div>
-        <?php
-        $progLevels = array_values(array_unique(array_filter(array_map(static fn ($r) => (int) $r['level_id'], $programmes))));
-        $progFields = array_values(array_unique(array_filter(array_map(static fn ($r) => (int) $r['field_id'], $programmes))));
-        if (count($programmes) > 5): ?>
-        <div class="prog-filter" data-prog-filter hidden>
-          <label class="prog-filter__search"><?= icon('search', 'icon icon--sm') ?><span class="sr-only">Search programmes</span><input type="search" placeholder="Search programmes" data-prog-q></label>
-          <?php if (count($progLevels) > 1): ?><label class="sr-only" for="prog-l">Level</label><select id="prog-l" data-prog-level><option value="">All levels</option><?php foreach ($progLevels as $lid): if (!isset($levelNames[$lid])) { continue; } ?><option value="<?= $lid ?>"><?= e($levelNames[$lid]) ?></option><?php endforeach; ?></select><?php endif; ?>
-          <?php if (count($progFields) > 1): ?><label class="sr-only" for="prog-f">Field</label><select id="prog-f" data-prog-field><option value="">All fields</option><?php foreach ($progFields as $fid): if (!isset($fieldNames[$fid])) { continue; } ?><option value="<?= $fid ?>"><?= e($fieldNames[$fid]) ?></option><?php endforeach; ?></select><?php endif; ?>
-        </div>
-        <?php endif; ?>
-        <div class="prog-table-wrap">
-          <table class="prog-table">
-            <thead><tr><th scope="col">Programme</th><th scope="col">Level</th><th scope="col">Field</th><th scope="col">Duration</th></tr></thead>
-            <tbody>
-              <?php foreach ($programmes as $r): $lid = (int) $r['level_id']; $fid = (int) $r['field_id']; ?>
-                <tr data-prog data-level="<?= $lid ?>" data-field="<?= $fid ?>">
-                  <th scope="row"><?= e($r['name']) ?><?php if (($r['note'] ?? '') !== ''): ?><small><?= pt($r['note']) ?></small><?php endif; ?></th>
-                  <td data-label="Level"><?= e($levelNames[$lid] ?? '—') ?></td>
-                  <td data-label="Field"><?= e($fieldNames[$fid] ?? '—') ?></td>
-                  <td data-label="Duration"><?= e($r['duration'] !== '' ? $r['duration'] : '—') ?></td>
-                </tr>
-              <?php endforeach; ?>
-            </tbody>
-          </table>
-          <p class="prog-empty" data-prog-empty hidden><?= icon('search', 'icon icon--sm') ?>No programme matches. <button type="button" class="link" data-prog-reset>Show all</button></p>
-        </div>
       </section>
     <?php endif; ?>
 
@@ -186,13 +149,8 @@ $ld = array_filter([
 
     <?php if ($hasCampus || $hasAccom): ?>
       <section class="uni-sec" id="campus" aria-labelledby="h-campus">
-        <h2 id="h-campus">Campus life &amp; facilities</h2>
+        <h2 id="h-campus">Campus life</h2>
         <?php if (has_text($p['campus_life'] ?? '')): ?><div class="prose"><?= rich($p['campus_life']) ?></div><?php endif; ?>
-        <?php if ($facilities): ?>
-          <ul class="facilities" role="list">
-            <?php foreach ($facilities as $f): ?><li><span class="icon-circle"><?= icon($f['icon'] ?: 'circle-check') ?></span><?= e($f['label']) ?></li><?php endforeach; ?>
-          </ul>
-        <?php endif; ?>
         <?php if ($hasAccom): $aimg = media_picture($p['accommodation_media_id'] ?? null, 'gallery_4x3', ['alt' => '', 'sizes' => '(max-width: 767px) 100vw, 360px']); ?>
           <div class="accom<?= $aimg !== '' ? ' accom--media' : '' ?>">
             <?php if ($aimg !== ''): ?><div class="accom__media media-frame"><?= $aimg ?></div><?php endif; ?>
@@ -251,11 +209,11 @@ $ld = array_filter([
     <?php if (!$tabs): ?>
       <section class="uni-sec uni-soon">
         <span class="icon-circle"><?= icon('message-circle') ?></span>
-        <div><h2>Details coming soon</h2><p>We are adding programmes, entry requirements and intakes for <?= e($name) ?>. Ask a counsellor on WhatsApp for the latest information today.</p></div>
+        <div><h2>Details coming soon</h2><p>We are adding entry requirements and intakes for <?= e($name) ?>. Ask a counsellor on WhatsApp for the latest information today.</p></div>
       </section>
     <?php endif; ?>
 
-    <p class="disclaimer"><?= icon('info', 'icon icon--sm') ?>Information is a summary for guidance only. Please confirm current programmes, fees and requirements with the university or our counsellors.</p>
+    <p class="disclaimer"><?= icon('info', 'icon icon--sm') ?>Information is a summary for guidance only. Please confirm current courses, fees and requirements with the university or our counsellors.</p>
   </div>
 </div>
 

@@ -148,8 +148,6 @@ final class Catalog
             $u['level_names'] = array_values(array_intersect_key($levels, array_flip($pub['levels'])));
             $u['field_names'] = array_values(array_intersect_key($fields, array_flip($pub['fields'])));
             $u['intake_list'] = EntityService::jsonList($u['intakes']);
-            $u['facility_list'] = EntityService::jsonList($u['facilities']);
-            $u['programme_count'] = (int) DB::value('SELECT COUNT(*) FROM university_programmes WHERE university_id = ?', [$id]);
             $u['monogram'] = SiteData::monogram($u);
             $out[] = $u;
         }

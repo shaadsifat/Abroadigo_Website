@@ -62,23 +62,8 @@ return [
             'life' => ['label' => 'Overview & life', 'icon' => 'book-open', 'fields' => [
                 ['key' => 'overview', 'label' => 'Overview', 'type' => 'richtext', 'rule' => 'uni_overview'],
                 ['key' => 'campus_life', 'label' => 'Campus life', 'type' => 'richtext', 'rule' => 'section_body'],
-                ['key' => 'facilities', 'label' => 'Facilities', 'type' => 'repeater', 'store' => 'json', 'min' => 0, 'max' => 12, 'item' => 'Facility',
-                 'fields' => [
-                    ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon'],
-                    ['key' => 'label', 'label' => 'Facility', 'type' => 'text', 'rule' => 'facility_label'],
-                 ]],
                 ['key' => 'accommodation_text', 'label' => 'Accommodation near campus', 'type' => 'richtext', 'rule' => 'section_body'],
                 ['key' => 'accommodation_media_id', 'label' => 'Accommodation photo', 'type' => 'image', 'slot' => 'gallery_4x3'],
-            ]],
-            'programmes' => ['label' => 'Programmes', 'icon' => 'list-ordered', 'csv' => true, 'fields' => [
-                ['key' => 'programmes', 'label' => 'Programmes', 'type' => 'repeater', 'store' => 'programmes', 'min' => 0, 'max' => 300, 'item' => 'Programme',
-                 'fields' => [
-                    ['key' => 'name', 'label' => 'Programme name', 'type' => 'text', 'rule' => 'programme_name'],
-                    ['key' => 'level_id', 'label' => 'Level', 'type' => 'select', 'options' => '@levels_any', 'half' => true],
-                    ['key' => 'field_id', 'label' => 'Field', 'type' => 'select', 'options' => '@fields_any', 'half' => true],
-                    ['key' => 'duration', 'label' => 'Duration', 'type' => 'text', 'rule' => 'duration', 'half' => true],
-                    ['key' => 'note', 'label' => 'Note', 'type' => 'text', 'rule' => 'item_note', 'half' => true],
-                 ]],
             ]],
             'admissions' => ['label' => 'Admissions', 'icon' => 'clipboard-check', 'fields' => [
                 ['key' => 'entry_requirements', 'label' => 'Entry requirements', 'type' => 'repeater', 'store' => 'json', 'min' => 0, 'max' => 7, 'item' => 'Level',

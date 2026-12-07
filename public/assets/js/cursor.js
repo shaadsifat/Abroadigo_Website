@@ -1,7 +1,7 @@
 /* Abroadigo — graduation-cap cursor (desktop, fine pointer, motion allowed).
-   One cursor that never swaps: the cap sits exactly on the pointer (no lag, so links never
-   "jump"), a soft ring glides after it and grows over anything clickable, and a faint
-   dashed flight trail follows fast movements. One rAF loop that sleeps when idle. */
+   One cursor that never swaps: the cap glides a little behind the pointer with a soft
+   stretch and settles exactly on it when the mouse stops; a ring trails it and grows over
+   anything clickable; a faint dashed trail follows fast moves. One rAF loop, sleeps when idle. */
 export default function initCursor() {
   const doc = document, root = doc.documentElement;
   if (root.classList.contains('cap-cursor')) return;
@@ -32,24 +32,33 @@ export default function initCursor() {
   resize();
   addEventListener('resize', resize, { passive: true });
 
-  const mouse = { x: -100, y: -100 }, last = { x: -100, y: -100 }, rpos = { x: -100, y: -100 };
-  let tilt = 0, running = false, visible = false, hot = false;
+  const mouse = { x: -100, y: -100 }, pos = { x: -100, y: -100 }, rpos = { x: -100, y: -100 };
+  let tilt = 0, stretch = 0, angle = 0, running = false, visible = false, hot = false, prev = 0;
   const trail = [];
   const TRAIL_MS = 380;
+  // Frame-rate independent easing: k = share of the gap closed per 1/60 s.
+  const ease = (k, dt) => 1 - Math.pow(1 - k, dt / 16.67);
 
   const loop = (now) => {
-    // The cap is exactly on the pointer; only its tilt reacts to speed.
-    const vx = mouse.x - last.x, vy = mouse.y - last.y;
-    last.x = mouse.x; last.y = mouse.y;
-    tilt += (Math.max(-18, Math.min(18, vx * 0.9)) - tilt) * 0.2;
-    cap.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) rotate(${tilt.toFixed(2)}deg)`;
-    // The ring glides after it.
-    rpos.x += (mouse.x - rpos.x) * 0.2; rpos.y += (mouse.y - rpos.y) * 0.2;
+    const dt = Math.min(64, prev ? now - prev : 16.67); prev = now;
+    // The hat glides a little behind the pointer and settles exactly on it when you stop.
+    const dx = mouse.x - pos.x, dy = mouse.y - pos.y;
+    const f = ease(0.2, dt);
+    pos.x += dx * f; pos.y += dy * f;
+    // Soft "genie" stretch toward the pointer while it is behind; gone when it catches up.
+    const gap = Math.hypot(dx, dy);
+    if (gap > 0.5) angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    stretch += (Math.min(gap, 60) / 60 * 0.16 - stretch) * ease(0.18, dt);
+    tilt += (Math.max(-14, Math.min(14, dx * 0.35)) - tilt) * ease(0.15, dt);
+    const sx = 1 + stretch, sy = 1 - stretch * 0.5;
+    cap.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotate(${(-angle + tilt).toFixed(1)}deg)`;
+    // The ring trails a touch more, for depth.
+    const g = ease(0.13, dt);
+    rpos.x += (mouse.x - rpos.x) * g; rpos.y += (mouse.y - rpos.y) * g;
     ring.style.transform = `translate3d(${rpos.x.toFixed(2)}px, ${rpos.y.toFixed(2)}px, 0)`;
 
     // Faint flight trail, only while moving quickly and not over a link.
-    const speed = Math.hypot(vx, vy);
-    if (visible && !hot && speed > 6) trail.push({ x: mouse.x, y: mouse.y, t: now });
+    if (visible && !hot && gap > 14) trail.push({ x: pos.x, y: pos.y, t: now });
     while (trail.length && now - trail[0].t > TRAIL_MS) trail.shift();
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     if (trail.length > 2) {
@@ -61,8 +70,12 @@ export default function initCursor() {
       }
     }
 
-    const settled = speed < 0.1 && Math.abs(mouse.x - rpos.x) < 0.15 && Math.abs(mouse.y - rpos.y) < 0.15 && !trail.length && Math.abs(tilt) < 0.1;
-    if (settled) { running = false; return; }
+    const settled = gap < 0.1 && Math.abs(mouse.x - rpos.x) < 0.15 && Math.abs(mouse.y - rpos.y) < 0.15 && !trail.length && Math.abs(tilt) < 0.05 && stretch < 0.002;
+    if (settled) {
+      pos.x = mouse.x; pos.y = mouse.y; tilt = 0; stretch = 0; prev = 0;
+      cap.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+      running = false; return;
+    }
     requestAnimationFrame(loop);
   };
   const wake = () => { if (!running) { running = true; requestAnimationFrame(loop); } };
@@ -95,7 +108,7 @@ export default function initCursor() {
     mouse.x = e.clientX; mouse.y = e.clientY;
     if (!visible) {
       visible = true; el.classList.remove('is-hidden');
-      last.x = rpos.x = mouse.x; last.y = rpos.y = mouse.y;
+      pos.x = rpos.x = mouse.x; pos.y = rpos.y = mouse.y;
     }
     wake();
   }, { passive: true });

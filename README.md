@@ -29,6 +29,6 @@ Without SMTP configured, emails (password resets, lead notifications) are writte
 | `scripts/` | installer, asset build, dev server |
 | `storage/` | originals, caches, logs — not web-accessible |
 
-## Build status
+## Deploying
 
-Phase 1 (Foundation) — done. See PLAN.md Section 23 for the remaining phases.
+See `docs/DEPLOY.md`. Content and images are not in git: `scripts/dev/deploy-bundle.ps1` exports the database and media for the server.

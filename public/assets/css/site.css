@@ -2242,17 +2242,20 @@ html.rvx-lock { overflow: hidden; }
 }
 @media (max-width: 599px) {
   :root {
-    --fs-display: 2rem; --fs-h1: 1.75rem; --fs-h2: 1.5rem; --fs-h3: 1.1875rem; --fs-lead: 1rem; --fs-body: .9688rem; --section-y: 56px;
+    --fs-display: 1.75rem; --fs-h1: 1.5rem; --fs-h2: 1.3125rem; --fs-h3: 1.0625rem; --fs-lead: .9375rem; --fs-body: .9375rem; --section-y: 52px;
   }
   h1 { line-height: 1.15; }
-  .home-intro__title, .cf__title, .jr__title, .lvp-unis__text h2 { font-size: 1.625rem; }
+  .home-intro__title, .cf__title, .jr__title, .lvp-unis__text h2 { font-size: 1.4375rem; }
+  .home-intro__lead, .cf__intro, .lvp-unis__text p { font-size: .9375rem; line-height: 1.65; }
   .section-head { margin-bottom: 24px; }
   .section-head p { font-size: 1rem; }
   .eyebrow { margin-bottom: 10px; letter-spacing: .12em; }
-  .jr__h { font-size: 1.1875rem; }
+  .jr__h { font-size: 1.0625rem; }
+  .jr__p { font-size: .875rem; }
   .lvp-point h3, .lvp-out__card h3, .fx__name { font-size: 1rem; }
   .btn--lg { --h: 50px; font-size: 1rem; }
-  .page-hero h1, .field-hero h1 { font-size: 1.75rem; }
+  .page-hero h1, .field-hero h1 { font-size: 1.5rem; }
+  .page-hero .lead { font-size: .9375rem; }
   .uh-logo { width: 60px; height: 60px; border-radius: 16px; padding: 8px; }
   .ug__item, .ug__row { padding: 14px 16px; }
   .ug__item dd { font-size: 1rem; }
@@ -2342,4 +2345,30 @@ main > .section:nth-of-type(n+3):not(.jr-sec) { content-visibility: auto; contai
   .jr__text { padding-top: 22px; border-top: 1px solid var(--line); margin-inline: var(--gutter); padding-inline: 0; }
   .jr__dots { padding-top: 20px; }
   .jr__btn--m { padding-top: 18px; }
+}
+
+/* Consultation form on phones: lighter card, compact fields */
+@media (max-width: 599px) {
+  .cf { gap: 28px; }
+  .cf__intro { margin-bottom: 20px; }
+  .cf__st { font-size: .9688rem; margin-top: 9px; }
+  .cf__sx { font-size: .875rem; }
+  .cf__step { grid-template-columns: 34px 1fr; gap: 12px; padding-bottom: 16px; }
+  .cf__n { width: 34px; height: 34px; font-size: .875rem; }
+  .cf__step:not(:last-child)::before { left: 16.5px; top: 36px; }
+  .cf__wa { padding: 14px; gap: 12px; }
+  .cf__wa-t { font-size: .9375rem; }
+  .cf__card { margin-inline: calc(var(--gutter) * -0.5); padding: 20px 16px 18px; border-radius: 18px; }
+  .cf__head { margin-bottom: 14px; }
+  .cf__ft { font-size: 1.125rem; }
+  .cf__form { gap: 10px; }
+  .cf .ff__input, .cf .ff__ccv { height: 50px; font-size: .9375rem; border-radius: 11px; }
+  .cf .ff__input { padding: 20px 14px 6px; }
+  .cf select.ff__input { padding-top: 18px; }
+  .cf .ff__label { left: 15px; top: 15px; font-size: .9375rem; }
+  .cf .ff--tel { grid-template-columns: 84px 1fr; gap: 8px; }
+  .cf .ff--tel .ff__label { left: calc(84px + 8px + 15px); }
+  .cf textarea.ff__input { min-height: 88px; padding-top: 22px; }
+  .cf__check { font-size: .8438rem; }
+  .cf__btn { --h: 50px; }
 }

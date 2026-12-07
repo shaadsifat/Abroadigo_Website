@@ -58,7 +58,7 @@ $campus = static fn (string $flag) => '<rect x="-48" y="-74" width="96" height="
 
             <!-- 1 WhatsApp: a real-looking chat -->
             <g data-scene="0">
-              <rect x="222" y="28" width="156" height="266" rx="26" fill="#0B3B6F" filter="url(#jr-sh)"/>
+              <rect x="222" y="28" width="156" height="266" rx="26" fill="#0B3B6F"/>
               <rect x="229" y="35" width="142" height="252" rx="20" fill="#EFF3F8"/>
               <path d="M229 55 a20 20 0 0 1 20 -20 h102 a20 20 0 0 1 20 20 v28 h-142 Z" fill="#075E54"/>
               <circle cx="252" cy="62" r="11" fill="#fff"/><?= $t(252, 66, 'A', 11, 'jr-t', ' text-anchor="middle"') ?>
@@ -68,7 +68,7 @@ $campus = static fn (string $flag) => '<rect x="-48" y="-74" width="96" height="
               <g<?= $fx('o:0>1 y:10>0@.45,.65') ?>><rect x="304" y="178" width="60" height="22" rx="9" fill="#DCF8C6"/><?= $t(312, 192, 'Thank you!', 8.4, 'jr-s jr-d') ?></g>
               <g<?= $fx('o:0>1 y:10>0@.62,.85') ?>><rect x="236" y="208" width="108" height="34" rx="9" fill="#fff" stroke="#F3C5C9"/><?= $check(252, 225, 8) ?><?= $t(266, 222, 'Free session', 8.6, 'jr-t') ?><?= $t(266, 233, 'booked', 8, 'jr-s') ?></g>
               <rect x="236" y="256" width="104" height="22" rx="11" fill="#fff"/><?= $t(248, 270, 'Message', 8, 'jr-s jr-m') ?><circle cx="355" cy="267" r="11" fill="#25D366"/><path d="M351 267 h8 M356 263.5 l3.5 3.5 l-3.5 3.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <g transform="translate(384 48)"><g<?= $fx('s:0>1 o:0>1@0,.2') ?>><circle r="19" fill="#25D366" filter="url(#jr-sh)"/><path d="M-7.5 8.5 l1.8 -5.6 a9.5 9.5 0 1 1 3.8 3.8 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></g></g>
+              <g transform="translate(384 48)"><g<?= $fx('s:0>1 o:0>1@0,.2') ?>><circle r="19" fill="#25D366"/><path d="M-7.5 8.5 l1.8 -5.6 a9.5 9.5 0 1 1 3.8 3.8 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></g></g>
             </g>
 
             <!-- 2 Choosing a university: three campus cards, one picked -->
@@ -92,7 +92,7 @@ $campus = static fn (string $flag) => '<rect x="-48" y="-74" width="96" height="
             <g data-scene="2" transform="translate(<?= 2 * $W ?> 0)">
               <rect x="212" y="176" width="176" height="108" rx="10" fill="#E9EFF7"/>
               <g<?= $fx('y:70>0 o:0>1@.05,.55') ?>>
-                <rect x="232" y="44" width="136" height="196" rx="8" fill="#fff" stroke="#DCE6F2" stroke-width="1.5" filter="url(#jr-sh)"/>
+                <rect x="232" y="44" width="136" height="196" rx="8" fill="#fff" stroke="#DCE6F2" stroke-width="1.5"/>
                 <rect x="232" y="44" width="136" height="6" rx="3" fill="<?= $R ?>"/>
                 <circle cx="300" cy="70" r="10" fill="<?= $N ?>"/><path d="M300 64 l9 4 l-9 4 l-9 -4 Z" fill="#fff"/>
                 <?= $t(300, 98, 'OFFER LETTER', 11, 'jr-t', ' text-anchor="middle" letter-spacing="1.4"') ?>
@@ -144,7 +144,7 @@ $campus = static fn (string $flag) => '<rect x="-48" y="-74" width="96" height="
 
             <!-- 6 Visa received: passport + Student Pass page with stamp -->
             <g data-scene="5" transform="translate(<?= 5 * $W ?> 0)">
-              <rect x="152" y="74" width="112" height="160" rx="10" fill="<?= $N ?>" filter="url(#jr-sh)"/>
+              <rect x="152" y="74" width="112" height="160" rx="10" fill="<?= $N ?>"/>
               <?= $t(208, 104, 'PASSPORT', 10, 'jr-t jr-y', ' text-anchor="middle" letter-spacing="2"') ?>
               <circle cx="208" cy="152" r="22" fill="none" stroke="<?= $Y ?>" stroke-width="1.8"/><path d="M186 152 h44 M208 130 c-12 12 -12 32 0 44 M208 130 c12 12 12 32 0 44" fill="none" stroke="<?= $Y ?>" stroke-width="1.4"/>
               <rect x="284" y="64" width="160" height="180" rx="12" class="jr-card"/>
@@ -156,11 +156,11 @@ $campus = static fn (string $flag) => '<rect x="-48" y="-74" width="96" height="
 
             <!-- 7 Course payment: card + receipt -->
             <g data-scene="6" transform="translate(<?= 6 * $W ?> 0)">
-              <g transform="translate(212 150) rotate(-6)"><rect x="-66" y="-42" width="132" height="84" rx="12" fill="<?= $N ?>" filter="url(#jr-sh)"/><rect x="-50" y="-20" width="20" height="15" rx="3" fill="<?= $Y ?>"/><rect x="-50" y="12" width="60" height="5" rx="2.5" fill="#8DB8E8"/><rect x="-50" y="22" width="36" height="4" rx="2" fill="#5D86B5"/><circle cx="38" cy="-24" r="8" fill="<?= $R ?>" opacity=".9"/><circle cx="48" cy="-24" r="8" fill="<?= $Y ?>" opacity=".85"/></g>
+              <g transform="translate(212 150) rotate(-6)"><rect x="-66" y="-42" width="132" height="84" rx="12" fill="<?= $N ?>"/><rect x="-50" y="-20" width="20" height="15" rx="3" fill="<?= $Y ?>"/><rect x="-50" y="12" width="60" height="5" rx="2.5" fill="#8DB8E8"/><rect x="-50" y="22" width="36" height="4" rx="2" fill="#5D86B5"/><circle cx="38" cy="-24" r="8" fill="<?= $R ?>" opacity=".9"/><circle cx="48" cy="-24" r="8" fill="<?= $Y ?>" opacity=".85"/></g>
               <path d="M286 150 h40" stroke="#C9D7E8" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
               <g transform="translate(286 150)"><g<?= $fx('x:0>36 o:0>1@.05,.4') ?>><path d="M0 -6 l8 6 l-8 6" class="jr-l" stroke="<?= $R ?>"/></g></g>
               <g transform="translate(392 156)"><g<?= $fx('y:30>0 o:0>1@.25,.65') ?>>
-                <path d="M-56 -92 h112 v176 l-14 -8 l-14 8 l-14 -8 l-14 8 l-14 -8 l-14 8 l-14 -8 l-14 8 Z" fill="#fff" stroke="#DCE6F2" stroke-width="1.5" filter="url(#jr-sh)"/>
+                <path d="M-56 -92 h112 v176 l-14 -8 l-14 8 l-14 -8 l-14 8 l-14 -8 l-14 8 l-14 -8 l-14 8 Z" fill="#fff" stroke="#DCE6F2" stroke-width="1.5"/>
                 <?= $t(-42, -68, 'Receipt', 12) ?><?= $t(-42, -55, 'Paid to the university', 7, 'jr-s') ?>
                 <rect x="-42" y="-44" width="84" height="1.4" fill="#E3ECF6"/>
                 <?= $t(-42, -28, 'Tuition fee', 8.6, 'jr-s jr-d') ?><rect x="18" y="-34" width="24" height="5" rx="2.5" class="jr-bar"/>
@@ -176,7 +176,7 @@ $campus = static fn (string $flag) => '<rect x="-48" y="-74" width="96" height="
               <circle cx="170" cy="176" r="6" fill="<?= $N ?>"/><?= $t(170, 206, 'DAC', 12, 'jr-t', ' text-anchor="middle" letter-spacing="1"') ?><?= $t(170, 218, 'Dhaka', 8, 'jr-s', ' text-anchor="middle"') ?>
               <circle cx="430" cy="176" r="12" fill="#FDE8EA"<?= $fx('s:0>1.5 o:0>1@.8,1') ?>/><circle cx="430" cy="176" r="6" fill="<?= $R ?>"/><?= $t(430, 206, 'KUL', 12, 'jr-t jr-r', ' text-anchor="middle" letter-spacing="1"') ?><?= $t(430, 218, 'Kuala Lumpur', 8, 'jr-s', ' text-anchor="middle"') ?>
               <g transform="translate(170 176)"><g<?= $fx('x:0>260@0,.9') ?>><g<?= $fx('y:0>-78@0,.45') ?>><g<?= $fx('y:0>78@.45,.9') ?>><g<?= $fx('r:-48>48@0,.9') ?>>
-                <circle r="17" fill="#fff" filter="url(#jr-sh)"/>
+                <circle r="17" fill="#fff"/>
                 <g fill="<?= $N ?>"><path d="M-12 -2.2 H9 C12.5 -2.2 14 -1 14 0 C14 1 12.5 2.2 9 2.2 H-12 Z"/><path d="M-2 -2 L-8 -13 H-4.5 L5 -2 Z M-2 2 L-8 13 H-4.5 L5 2 Z"/><path d="M-10 -2 L-13.5 -7.5 H-11 L-6.5 -2 Z M-10 2 L-13.5 7.5 H-11 L-6.5 2 Z"/></g>
               </g></g></g></g></g>
               <g transform="translate(300 258)"><g<?= $fx('o:0>1 y:12>0@.1,.4') ?>>
@@ -196,17 +196,17 @@ $campus = static fn (string $flag) => '<rect x="-48" y="-74" width="96" height="
               <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M168 120 H432 M168 206 H432 M234 52 V272 M366 52 V272"/></g>
               <path d="M200 238 H234 V120 H366 V96" fill="none" stroke="<?= $R ?>" stroke-width="2.6" stroke-dasharray="1 6" stroke-linecap="round"/>
               <g transform="translate(200 238)"><circle r="7" fill="<?= $N ?>"/><path d="M-3 0 h6 M0 -3 v6" stroke="#fff" stroke-width="1.6"/></g>
-              <g transform="translate(182 258)"><rect x="-8" y="-9" width="44" height="17" rx="8.5" fill="#fff" filter="url(#jr-sh)"/><?= $t(14, 3, 'Airport', 8, 'jr-t', ' text-anchor="middle"') ?></g>
+              <g transform="translate(182 258)"><rect x="-8" y="-9" width="44" height="17" rx="8.5" fill="#fff"/><?= $t(14, 3, 'Airport', 8, 'jr-t', ' text-anchor="middle"') ?></g>
               <g transform="translate(366 90)"><g<?= $fx('y:-30>0 o:0>1@.6,.85') ?>><path d="M0 14 C-8 4 -12 -1 -12 -8 a12 12 0 0 1 24 0 C12 -1 8 4 0 14 Z" fill="<?= $R ?>"/><circle cy="-8" r="4.5" fill="#fff"/>
-                <g transform="translate(18 -14)"><rect x="0" y="-9" width="50" height="18" rx="9" fill="#fff" filter="url(#jr-sh)"/><?= $t(25, 3.2, 'Campus', 8, 'jr-t', ' text-anchor="middle"') ?></g></g></g>
+                <g transform="translate(18 -14)"><rect x="0" y="-9" width="50" height="18" rx="9" fill="#fff"/><?= $t(25, 3.2, 'Campus', 8, 'jr-t', ' text-anchor="middle"') ?></g></g></g>
               <g transform="translate(200 238)"><g<?= $fx('x:0>34@0,.12') ?>><g<?= $fx('y:0>-118@.12,.45') ?>><g<?= $fx('x:0>132@.45,.75') ?>><g<?= $fx('r:0>-90@.1,.14') ?>>
-                <rect x="-13" y="-8" width="26" height="16" rx="5" fill="<?= $N ?>" filter="url(#jr-sh)"/><rect x="2" y="-5.5" width="7" height="11" rx="2" fill="#8DB8E8"/><rect x="-9" y="-5.5" width="6" height="11" rx="2" fill="#8DB8E8"/>
+                <rect x="-13" y="-8" width="26" height="16" rx="5" fill="<?= $N ?>"/><rect x="2" y="-5.5" width="7" height="11" rx="2" fill="#8DB8E8"/><rect x="-9" y="-5.5" width="6" height="11" rx="2" fill="#8DB8E8"/>
               </g></g></g></g></g>
             </g>
 
             <!-- 10 Accommodation: building + key card -->
             <g data-scene="9" transform="translate(<?= 9 * $W ?> 0)">
-              <rect x="176" y="60" width="132" height="214" rx="10" fill="#fff" stroke="#DCE6F2" stroke-width="1.5" filter="url(#jr-sh)"/>
+              <rect x="176" y="60" width="132" height="214" rx="10" fill="#fff" stroke="#DCE6F2" stroke-width="1.5"/>
               <rect x="176" y="60" width="132" height="16" rx="8" fill="<?= $N ?>"/><rect x="176" y="68" width="132" height="8" fill="<?= $N ?>"/>
               <?php $wi = 0; for ($r = 0; $r < 5; $r++): for ($c = 0; $c < 3; $c++): $wx = 192 + $c * 36; $wy = 88 + $r * 30; ?>
                 <rect x="<?= $wx ?>" y="<?= $wy ?>" width="28" height="18" rx="3" fill="#EEF3F9"/>

@@ -1948,7 +1948,7 @@ html:not(.js) .proc__plane, .proc:not(.is-ready) .proc__plane { display: none; }
 .jr__glow { display: none; }
 .jr__svg { display: block; width: 100%; height: auto; aspect-ratio: 350 / 280; order: 1; touch-action: pan-y; user-select: none; overflow: hidden;
   background: radial-gradient(closest-side, #F1F6FC 55%, rgb(241 246 252 / 0)); }
-.jr-card { fill: #fff; stroke: #E3ECF6; stroke-width: 1.5; filter: url(#jr-sh); }
+.jr-card { fill: #fff; stroke: #DCE6F2; stroke-width: 1.5; }
 .jr-l { fill: none; stroke: var(--navy-800); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .jr-bar { fill: #E3ECF6; }
 .jr-t { font-family: var(--font-head); font-weight: 700; fill: var(--navy-800); }
@@ -2341,3 +2341,15 @@ body:has(.cmp-bar:not([hidden])) .wa-float { display: none; }
 }
 /* University page on phones: the Plan your application card after the main content */
 @media (max-width: 1023px) { .uni-aside { order: 2; } }
+
+/* Performance: sections far below the screen are not rendered until they come close (no layout/paint cost at load). */
+main > .section:nth-of-type(n+3):not(.jr-sec) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Sections off screen keep their animations paused (see site.js). */
+.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
+/* Performance: decorative loops play a few times, then rest (they cost CPU on phones while running). */
+.flight__plane { animation-iteration-count: 2 !important; animation-fill-mode: forwards; }
+.flight__dot, .nav__dot, .wm__pulse { animation-iteration-count: 4 !important; }
+.wa-float__btn::before { animation-iteration-count: 3 !important; }
+.js-motion .ic__ring { animation: none; }
+.js-motion .wm__flight { animation-iteration-count: 6; }

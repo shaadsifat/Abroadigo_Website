@@ -73,7 +73,7 @@ $labels = ['Kuala Lumpur' => [3.139, 101.687], 'Cyberjaya' => [2.922, 101.650], 
         <text class="wm__region" x="<?= $P(4.5, 101.75)[0] ?>" y="<?= $P(4.5, 101.75)[1] ?>">MALAYSIA</text>
         <!-- flight from Bangladesh -->
         <path class="wm__flight" id="wm-route" d="M 18 -6 C 70 60, 120 150, <?= $klx ?> <?= $kly ?>"/>
-        <g class="wm__plane"><path d="M-8 0 L8 0 M1 -7 L5 0 L1 7 M-6 -3.5 L-4 0 L-6 3.5"/><animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear"><mpath href="#wm-route"/></animateMotion></g>
+        <g class="wm__plane"><path d="M-8 0 L8 0 M1 -7 L5 0 L1 7 M-6 -3.5 L-4 0 L-6 3.5"/><animateMotion dur="5.5s" repeatCount="3" fill="freeze" rotate="auto" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear"><mpath href="#wm-route"/></animateMotion></g>
         <g class="wm__from" transform="translate(26 30)"><rect x="-4" y="-15" width="<?= 26 + mb_strlen($from) * 7.4 ?>" height="24" rx="12"/><circle cx="8" cy="-3" r="3.5"/><text x="17" y="1"><?= e($from) ?></text></g>
         <!-- KL hub -->
         <circle cx="<?= $klx ?>" cy="<?= $kly ?>" r="34" fill="url(#wm-glow)"/>

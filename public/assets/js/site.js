@@ -106,6 +106,18 @@
     matchMedia('(min-width: 1280px)').addEventListener('change', (m) => { if (m.matches) setDrawer(false); });
   }
 
+  /* ---------- Performance: pause every animation inside a section while it is off screen ---------- */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      e.target.classList.toggle('is-offscreen', !e.isIntersecting);
+      e.target.querySelectorAll('svg').forEach((svg) => {
+        if (typeof svg.pauseAnimations !== 'function' || !svg.querySelector('animate, animateMotion, animateTransform')) return;
+        e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations();
+      });
+    }), { rootMargin: '100px 0px' });
+    $$('main > section, .pre-footer').forEach((s) => io.observe(s));
+  }
+
   /* ---------- Phones/tablets: header slides away when scrolling down, comes back when scrolling up ---------- */
   const small = matchMedia('(max-width: 1023px)');
   {

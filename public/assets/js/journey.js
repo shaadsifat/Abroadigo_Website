@@ -4,7 +4,7 @@
 export default function initJourney(root) {
   const svg = root.querySelector('.jr__svg');
   const n = parseInt(getComputedStyle(root).getPropertyValue('--n'), 10) || 11;
-  const W = 600;
+  const W = 480;
   const pin = root.querySelector('.jr__pin');
   const desk = matchMedia('(min-width: 1024px) and (min-height: 620px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -97,7 +97,7 @@ export default function initJourney(root) {
     else goTo(i);
   }));
   // Phones: zoom in on the middle of each scene so the drawing is big enough.
-  const fit = () => svg.setAttribute('viewBox', desk.matches || innerWidth >= 700 ? '-80 -40 760 420' : '120 40 360 260');
+  const fit = () => svg.setAttribute('viewBox', desk.matches ? '70 8 460 300' : '125 20 350 280');
   const setup = () => { fit(); if (desk.matches) onScroll(); else render(pos); };
   addEventListener('resize', fit, { passive: true });
   desk.addEventListener('change', setup);

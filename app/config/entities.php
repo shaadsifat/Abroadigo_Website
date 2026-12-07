@@ -152,6 +152,29 @@ return [
         ],
     ],
 
+    'post' => [
+        'table' => 'posts', 'label' => 'Post', 'plural' => 'Posts', 'icon' => 'newspaper',
+        'admin' => 'blog/posts', 'nav' => 'blog', 'public' => 'blog/', 'title_key' => 'title',
+        'image_key' => 'cover_media_id', 'status' => 'status', 'schedule' => true, 'faq_scope' => 'post', 'min_words' => 600,
+        'create' => ['body' => ''],
+        'tabs' => [
+            'basic' => ['label' => 'Write', 'icon' => 'square-pen', 'fields' => [
+                ['key' => 'title', 'label' => 'Title', 'type' => 'text', 'rule' => 'post_title', 'required' => true],
+                ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
+                ['key' => 'excerpt', 'label' => 'Excerpt', 'type' => 'textarea', 'rule' => 'post_excerpt', 'rows' => 3],
+                ['key' => 'body', 'label' => 'Article', 'type' => 'richtext', 'rule' => 'post_body', 'toolbar' => 'full'],
+            ]],
+            'details' => ['label' => 'Details', 'icon' => 'tag', 'fields' => [
+                ['key' => 'category_id', 'label' => 'Category', 'type' => 'select', 'half' => true, 'options' => '@categories'],
+                ['key' => 'author_id', 'label' => 'Author', 'type' => 'select', 'half' => true, 'options' => '@authors'],
+                ['key' => 'tags', 'label' => 'Tags', 'type' => 'text', 'store' => 'tags', 'rule' => 'tags_text', 'placeholder' => 'e.g. Documents, Budget'],
+                ['key' => 'cover_media_id', 'label' => 'Cover image', 'type' => 'image', 'slot' => 'card_16x9', 'help' => '16:9. Shown at the top of the post and on cards. Leave empty for a clean branded cover.'],
+                ['key' => 'cover_caption', 'label' => 'Cover caption', 'type' => 'text', 'rule' => 'cover_caption'],
+                ['key' => 'is_featured', 'label' => 'Feature at the top of the blog', 'type' => 'toggle'],
+            ]],
+            'faq' => ['label' => 'FAQ', 'icon' => 'circle-help', 'fields' => [$faqRepeater]],
+        ],
+    ],
     'notice' => [
         'table' => 'notices', 'label' => 'Notice', 'plural' => 'Notices', 'icon' => 'megaphone',
         'admin' => 'notices', 'nav' => 'notices', 'public' => 'notices/', 'title_key' => 'title',

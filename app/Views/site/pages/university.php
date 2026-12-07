@@ -181,7 +181,7 @@ $ld = array_filter([
             <li class="intake"><span class="intake__cal" aria-hidden="true"><?= e(mb_substr($months[$it['month']] ?? '', 0, 3)) ?></span><div><b><?= e($months[$it['month']] ?? '') ?></b><?php if (($it['note'] ?? '') !== ''): ?><small><?= pt($it['note']) ?></small><?php endif; ?></div></li>
           <?php endforeach; ?>
         </ul>
-        <p class="uni-note"><?= icon('info', 'icon icon--sm') ?>Dates and deadlines change every year — confirm with us before you apply.</p>
+        <p class="uni-note"><?= icon('info', 'icon icon--sm') ?>Dates and deadlines change every year - confirm with us before you apply.</p>
       </section>
     <?php endif; ?>
 

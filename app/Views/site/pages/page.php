@@ -31,7 +31,7 @@ foreach ($sections as $s) {
       <span class="ty-wa__icon"><?= icon('message-circle') ?></span>
       <div>
         <h2>Continue on WhatsApp<?= !empty($leadName) ? ', ' . e(explode(' ', $leadName)[0]) : '' ?></h2>
-        <p>Your message is ready — send it and a counsellor will reply on WhatsApp.</p>
+        <p>Your message is ready - send it and a counsellor will reply on WhatsApp.</p>
       </div>
       <a class="btn btn-whatsapp btn--lg" href="<?= e(wa_link($leadWa)) ?>" target="_blank" rel="noopener"><span class="wa-dot"><?= brand_icon('whatsapp') ?></span>Open WhatsApp</a>
     </div>

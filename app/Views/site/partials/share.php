@@ -1,5 +1,5 @@
 <?php
-/** Share links — plain links, no third-party scripts (PLAN 6.12). Vars: $url (absolute), $title */
+/** Share links - plain links, no third-party scripts (PLAN 6.12). Vars: $url (absolute), $title */
 $t = rawurlencode($title . ' ' . $url);
 ?>
 <div class="share">

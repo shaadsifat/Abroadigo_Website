@@ -22,7 +22,7 @@ $ld = [];
             <time class="nrow__date nrow__date--lg" datetime="<?= e(date('c', $s)) ?>"><b><?= e(date('j', $s)) ?></b><span><?= e(date('M', $s)) ?></span><small><?= e(date('D', $s)) ?></small></time>
             <div class="event__main">
               <h3 class="event__t"><a href="/notices/<?= e($ev['slug']) ?>"><?= e($t) ?></a></h3>
-              <p class="event__facts"><span><?= icon('clock', 'icon icon--xs') ?><?= e(date('g:i A', $s)) ?><?= $ev['event_ends_at'] ? ' – ' . e(date('g:i A', strtotime($ev['event_ends_at']))) : '' ?></span><?php if ($loc !== ''): ?><span><?= icon('map-pin', 'icon icon--xs') ?><?= e($loc) ?></span><?php endif; ?></p>
+              <p class="event__facts"><span><?= icon('clock', 'icon icon--xs') ?><?= e(date('g:i A', $s)) ?><?= $ev['event_ends_at'] ? ' - ' . e(date('g:i A', strtotime($ev['event_ends_at']))) : '' ?></span><?php if ($loc !== ''): ?><span><?= icon('map-pin', 'icon icon--xs') ?><?= e($loc) ?></span><?php endif; ?></p>
               <?php if (($ex = ptx($ev['excerpt'] ?? '')) !== ''): ?><p class="event__ex"><?= e($ex) ?></p><?php endif; ?>
             </div>
             <div class="event__cta">

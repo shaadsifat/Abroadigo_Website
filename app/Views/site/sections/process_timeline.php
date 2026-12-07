@@ -26,7 +26,7 @@ $C = 163.36; // ring circumference (r = 26)
       </div>
       <p class="proc__label">Step</p>
       <p class="proc__title" data-proc-title aria-live="polite"><?= e($first['title']) ?></p>
-      <p class="proc__hint">Scroll to follow the journey — from your first hello to studying in Malaysia.</p>
+      <p class="proc__hint">Scroll to follow the journey - from your first hello to studying in Malaysia.</p>
       <?= wa_button($d['wa_label'] !== '' ? $d['wa_label'] : 'Chat on WhatsApp', $wa, 'btn--sm', ['wa-ctx' => 'process-side']) ?>
     </div>
 

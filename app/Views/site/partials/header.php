@@ -13,18 +13,18 @@ $barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
 ?>
 <?php if ($barNotice): ?>
 <div class="announce announce--notice" role="region" aria-label="Announcement" data-id="n-<?= e($barNotice['slug']) ?>">
-  <div class="container announce__inner">
-    <span><span class="announce__tag"><?= e(\App\Services\Blog::NOTICE_TYPES[$barNotice['type']] ?? 'Notice') ?></span><?= e(ptx($barNotice['title'])) ?> — <a href="/notices/<?= e($barNotice['slug']) ?>">Read more</a></span>
+  <div class="container container--wide announce__inner">
+    <span><span class="announce__tag"><?= e(\App\Services\Blog::NOTICE_TYPES[$barNotice['type']] ?? 'Notice') ?></span><?= e(ptx($barNotice['title'])) ?> - <a href="/notices/<?= e($barNotice['slug']) ?>">Read more</a></span>
     <button class="announce__close" type="button" aria-label="Close announcement"><?= icon('x', 'icon icon--sm') ?></button>
   </div>
 </div>
 <?php endif; ?>
 <?php if ($annOn): ?>
 <div class="announce" role="region" aria-label="Announcement" data-id="<?= e(substr(md5((string) setting('layout.announce_text')), 0, 8)) ?>">
-  <div class="container announce__inner">
+  <div class="container container--wide announce__inner">
     <span><?= pt((string) setting('layout.announce_text')) ?>
       <?php if ($annLink !== '' && $annLabel !== ''): ?>
-        — <a href="<?= e(resolve_link($annLink)) ?>"<?= $annIsWa ? ' target="_blank" rel="noopener" data-wa data-wa-source="announcement"' : '' ?>><?= e($annLabel) ?></a>
+        - <a href="<?= e(resolve_link($annLink)) ?>"<?= $annIsWa ? ' target="_blank" rel="noopener" data-wa data-wa-source="announcement"' : '' ?>><?= e($annLabel) ?></a>
       <?php endif; ?>
     </span>
     <button class="announce__close" type="button" aria-label="Close announcement"><?= icon('x', 'icon icon--sm') ?></button>
@@ -33,7 +33,7 @@ $barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
 <?php endif; ?>
 
 <div class="topbar">
-  <div class="container topbar__inner">
+  <div class="container container--wide topbar__inner">
     <div class="topbar__group">
       <a href="/contact#office"><?= icon('map-pin') ?><?= e((string) setting('contact.address_short', 'Rupsha Plaza, K.D.A. Avenue, Khulna')) ?></a>
       <span class="hide-md"><?= icon('clock') ?><?= e((string) setting('contact.hours_short', 'Sat–Thu 10:00–19:00')) ?></span>
@@ -57,7 +57,7 @@ $barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
 <div class="header-sentinel" aria-hidden="true"></div>
 <header class="site-header">
   <div class="container container--wide site-header__inner">
-    <a class="brand" href="/" aria-label="Abroadigo Education — home">
+    <a class="brand" href="/" aria-label="Abroadigo Education - home">
       <picture>
         <source type="image/avif" srcset="/assets/brand/logo-186.avif 1x, /assets/brand/logo-372.avif 2x">
         <source type="image/webp" srcset="/assets/brand/logo-186.webp 1x, /assets/brand/logo-372.webp 2x">

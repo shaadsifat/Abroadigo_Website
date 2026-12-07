@@ -30,7 +30,7 @@ $notices = Blog::latestNotices(3);
   <div class="blog-side__box blog-side__cta">
     <span class="icon-circle"><?= icon('message-circle') ?></span>
     <h2 class="blog-side__h">Have a question?</h2>
-    <p>Ask a counsellor about universities, documents or the Student Pass — free, on WhatsApp.</p>
+    <p>Ask a counsellor about universities, documents or the Student Pass - free, on WhatsApp.</p>
     <?= wa_button('Chat on WhatsApp', wa_msg(), 'btn--block', ['wa-ctx' => 'blog-side']) ?>
   </div>
 </aside>

@@ -11,7 +11,7 @@ use App\Services\Blog;
 $this->layout('site/layout', ['bodyClass' => 'page-post']);
 $title = ptx($p['title']);
 $url = url('/blog/' . $p['slug']);
-$cta = '<aside class="art-cta" aria-label="Ask a counsellor"><span class="art-cta__ic">' . brand_icon('whatsapp') . '</span><div><p class="art-cta__t">Have questions?</p><p>A counsellor can answer them for your situation — free, on WhatsApp.</p></div>'
+$cta = '<aside class="art-cta" aria-label="Ask a counsellor"><span class="art-cta__ic">' . brand_icon('whatsapp') . '</span><div><p class="art-cta__t">Have questions?</p><p>A counsellor can answer them for your situation - free, on WhatsApp.</p></div>'
     . wa_button('Chat on WhatsApp', 'Hi Abroadigo, I read “' . $title . '” and I have a question.', 'btn--sm', ['wa-ctx' => 'post-inline']) . '</aside>';
 [$body, $toc] = Blog::article((string) $p['body'], $cta);
 $minutes = Blog::readingMinutes((string) $p['body']);

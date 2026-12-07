@@ -24,7 +24,7 @@ $q = [
 ];
 $shown = Catalog::filter($q);
 $shownIds = array_column($shown, 'id');
-// Order: the filtered ones in their order, then the rest (hidden) — the script re-sorts on change.
+// Order: the filtered ones in their order, then the rest (hidden) - the script re-sorts on change.
 $ordered = array_merge($shown, array_values(array_filter($all, static fn ($u) => !in_array($u['id'], $shownIds, true))));
 $active = ($q['q'] !== '') + count($q['level']) + count($q['field']) + ($q['city'] !== '');
 $json = array_map(static fn ($u) => ['s' => $u['slug'], 'n' => $u['name'], 't' => mb_strtolower($u['name'] . ' ' . $u['short_name'] . ' ' . $u['city'] . ' ' . $u['state']), 'c' => (string) $u['city'], 'l' => $u['levels'], 'f' => $u['fields'], 'ft' => (int) $u['is_featured'], 'fo' => (int) $u['featured_order'], 'o' => (int) $u['sort_order']], $all);
@@ -89,7 +89,7 @@ $total = count($all);
     <div class="uf__empty" data-uf-empty<?= $shown ? ' hidden' : '' ?>>
       <span class="icon-circle"><?= icon('search') ?></span>
       <h2>No university matches these filters</h2>
-      <p>Try fewer filters — or tell us what you are looking for and a counsellor will suggest options.</p>
+      <p>Try fewer filters - or tell us what you are looking for and a counsellor will suggest options.</p>
       <div class="btn-row"><a class="btn btn-secondary" href="/universities" data-uf-reset>Clear filters</a><?= wa_button('Ask a counsellor', null, '', ['wa-ctx' => 'uni-filter-empty']) ?></div>
     </div>
 

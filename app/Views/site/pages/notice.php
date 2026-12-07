@@ -14,7 +14,7 @@ $url = url('/notices/' . $n['slug']);
 [$prev, $next] = Blog::noticeNeighbours($n);
 $isEvent = $n['type'] === 'event' && !empty($n['event_starts_at']);
 $img = media_picture($n['image_media_id'] ? (int) $n['image_media_id'] : null, 'card_16x9', ['alt' => '', 'sizes' => '(max-width: 799px) 100vw, 760px']);
-$evWhen = $isEvent ? date('l, j F Y \a\t g:i A', strtotime($n['event_starts_at'])) . ($n['event_ends_at'] ? ' – ' . date(date('Y-m-d', strtotime($n['event_ends_at'])) === date('Y-m-d', strtotime($n['event_starts_at'])) ? 'g:i A' : 'j F, g:i A', strtotime($n['event_ends_at'])) : '') : '';
+$evWhen = $isEvent ? date('l, j F Y \a\t g:i A', strtotime($n['event_starts_at'])) . ($n['event_ends_at'] ? ' - ' . date(date('Y-m-d', strtotime($n['event_ends_at'])) === date('Y-m-d', strtotime($n['event_starts_at'])) ? 'g:i A' : 'j F, g:i A', strtotime($n['event_ends_at'])) : '') : '';
 $crumbs = [['Home', '/'], ['Notices', '/notices'], [$title, null]];
 ?>
 <article class="notice-page">

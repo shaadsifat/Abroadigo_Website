@@ -19,7 +19,7 @@ $steps = [
     <?= $this->partial('site/partials/breadcrumb', ['crumbs' => [['Home', '/'], ['Style guide', null]]]) ?>
     <p class="eyebrow"><span class="eyebrow__num">00</span> Design system</p>
     <h1>Abroadigo style guide</h1>
-    <p class="lead">Every colour, type size and component used on the public website — in one place. Built once, reused everywhere.</p>
+    <p class="lead">Every colour, type size and component used on the public website - in one place. Built once, reused everywhere.</p>
   </div>
 </section>
 
@@ -29,7 +29,7 @@ $steps = [
       <p class="eyebrow" data-reveal><span class="eyebrow__num">01</span> Colours</p>
       <h2 data-reveal style="--d:1">Taken from the logo</h2>
       <span class="bar" data-reveal></span>
-      <p>About 80% white and soft grey, 15% navy, and at most 5% red — red is for the main action only.</p>
+      <p>About 80% white and soft grey, 15% navy, and at most 5% red - red is for the main action only.</p>
     </div>
     <div class="sg-swatches">
       <?php foreach ($colors as $i => [$token, $hex, $use]): ?>
@@ -50,12 +50,12 @@ $steps = [
     </div>
     <div class="sg-type">
       <p class="display">Your next chapter starts here.</p>
-      <h1>Page title — Study in Malaysia</h1>
-      <h2>Section title — Choose your path</h2>
-      <h3>Card title — Visa guidance</h3>
-      <p class="lead">Lead paragraph. Explore your study options, plan your move and feel supported in Malaysia — from application to your first days on campus.</p>
+      <h1>Page title - Study in Malaysia</h1>
+      <h2>Section title - Choose your path</h2>
+      <h3>Card title - Visa guidance</h3>
+      <p class="lead">Lead paragraph. Explore your study options, plan your move and feel supported in Malaysia - from application to your first days on campus.</p>
       <p>Body text. Our counsellors explain each step in plain language, help you prepare documents and stay in touch on WhatsApp until you are settled. Lines never run longer than about seventy characters.</p>
-      <p class="muted" style="font-size:var(--fs-small)">Small / meta text — Updated 7 Dec 2026</p>
+      <p class="muted" style="font-size:var(--fs-small)">Small / meta text - Updated 7 Dec 2026</p>
     </div>
   </div>
 </section>
@@ -65,7 +65,7 @@ $steps = [
     <div class="section-head">
       <p class="eyebrow"><span class="eyebrow__num">03</span> Buttons</p>
       <h2>Clear actions</h2><span class="bar" data-reveal></span>
-      <p>Hover the red buttons on a desktop — they gently pull towards your cursor.</p>
+      <p>Hover the red buttons on a desktop - they gently pull towards your cursor.</p>
     </div>
     <div class="stack">
       <div class="btn-row">
@@ -216,7 +216,7 @@ $steps = [
           <div class="ff"><input class="ff__input" id="sg-name" placeholder=" " autocomplete="name"><label class="ff__label" for="sg-name">Full name <span class="ff__req">*</span></label></div>
           <div class="ff ff--error"><input class="ff__input" id="sg-wa" placeholder=" " inputmode="tel" aria-invalid="true" aria-describedby="sg-wa-err"><label class="ff__label" for="sg-wa">WhatsApp number <span class="ff__req">*</span></label><p class="ff__error" id="sg-wa-err"><?= icon('circle-alert', 'icon icon--sm') ?>Please enter your WhatsApp number.</p></div>
           <div class="ff span-2"><select class="ff__input" id="sg-level"><?php foreach ($levels as $l): ?><option><?= e($l['name']) ?></option><?php endforeach; ?></select><label class="ff__label" for="sg-level">Study level</label></div>
-          <div class="ff span-2"><textarea class="ff__input" id="sg-msg" placeholder=" "></textarea><label class="ff__label" for="sg-msg">Your message</label><p class="ff__help">Optional — tell us your results and goals.</p></div>
+          <div class="ff span-2"><textarea class="ff__input" id="sg-msg" placeholder=" "></textarea><label class="ff__label" for="sg-msg">Your message</label><p class="ff__help">Optional - tell us your results and goals.</p></div>
           <label class="check span-2"><input type="checkbox"> I agree to be contacted on WhatsApp about my study plans.</label>
           <div class="span-2"><button class="btn btn-primary btn--lg" type="button" data-magnetic>Send request <?= icon('send', 'icon btn__arrow') ?></button></div>
         </form>
@@ -279,7 +279,7 @@ $steps = [
       <div>
         <p class="eyebrow"><span class="eyebrow__num">12</span> Motifs</p>
         <h2>Flight path &amp; floating chip</h2><span class="bar" data-reveal></span>
-        <p class="muted">A thin dashed route with a small red plane — the swoosh from the logo. On desktop the cursor is a graduation cap that leaves the same dashed red trail, turns into a ring with an arrow over links, and swings its tassel when you click.</p>
+        <p class="muted">A thin dashed route with a small red plane - the swoosh from the logo. On desktop the cursor is a graduation cap that leaves the same dashed red trail, turns into a ring with an arrow over links, and swings its tassel when you click.</p>
       </div>
       <div class="media-frame sg-route" data-reveal="zoom">
         <div class="media-frame__img sg-route__art">

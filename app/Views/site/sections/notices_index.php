@@ -36,7 +36,7 @@ $tab = static fn (array $o) => '/notices' . (($qs = http_build_query(array_filte
       </ol>
       <?= $this->partial('site/partials/pager', ['pg' => $pg, 'label' => 'Notice pages']) ?>
     <?php else: ?>
-      <div class="blog-empty"><span class="icon-circle"><?= icon('megaphone') ?></span><h2>No notices<?= $type ? ' of this type' : '' ?> right now</h2><p>Follow us here for intake openings, deadlines and events — or ask on WhatsApp.</p></div>
+      <div class="blog-empty"><span class="icon-circle"><?= icon('megaphone') ?></span><h2>No notices<?= $type ? ' of this type' : '' ?> right now</h2><p>Follow us here for intake openings, deadlines and events - or ask on WhatsApp.</p></div>
     <?php endif; ?>
   </div>
 </section>

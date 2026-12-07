@@ -64,12 +64,12 @@ $facts = [
             <?php foreach ($facts as [$ic, $label, $fn]): ?>
               <tr>
                 <th scope="row"><?= icon($ic, 'icon icon--sm') ?><?= e($label) ?></th>
-                <?php foreach ($rows as $u): $v = $fn($u); ?><td><?= $v !== null ? e($v) : '<span class="muted">—</span>' ?></td><?php endforeach; ?>
+                <?php foreach ($rows as $u): $v = $fn($u); ?><td><?= $v !== null ? e($v) : '<span class="muted">-</span>' ?></td><?php endforeach; ?>
               </tr>
             <?php endforeach; ?>
             <tr>
               <th scope="row"><?= icon('globe', 'icon icon--sm') ?>Website</th>
-              <?php foreach ($rows as $u): ?><td><?php if ($u['official_url']): ?><a href="<?= e($u['official_url']) ?>" target="_blank" rel="noopener nofollow"><?= e(preg_replace('#^https?://(www\.)?|/$#', '', $u['official_url'])) ?></a><?php else: ?><span class="muted">—</span><?php endif; ?></td><?php endforeach; ?>
+              <?php foreach ($rows as $u): ?><td><?php if ($u['official_url']): ?><a href="<?= e($u['official_url']) ?>" target="_blank" rel="noopener nofollow"><?= e(preg_replace('#^https?://(www\.)?|/$#', '', $u['official_url'])) ?></a><?php else: ?><span class="muted">-</span><?php endif; ?></td><?php endforeach; ?>
             </tr>
           </tbody>
         </table>

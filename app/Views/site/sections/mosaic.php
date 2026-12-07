@@ -22,8 +22,8 @@ if (!$imgs && !$points) { return; }
       <?php if ($points): ?>
         <ul class="ticks">
           <?php foreach ($points as $i => $p):
-              $parts = preg_split('/\s+[–—-]\s+/u', $p['text'], 2); ?>
-            <li data-reveal style="--d:<?= $i ?>"><span class="ticks__icon"><?= icon('check') ?></span><span><?php if (count($parts) === 2): ?><strong><?= e($parts[0]) ?></strong> — <?= e($parts[1]) ?><?php else: ?><?= e($p['text']) ?><?php endif; ?></span></li>
+              $parts = preg_split('/\s+[–--]\s+/u', $p['text'], 2); ?>
+            <li data-reveal style="--d:<?= $i ?>"><span class="ticks__icon"><?= icon('check') ?></span><span><?php if (count($parts) === 2): ?><strong><?= e($parts[0]) ?></strong> - <?= e($parts[1]) ?><?php else: ?><?= e($p['text']) ?><?php endif; ?></span></li>
           <?php endforeach; ?>
         </ul>
       <?php endif; ?>

@@ -8,7 +8,7 @@ use App\Core\Response;
 
 $siteName = (string) setting('general.site_name', 'Abroadigo Education');
 $title ??= $siteName;
-$fullTitle = !empty($metaTitle) ? $metaTitle : ($title === $siteName ? $siteName . ' — Study in Malaysia from Bangladesh' : $title . ' | ' . $siteName);
+$fullTitle = !empty($metaTitle) ? $metaTitle : ($title === $siteName ? $siteName . ' - Study in Malaysia from Bangladesh' : $title . ' | ' . $siteName);
 $robots ??= !empty($noindex) ? 'noindex, follow' : null;
 $ogImage ??= og_image_url(null);
 $description ??= (string) setting('seo.default_description', '');
@@ -38,7 +38,7 @@ $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/
 <?= $this->block('head') ?>
 <?php foreach (\App\Services\Blog::$rel as $relK => $relU): ?><link rel="<?= e($relK) ?>" href="<?= e($relU) ?>">
 <?php endforeach; ?>
-<link rel="alternate" type="application/rss+xml" title="<?= e((string) setting('general.site_name', 'Abroadigo Education')) ?> — Blog" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="<?= e((string) setting('general.site_name', 'Abroadigo Education')) ?> - Blog" href="/feed.xml">
 </head>
 <body class="<?= e($bodyClass ?? '') ?>">
 <?php if (!empty($previewNote)): ?><div class="preview-ribbon" role="status"><?= icon('eye') ?><?= e($previewNote) ?></div><?php endif; ?>

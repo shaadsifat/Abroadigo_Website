@@ -1,5 +1,5 @@
 <?php
-$this->layout('site/errors/layout', ['pageTitle' => 'Abroadigo Education — Study in Malaysia from Bangladesh']);
+$this->layout('site/errors/layout', ['pageTitle' => 'Abroadigo Education - Study in Malaysia from Bangladesh']);
 $wa = wa_link((string) setting('whatsapp.msg_generic', "Hi Abroadigo, I'd like free guidance about studying in Malaysia."));
 ?>
 <span class="e-code">Bangladesh → Malaysia</span>

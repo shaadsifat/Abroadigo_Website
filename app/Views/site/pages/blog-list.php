@@ -63,7 +63,7 @@ $bannerPic = $banner ? media_picture((int) $banner, 'category_banner', ['alt' =>
 <?php if ($faqs): ?>
 <section class="section" aria-labelledby="h-faq">
   <div class="container faq-sec">
-    <div class="section-head"><p class="eyebrow">Questions</p><h2 id="h-faq"><?= e($name) ?> — common questions</h2><span class="bar" aria-hidden="true"></span></div>
+    <div class="section-head"><p class="eyebrow">Questions</p><h2 id="h-faq"><?= e($name) ?> - common questions</h2><span class="bar" aria-hidden="true"></span></div>
     <div class="accordion">
       <?php foreach ($faqs as $i => $f): ?><details<?= $i === 0 ? ' open' : '' ?>><summary><?= e(ptx($f['q'])) ?><span class="accordion__chev"><?= icon('plus', 'icon icon--sm') ?></span></summary><div class="accordion__body"><?= nl2br(e(ptx($f['a']))) ?></div></details><?php endforeach; ?>
     </div>

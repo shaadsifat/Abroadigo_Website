@@ -53,14 +53,11 @@ return [
     ],
     'social' => [
         'label' => 'Social', 'icon' => 'link',
-        'intro' => 'Paste the full link to each profile. Icons appear on the site only for profiles with a link.',
+        'intro' => 'Your social media profiles. They show as icons in the footer, the top bar and on the Contact page, in the order below.',
         'fields' => [
-            ['key' => 'facebook', 'label' => 'Facebook', 'type' => 'url'],
-            ['key' => 'instagram', 'label' => 'Instagram', 'type' => 'url'],
-            ['key' => 'youtube', 'label' => 'YouTube', 'type' => 'url'],
-            ['key' => 'tiktok', 'label' => 'TikTok', 'type' => 'url'],
-            ['key' => 'linkedin', 'label' => 'LinkedIn', 'type' => 'url'],
-            ['key' => 'x', 'label' => 'X (Twitter)', 'type' => 'url'],
+            ['key' => 'links', 'label' => 'Social links', 'type' => 'links', 'max' => 8, 'add_label' => 'Add social link',
+             'choices' => ['facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'linkedin' => 'LinkedIn', 'x' => 'X (Twitter)', 'whatsapp' => 'WhatsApp'],
+             'help' => 'Paste the full profile link (https://…). Use # as a placeholder until the profile is ready. Move rows up or down to change the order; remove a row to hide that icon.'],
         ],
     ],
     'seo' => [
@@ -106,7 +103,10 @@ return [
             ['key' => 'cta_title', 'label' => 'CTA band — title', 'type' => 'text', 'rule' => 'section_title'],
             ['key' => 'cta_text', 'label' => 'CTA band — text', 'type' => 'textarea', 'rule' => 'section_intro'],
             ['key' => 'footer_about', 'label' => 'Footer about text', 'type' => 'textarea', 'rule' => 'footer_about'],
-            ['key' => 'footer_disclaimer', 'label' => 'Footer disclaimer', 'type' => 'textarea', 'rule' => 'long_text'],
+            ['key' => 'copyright', 'label' => 'Footer copyright text', 'type' => 'text', 'rule' => 'short_text',
+             'help' => 'Bottom left of the footer. {year} becomes the current year.'],
+            ['key' => 'legal_links', 'label' => 'Footer bottom links', 'type' => 'links', 'max' => 6, 'add_label' => 'Add link',
+             'help' => 'Bottom right of the footer, e.g. Privacy Policy and Terms of Use. Use /privacy-policy style addresses for pages on this site.'],
         ],
     ],
     'popups' => [

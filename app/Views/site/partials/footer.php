@@ -75,11 +75,10 @@ $social = SiteData::social();
     </div>
 
     <div class="footer__bottom">
-      <p class="footer__copy">© <?= date('Y') ?> <?= e((string) setting('general.site_name', 'Abroadigo Education')) ?>. All rights reserved.</p>
+      <p class="footer__copy"><?= e(str_replace('{year}', date('Y'), (string) setting('layout.copyright', '© {year} Abroadigo Education. All rights reserved.'))) ?></p>
       <ul class="footer__legal">
         <?php foreach (SiteData::legalLinks() as [$label, $href]): ?><li><a href="<?= e($href) ?>"><?= e($label) ?></a></li><?php endforeach; ?>
       </ul>
-      <p class="footer__disclaimer"><?= pt((string) setting('layout.footer_disclaimer', '')) ?></p>
     </div>
   </div>
 </footer>

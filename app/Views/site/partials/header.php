@@ -35,7 +35,7 @@ $barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
 <div class="topbar">
   <div class="container topbar__inner">
     <div class="topbar__group">
-      <a href="/contact#map"><?= icon('map-pin') ?><?= e((string) setting('contact.address_short', 'Rupsha Plaza, K.D.A. Avenue, Khulna')) ?></a>
+      <a href="/contact#office"><?= icon('map-pin') ?><?= e((string) setting('contact.address_short', 'Rupsha Plaza, K.D.A. Avenue, Khulna')) ?></a>
       <span class="hide-md"><?= icon('clock') ?><?= e((string) setting('contact.hours_short', 'Sat–Thu 10:00–19:00')) ?></span>
     </div>
     <div class="topbar__group">

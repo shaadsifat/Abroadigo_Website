@@ -1473,3 +1473,18 @@ body.has-panel { overflow: hidden; }
 
 button.segtabs__a { border: 0; background: transparent; font-family: inherit; cursor: pointer; }
 button.segtabs__a.is-on { background: #fff; }
+
+/* Settings: editable link lists (social links, footer links) */
+.ll { grid-column: 1 / -1; }
+.ll__count { margin-left: auto; font-size: .8125rem; color: var(--ink-500, #64748B); font-variant-numeric: tabular-nums; }
+.ll__list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; counter-reset: ll; }
+.ll__row { display: grid; grid-template-columns: 22px minmax(140px, 200px) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line, #E2E8F0); border-radius: 12px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.ll__row:hover { border-color: #C7D4E3; box-shadow: 0 6px 16px -12px rgb(6 38 74 / .35); }
+.ll__grip { display: grid; place-items: center; color: #94A3B8; }
+.ll__grip .icon { width: 16px; height: 16px; }
+.ll__row .input { height: 40px; margin: 0; }
+.ll__btns { display: inline-flex; gap: 2px; }
+.ll__btns .btn:disabled { opacity: .3; pointer-events: none; }
+.ll__del:hover { color: #DC2626; }
+.ll__empty { margin: 8px 0 12px; padding: 14px; border: 1px dashed var(--line, #E2E8F0); border-radius: 12px; color: #64748B; font-size: .875rem; text-align: center; }
+@media (max-width: 640px) { .ll__row { grid-template-columns: 22px 1fr auto; } .ll__url { grid-column: 2 / -1; } }

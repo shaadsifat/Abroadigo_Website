@@ -62,6 +62,35 @@ final class SettingsController extends Controller
                 $values["$group.$key"] = !empty($raw);
                 continue;
             }
+            if ($field['type'] === 'links') {
+                $list = [];
+                foreach (is_array($raw) ? $raw : [] as $i => $r) {
+                    if ($i === '__present' || !is_array($r)) {
+                        continue;
+                    }
+                    $url = trim((string) ($r['url'] ?? ''));
+                    $k = trim((string) ($r['key'] ?? ''));
+                    $label = mb_substr(trim((string) ($r['label'] ?? '')), 0, 40);
+                    if ($url === '' && $label === '') {
+                        continue;
+                    }
+                    if ($url === '' || !preg_match('#^(https?://|/|\#|mailto:)#i', $url)) {
+                        $errors[$key] = 'Each link must start with https://, a / for a page on this site, or # as a placeholder.';
+                        break;
+                    }
+                    if (!empty($field['choices']) && !array_key_exists($k, $field['choices'])) {
+                        $errors[$key] = 'Choose a platform for every row.';
+                        break;
+                    }
+                    if (empty($field['choices']) && $label === '') {
+                        $errors[$key] = 'Give every link a text.';
+                        break;
+                    }
+                    $list[] = !empty($field['choices']) ? ['key' => $k, 'url' => mb_substr($url, 0, 300)] : ['label' => $label, 'url' => mb_substr($url, 0, 300)];
+                }
+                $values["$group.$key"] = json_encode(array_slice($list, 0, (int) ($field['max'] ?? 10)), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                continue;
+            }
             if ($field['type'] === 'image') {
                 $id = (int) $raw;
                 if ($id && !DB::value('SELECT id FROM media WHERE id = ?', [$id])) {

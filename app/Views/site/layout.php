@@ -57,7 +57,7 @@ $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/
     'logo' => url('/assets/brand/favicon-512.png'),
     'email' => (string) setting('contact.email', ''),
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => (string) setting('contact.address', ''), 'addressLocality' => 'Khulna', 'addressCountry' => 'BD'],
-    'sameAs' => array_column(\App\Services\SiteData::social(), 'url'),
+    'sameAs' => array_values(array_filter(array_column(\App\Services\SiteData::social(), 'url'), static fn ($u) => str_starts_with($u, 'http'))),
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php if (empty($code) && empty($noPopup) && empty($previewNote)): ?><?= $this->partial('site/partials/popup') ?><?php endif; ?>
 </body>

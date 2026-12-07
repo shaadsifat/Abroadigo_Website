@@ -53,14 +53,16 @@ final class SiteData
     }
 
     /** Social profiles that have a URL (PLAN 22.1: hidden until real links exist). */
+    /** Social profiles in the order set in Settings → Social (rows with an empty link are skipped). */
     public static function social(): array
     {
-        $labels = ['facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'linkedin' => 'LinkedIn', 'x' => 'X'];
+        $labels = ['facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'linkedin' => 'LinkedIn', 'x' => 'X', 'whatsapp' => 'WhatsApp'];
         $out = [];
-        foreach ($labels as $key => $label) {
-            $url = (string) setting("social.$key", '');
-            if ($url !== '') {
-                $out[] = ['key' => $key, 'label' => $label, 'url' => $url];
+        foreach ((array) setting('social.links', []) as $r) {
+            $key = (string) ($r['key'] ?? '');
+            $url = trim((string) ($r['url'] ?? ''));
+            if (isset($labels[$key]) && $url !== '') {
+                $out[] = ['key' => $key, 'label' => $labels[$key], 'url' => $url];
             }
         }
         return $out;
@@ -138,17 +140,25 @@ final class SiteData
     {
         return [
             'Quick Links' => [
-                ['About', '/about'], ['Apply Process', '/process'], ['Universities', '/universities'],
-                ['Notices', '/notices'], ['Blog', '/blog'], ['FAQ', '/faq'], ['Contact', '/contact'],
+                ['About', '/about'], ['Notices', '/notices'], ['Blog', '/blog'], ['FAQ', '/faq'], ['Contact', '/contact'],
             ],
             'Study in Malaysia' => [
                 ['Why Malaysia', '/#why-malaysia'], ['Study Levels', '/study-levels'], ['Fields of Study', '/fields-of-study'],
+                ['Universities', '/universities'], ['Apply Process', '/process'],
             ],
         ];
     }
 
+    /** Footer bottom links from Settings → Header & footer (defaults if none are set). */
     public static function legalLinks(): array
     {
-        return [['Privacy Policy', '/privacy-policy'], ['Terms of Use', '/terms'], ['Disclaimer', '/disclaimer'], ['Sitemap', '/sitemap']];
+        $rows = (array) setting('layout.legal_links', []);
+        $out = [];
+        foreach ($rows as $r) {
+            if (trim((string) ($r['label'] ?? '')) !== '' && trim((string) ($r['url'] ?? '')) !== '') {
+                $out[] = [(string) $r['label'], (string) $r['url']];
+            }
+        }
+        return $out ?: [['Privacy Policy', '/privacy-policy'], ['Terms of Use', '/terms']];
     }
 }

@@ -41,6 +41,11 @@ $old = $_SESSION['_old'] ?? null;
     <div class="form-grid">
       <?php foreach ($group['fields'] as $field):
           $value = $old !== null && array_key_exists($field['key'], $old) ? $old[$field['key']] : ($values[$field['key']] ?? '');
+          if ($field['type'] === 'links') {
+              if (is_array($value)) { unset($value['__present']); }
+              echo $this->partial('admin/partials/link-list', ['field' => $field, 'value' => is_array($value) ? $value : [], 'error' => $errors[$field['key']] ?? null]);
+              continue;
+          }
           echo $this->partial('admin/partials/field', [
               'field' => $field,
               'name'  => $field['key'],
@@ -57,6 +62,9 @@ $old = $_SESSION['_old'] ?? null;
     </footer>
   </form>
 </div>
+<?php if (in_array('links', array_column($group['fields'], 'type'), true)): ?>
+  <?php $this->start('scripts'); ?><script src="<?= e(asset('admin/js/link-list.js')) ?>"></script><?php $this->stop(); ?>
+<?php endif; ?>
 <?php if (in_array('image', array_column($group['fields'], 'type'), true)): ?>
   <?= $this->partial('admin/partials/media-modal') ?>
   <?php $this->start('head'); ?><link rel="stylesheet" href="/assets/admin/vendor/cropper.min.css"><?php $this->stop(); ?>

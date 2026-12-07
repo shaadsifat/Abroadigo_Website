@@ -23,6 +23,7 @@ $sources = [
     'admin/js/popups-admin.js',
     'admin/js/entities-admin.js',
     'admin/js/process-admin.js',
+    'admin/js/link-list.js',
     'icons/sprite.svg',
     // Public site assets are added here in Phase 2.
 ];

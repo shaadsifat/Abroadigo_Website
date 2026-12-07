@@ -19,6 +19,9 @@ $photo = media_picture(isset($d['image']) ? (int) $d['image'] : null, 'gallery_4
           <li><span class="office__ic office__ic--wa"><?= brand_icon('whatsapp') ?></span><div><b>WhatsApp</b><p><a href="<?= e(wa_link(wa_msg())) ?>" target="_blank" rel="noopener" data-wa data-wa-source="office"><?= e(wa_display()) ?></a></p></div></li>
           <?php if ($email !== ''): ?><li><span class="office__ic"><?= icon('mail') ?></span><div><b>Email</b><p><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p></div></li><?php endif; ?>
         </ul>
+        <?php if ($social = \App\Services\SiteData::social()): ?>
+          <div class="office__social"><b>Follow us</b><div class="social"><?php foreach ($social as $s): ?><a href="<?= e($s['url']) ?>" target="_blank" rel="noopener me" aria-label="Abroadigo on <?= e($s['label']) ?>"><?= brand_icon($s['key']) ?></a><?php endforeach; ?></div></div>
+        <?php endif; ?>
         <a class="btn btn-primary office__btn" href="<?= e($open) ?>" target="_blank" rel="noopener"><?= icon('map') ?>Get directions</a>
       </div>
       <div class="map-facade office__map" data-map="<?= e($embed) ?>" data-map-title="Map of the Abroadigo office" data-js="<?= e(asset('js/map.js')) ?>" data-reveal="zoom">

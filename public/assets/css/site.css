@@ -386,7 +386,12 @@ select.ff__input { padding-right: 44px; background: #fff url("data:image/svg+xml
 
 /* Primary navigation: full bar from 1280 px (8 items + CTA); below that the burger + drawer. */
 .nav { display: none; }
-@media (min-width: 1280px) { .nav { display: block; } .site-header .burger { display: none; } .brand { margin-right: 0; } .header-actions { margin-left: auto; } }
+@media (min-width: 1280px) {
+  .nav { display: block; } .site-header .burger { display: none; }
+  /* Menu sits exactly midway between the logo and the buttons (equal space on both sides). */
+  .brand { margin-right: 0; }
+  .nav { margin-inline: auto; }
+}
 .nav__list { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .nav__item { position: relative; }
 .nav__item--mega { position: static; }

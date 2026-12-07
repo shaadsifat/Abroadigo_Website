@@ -26,153 +26,151 @@ $check = static fn (float $x, float $y, float $r = 12) => sprintf('<circle cx="%
   <div class="jr" data-js="<?= e(asset('js/journey.js')) ?>" style="--n:<?= $n ?>">
     <div class="jr__pin">
       <div class="jr__stage">
-        <svg class="jr__svg" viewBox="0 0 600 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrated study journey in <?= $n ?> steps, from the first WhatsApp message to studying in Malaysia">
+        <svg class="jr__svg" viewBox="-80 -40 760 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated study journey in <?= $n ?> steps, from the first WhatsApp message to studying in Malaysia">
           <defs>
-            <linearGradient id="jr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EFFB"/><stop offset="1" stop-color="#F7FAFE"/></linearGradient>
-            <g id="jr-stu">
-              <rect x="-15" y="-50" width="7" height="21" rx="3" fill="<?= $N ?>"/>
-              <rect x="-7" y="-27" width="5" height="27" rx="2.5" fill="<?= $N ?>"/><rect x="2" y="-27" width="5" height="27" rx="2.5" fill="<?= $N ?>"/>
-              <rect x="-11" y="-54" width="22" height="30" rx="8" fill="<?= $R ?>"/>
-              <rect x="8" y="-51" width="5" height="19" rx="2.5" fill="<?= $R ?>"/><circle cx="10.5" cy="-31" r="3" fill="#C68B59"/>
-              <circle cx="0" cy="-64" r="9.5" fill="#C68B59"/><path d="M-10 -66 a10 10 0 0 1 20 -1 c-6 -3 -12 -2 -20 1 Z" fill="#2B1B12"/>
-            </g>
-            <g id="jr-stu2">
-              <rect x="8" y="-50" width="7" height="21" rx="3" fill="<?= $R ?>"/>
-              <rect x="-7" y="-27" width="5" height="27" rx="2.5" fill="#3A4A5C"/><rect x="2" y="-27" width="5" height="27" rx="2.5" fill="#3A4A5C"/>
-              <path d="M-12 -52 h24 l3 30 h-30 Z" fill="<?= $B ?>"/>
-              <rect x="-14" y="-50" width="5" height="19" rx="2.5" fill="<?= $B ?>"/><circle cx="-11.5" cy="-31" r="3" fill="#B98058"/>
-              <path d="M-12 -60 a12 12 0 0 1 24 0 v10 c-6 5 -18 5 -24 0 Z" fill="<?= $N ?>"/><circle cx="0" cy="-62" r="7.5" fill="#B98058"/>
-            </g>
-            <path id="jr-cloud" d="M0 0 a12 12 0 0 1 22 -8 a16 16 0 0 1 30 4 a10 10 0 0 1 4 20 H2 a10 10 0 0 1 -2 -16 Z"/>
+            <filter id="jr-sh" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3B6F" flood-opacity=".10"/></filter>
           </defs>
-          <rect width="600" height="340" fill="url(#jr-sky)"/>
-          <circle cx="520" cy="70" r="34" fill="#FFE9B8" opacity=".7"/>
-          <g class="jr__far" data-par=".2"><?php for ($c = 0; $c < $n + 2; $c++): ?><use href="#jr-cloud" fill="#fff" transform="translate(<?= $c * 330 + 60 ?> <?= 50 + ($c % 3) * 22 ?>) scale(<?= 1 + ($c % 2) * .4 ?>)"/><?php endfor; ?></g>
-          <g data-par=".45"><path d="M-50 262 <?php for ($h = 0; $h <= $n * 2 + 2; $h++): ?>Q <?= $h * 330 + 115 ?> <?= 196 + ($h % 3) * 14 ?> <?= $h * 330 + 280 ?> 262 <?php endfor; ?> V340 H-50 Z" fill="#DCE8F6" opacity=".7"/></g>
           <g class="jr__world" data-par="1">
-            <rect x="-600" y="<?= $G ?>" width="<?= ($n + 2) * $W ?>" height="80" fill="#EEF4FB"/>
-            <rect x="-600" y="<?= $G ?>" width="<?= ($n + 2) * $W ?>" height="22" fill="#CFDBE8"/>
-            <line x1="-600" y1="<?= $G + 11 ?>" x2="<?= ($n + 1) * $W ?>" y2="<?= $G + 11 ?>" stroke="#fff" stroke-width="2.5" stroke-dasharray="16 14"/>
 
-            <!-- 1 WhatsApp connect: home in Bangladesh -->
+            <!-- 1 WhatsApp connect: phone chat -->
             <g data-scene="0">
-              <path d="M52 262 C50 220 56 190 60 168" stroke="#7A5A3A" stroke-width="6" fill="none" stroke-linecap="round"/>
-              <path d="M60 168 c-20 -6 -34 4 -40 14 c14 -10 28 -8 40 -14 c-4 -18 -20 -24 -32 -22 c16 2 26 10 32 22 c10 -16 28 -18 38 -12 c-14 0 -28 6 -38 12 c18 -2 30 8 34 18 c-12 -8 -24 -14 -34 -18 Z" fill="#4BA36B"/>
-              <rect x="100" y="170" width="150" height="92" fill="#fff" stroke="<?= $N ?>" stroke-width="3"/><path d="M90 172 L175 112 L260 172 Z" fill="<?= $R ?>"/>
-              <rect x="160" y="212" width="30" height="50" fill="<?= $N ?>"/><rect x="114" y="190" width="30" height="26" fill="<?= $S ?>"/><rect x="206" y="190" width="30" height="26" fill="<?= $S ?>"/>
-              <?= $stu(330) ?><rect x="332" y="200" width="9" height="15" rx="2" fill="#1B2733"/>
-              <g transform="translate(372 110)"><g<?= $fx('o:0>1 s:.3>1 y:20>0@.05,.35') ?>><rect x="0" y="0" width="96" height="36" rx="12" fill="#fff" stroke="<?= $S ?>" stroke-width="2"/><circle cx="16" cy="18" r="8" fill="#25D366"/><rect x="30" y="12" width="52" height="5" rx="2.5" fill="<?= $S ?>"/><rect x="30" y="21" width="36" height="5" rx="2.5" fill="<?= $P ?>"/></g></g>
-              <g transform="translate(404 156)"><g<?= $fx('o:0>1 s:.3>1 y:20>0@.35,.65') ?>><rect x="0" y="0" width="92" height="32" rx="12" fill="#D9FDD3" stroke="#9FD99A" stroke-width="2"/><rect x="12" y="10" width="56" height="5" rx="2.5" fill="#6CBF6A"/><rect x="12" y="19" width="40" height="5" rx="2.5" fill="#A6DDA3"/></g></g>
-              <g transform="translate(500 104)"><g<?= $fx('o:0>1 s:0>1@.7,.95') ?>><path d="M0 8 C0 -4 -16 -4 -16 6 C-16 14 0 22 0 26 C0 22 16 14 16 6 C16 -4 0 -4 0 8 Z" fill="<?= $R ?>"/></g></g>
+              <rect x="236" y="40" width="128" height="236" rx="22" class="jr-card"/>
+              <rect x="246" y="52" width="108" height="212" rx="14" fill="#F4F7FB"/>
+              <rect x="246" y="52" width="108" height="34" rx="14" fill="<?= $N ?>"/><rect x="246" y="72" width="108" height="14" fill="<?= $N ?>"/>
+              <circle cx="262" cy="69" r="8" fill="#fff"/><rect x="276" y="64" width="44" height="5" rx="2.5" fill="#fff"/><rect x="276" y="72" width="26" height="4" rx="2" fill="#8DB8E8"/>
+              <g<?= $fx('o:0>1 y:10>0@.05,.3') ?>><rect x="254" y="98" width="70" height="26" rx="8" fill="#fff" stroke="#E3ECF6"/><rect x="262" y="106" width="50" height="4" rx="2" class="jr-bar"/><rect x="262" y="114" width="34" height="4" rx="2" class="jr-bar"/></g>
+              <g<?= $fx('o:0>1 y:10>0@.3,.55') ?>><rect x="276" y="132" width="70" height="26" rx="8" fill="#DDF7DA"/><rect x="284" y="140" width="50" height="4" rx="2" fill="#8FCF8B"/><rect x="284" y="148" width="30" height="4" rx="2" fill="#B5E0B1"/></g>
+              <g<?= $fx('o:0>1 y:10>0@.55,.8') ?>><rect x="254" y="166" width="78" height="34" rx="8" fill="#fff" stroke="#E3ECF6"/><rect x="262" y="174" width="56" height="4" rx="2" class="jr-bar"/><rect x="262" y="182" width="46" height="4" rx="2" class="jr-bar"/><rect x="262" y="190" width="24" height="4" rx="2" fill="<?= $R ?>"/></g>
+              <g transform="translate(372 64)"><g<?= $fx('s:0>1 o:0>1@.0,.25') ?>><circle r="20" fill="#25D366" filter="url(#jr-sh)"/><path d="M-8 9 l2 -6 a10 10 0 1 1 4 4 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></g></g>
+              <g transform="translate(210 150)"><g<?= $fx('o:0>1 x:12>0@.6,.9') ?>><rect x="-56" y="-18" width="70" height="36" rx="10" class="jr-card"/><circle cx="-40" cy="0" r="8" fill="#FDE8EA"/><path d="M-44 0 l3 3 l6 -6" class="jr-l" stroke="<?= $R ?>"/><rect x="-28" y="-6" width="34" height="4" rx="2" class="jr-bar"/><rect x="-28" y="2" width="24" height="4" rx="2" class="jr-bar"/></g></g>
             </g>
 
-            <!-- 2 University choice -->
+            <!-- 2 University choice: three cards, one chosen -->
             <g data-scene="1" transform="translate(<?= $W ?> 0)">
-              <?= $stu(110) ?>
-              <g transform="translate(140 196)"><circle r="13" fill="none" stroke="<?= $N ?>" stroke-width="4"/><path d="M9 9 L20 20" stroke="<?= $N ?>" stroke-width="5" stroke-linecap="round"/></g>
-              <g<?= $fx('o:1>.4@.55,.85') ?>><?= $uni(260, 90, 74) ?></g>
-              <g><?= $uni(380, 100, 92, $R) ?></g>
-              <g<?= $fx('o:1>.4@.55,.85') ?>><?= $uni(500, 90, 70) ?></g>
-              <g transform="translate(380 92)"><g<?= $fx('y:-150>0 o:0>1@.1,.55') ?>><path d="M0 26 C-12 10 -18 2 -18 -8 a18 18 0 0 1 36 0 C18 2 12 10 0 26 Z" fill="<?= $R ?>"/><circle cy="-8" r="7" fill="#fff"/></g></g>
-              <g transform="translate(420 70)"><g<?= $fx('s:0>1 o:0>1@.6,.85') ?>><?= $check(0, 0, 13) ?></g></g>
+              <?php foreach ([[176, '.4'], [300, null], [424, '.4']] as [$cx, $dim]): ?>
+                <g<?= $dim ? $fx('o:1>.45@.55,.85') : '' ?>><g transform="translate(<?= $cx ?> 170)"><g<?= $dim ? '' : $fx('y:0>-16 s:1>1.06@.2,.6') ?>>
+                  <rect x="-52" y="-74" width="104" height="138" rx="14" class="jr-card"<?= $dim ? '' : ' data-pick' ?>/>
+                  <rect x="-52" y="-74" width="104" height="138" rx="14" fill="none" stroke="<?= $R ?>" stroke-width="2.4"<?= $dim ? ' opacity="0"' : $fx('o:0>1@.35,.6') ?>/>
+                  <path d="M-22 -18 h44 M-18 -18 v-26 M-6 -18 v-26 M6 -18 v-26 M18 -18 v-26 M-26 -44 h52 l-26 -14 Z" class="jr-l"/>
+                  <rect x="-34" y="0" width="68" height="6" rx="3" fill="<?= $N ?>"/><rect x="-34" y="14" width="52" height="5" rx="2.5" class="jr-bar"/><rect x="-34" y="26" width="40" height="5" rx="2.5" class="jr-bar"/>
+                  <rect x="-34" y="40" width="30" height="12" rx="6" fill="#F1F6FC"/>
+                </g></g></g>
+              <?php endforeach; ?>
+              <g transform="translate(344 86)"><g<?= $fx('s:0>1 o:0>1@.6,.85') ?>><?= $check(0, 0, 13) ?></g></g>
             </g>
 
             <!-- 3 Offer letter -->
             <g data-scene="2" transform="translate(<?= 2 * $W ?> 0)">
-              <rect x="440" y="196" width="8" height="66" fill="<?= $N ?>"/><rect x="420" y="170" width="48" height="32" rx="12" fill="<?= $B ?>"/><rect x="460" y="150" width="4" height="22" fill="<?= $R ?>"/><rect x="460" y="150" width="16" height="10" fill="<?= $R ?>"/>
-              <?= $stu(220) ?>
-              <g transform="translate(300 172)"><g<?= $fx('x:-330>0 y:-120>0 r:-30>0 o:0>1@0,.45') ?>><rect x="-32" y="-21" width="64" height="42" rx="4" fill="#fff" stroke="<?= $N ?>" stroke-width="2.5"/><path d="M-32 -21 L0 4 L32 -21" fill="none" stroke="<?= $N ?>" stroke-width="2.5"/></g></g>
-              <g transform="translate(300 130)"><g<?= $fx('y:40>0 o:0>1@.45,.75') ?>><rect x="-26" y="-36" width="52" height="64" rx="4" fill="#fff" stroke="<?= $S ?>" stroke-width="2"/><rect x="-16" y="-24" width="32" height="5" rx="2.5" fill="<?= $N ?>"/><rect x="-16" y="-12" width="32" height="4" rx="2" fill="<?= $P ?>"/><rect x="-16" y="-3" width="24" height="4" rx="2" fill="<?= $P ?>"/><circle cx="10" cy="14" r="7" fill="<?= $R ?>"/></g></g>
-              <g transform="translate(336 92)"><g<?= $fx('s:0>1 o:0>1@.75,.95') ?>><?= $check(0, 0, 13) ?></g></g>
-              <?php foreach ([[250, 96, $Y], [360, 70, $R], [380, 120, $B], [262, 132, $R]] as $k => [$cx, $cy, $cc]): ?><g transform="translate(<?= $cx ?> <?= $cy ?>)"><g<?= $fx('o:0>1 s:0>1 r:0>' . (90 + $k * 40) . '@.8,1') ?>><rect x="-4" y="-2" width="8" height="4" fill="<?= $cc ?>"/></g></g><?php endforeach; ?>
+              <rect x="222" y="168" width="156" height="104" rx="10" class="jr-card"/>
+              <g<?= $fx('y:60>0 o:0>1@.05,.55') ?>>
+                <rect x="244" y="62" width="112" height="150" rx="8" fill="#fff" stroke="#DCE6F2" stroke-width="1.5" filter="url(#jr-sh)"/>
+                <rect x="244" y="62" width="112" height="6" rx="3" fill="<?= $R ?>"/>
+                <rect x="258" y="84" width="54" height="7" rx="3.5" fill="<?= $N ?>"/><rect x="258" y="100" width="84" height="4" rx="2" class="jr-bar"/><rect x="258" y="110" width="76" height="4" rx="2" class="jr-bar"/><rect x="258" y="120" width="80" height="4" rx="2" class="jr-bar"/><rect x="258" y="130" width="50" height="4" rx="2" class="jr-bar"/>
+                <path d="M258 158 c10 -10 18 8 28 -2" class="jr-l" stroke-width="1.8"/>
+              </g>
+              <path d="M222 182 L300 232 L378 182" fill="none" stroke="#DCE6F2" stroke-width="2"/>
+              <rect x="222" y="196" width="156" height="76" rx="10" fill="#fff"/><path d="M222 272 L300 222 L378 272" fill="none" stroke="#E7EEF7" stroke-width="2"/>
+              <g transform="translate(340 170)"><g<?= $fx('s:1.6>1 o:0>1@.55,.75') ?>><circle r="18" fill="#fff" stroke="<?= $R ?>" stroke-width="2.4"/><circle r="12" fill="#FDE8EA"/><path d="M-5 0 l3.5 3.5 l7 -7" class="jr-l" stroke="<?= $R ?>"/></g></g>
             </g>
 
-            <!-- 4 Visa application -->
+            <!-- 4 Visa application: checklist -->
             <g data-scene="3" transform="translate(<?= 3 * $W ?> 0)">
-              <?= $stu(110) ?><g transform="translate(150 262)"><use href="#jr-stu2"/></g>
-              <rect x="210" y="214" width="250" height="10" rx="3" fill="<?= $N ?>"/><rect x="222" y="224" width="8" height="38" fill="<?= $N ?>"/><rect x="440" y="224" width="8" height="38" fill="<?= $N ?>"/>
-              <?php foreach ([[262, '0,.25', '.65,.75'], [335, '.2,.45', '.75,.85'], [408, '.4,.65', '.85,.95']] as [$dx, $r1, $r2]): ?>
-                <g transform="translate(<?= $dx ?> 180)"><g<?= $fx('y:-110>0 o:0>1@' . $r1) ?>><rect x="-24" y="-30" width="48" height="62" rx="4" fill="#fff" stroke="<?= $S ?>" stroke-width="2"/><rect x="-14" y="-18" width="28" height="5" rx="2.5" fill="<?= $N ?>"/><rect x="-14" y="-7" width="28" height="4" rx="2" fill="<?= $P ?>"/><rect x="-14" y="2" width="20" height="4" rx="2" fill="<?= $P ?>"/><rect x="-14" y="11" width="24" height="4" rx="2" fill="<?= $P ?>"/></g></g>
-                <g transform="translate(<?= $dx + 20 ?> 150)"><g<?= $fx('s:0>1 o:0>1@' . $r2) ?>><?= $check(0, 0, 10) ?></g></g>
+              <rect x="196" y="56" width="208" height="210" rx="16" class="jr-card"/>
+              <rect x="216" y="76" width="70" height="7" rx="3.5" fill="<?= $N ?>"/><rect x="216" y="90" width="110" height="4" rx="2" class="jr-bar"/>
+              <?php foreach ([0, 1, 2, 3] as $r): $yy = 116 + $r * 30; $a = round(.1 + $r * .17, 2); ?>
+                <rect x="216" y="<?= $yy ?>" width="18" height="18" rx="5" fill="#fff" stroke="#C9D7E8" stroke-width="1.6"/>
+                <g transform="translate(225 <?= $yy + 9 ?>)"><g<?= $fx('s:0>1 o:0>1@' . $a . ',' . ($a + .12)) ?>><rect x="-9" y="-9" width="18" height="18" rx="5" fill="#25B25A"/><path d="M-4 0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+                <rect x="244" y="<?= $yy + 3 ?>" width="<?= [92, 70, 104, 80][$r] ?>" height="5" rx="2.5" fill="<?= $N ?>" opacity=".85"/><rect x="244" y="<?= $yy + 12 ?>" width="<?= [60, 84, 52, 66][$r] ?>" height="4" rx="2" class="jr-bar"/>
               <?php endforeach; ?>
+              <rect x="216" y="240" width="168" height="6" rx="3" fill="#EEF3F9"/>
+              <rect x="216" y="240" width="168" height="6" rx="3" fill="<?= $R ?>" data-o="0% 50%"<?= $fx('sx:0>1@.1,.85') ?>/>
             </g>
 
-            <!-- 5 Embassy visit -->
+            <!-- 5 Embassy visit: building + appointment -->
             <g data-scene="4" transform="translate(<?= 4 * $W ?> 0)">
-              <rect x="220" y="244" width="220" height="18" fill="<?= $P ?>"/><rect x="236" y="234" width="188" height="10" fill="<?= $P ?>"/>
-              <rect x="246" y="168" width="168" height="66" fill="#fff" stroke="<?= $N ?>" stroke-width="3"/><path d="M234 170 L330 124 L426 170 Z" fill="<?= $N ?>"/>
-              <?php foreach ([262, 290, 362, 390] as $cx): ?><rect x="<?= $cx ?>" y="178" width="9" height="56" fill="<?= $S ?>"/><?php endforeach; ?>
-              <rect x="318" y="196" width="24" height="38" fill="<?= $N ?>"/>
-              <line x1="478" y1="262" x2="478" y2="104" stroke="<?= $N ?>" stroke-width="3"/>
-              <g transform="translate(480 106)"><g<?= $fx('y:120>0@0,.6') ?>><rect width="46" height="28" fill="#fff"/><?php for ($s = 0; $s < 7; $s++): ?><rect y="<?= $s * 4 ?>" width="46" height="2" fill="<?= $R ?>"/><?php endfor; ?><rect width="20" height="15" fill="<?= $N ?>"/><circle cx="9" cy="7.5" r="4.5" fill="<?= $Y ?>"/></g></g>
-              <g<?= $fx('x:-190>0@.15,.9') ?>><?= $stu(296) ?></g>
+              <g class="jr-l"><path d="M170 112 L260 70 L350 112 Z"/><path d="M178 112 h164 M178 120 h164"/><path d="M196 124 v92 M226 124 v92 M294 124 v92 M324 124 v92"/><path d="M170 224 h180 M162 236 h196"/><path d="M248 216 v-46 a12 12 0 0 1 24 0 v46"/></g>
+              <path d="M370 236 V60" class="jr-l"/>
+              <g transform="translate(372 62)"><g<?= $fx('y:110>0@0,.5') ?>><rect width="40" height="24" rx="2" fill="#fff" stroke="#DCE6F2"/><?php for ($st = 0; $st < 6; $st++): ?><rect y="<?= $st * 4 ?>" width="40" height="2" fill="<?= $R ?>"/><?php endfor; ?><rect width="18" height="13" fill="<?= $N ?>"/><circle cx="8" cy="6.5" r="3.6" fill="<?= $Y ?>"/></g></g>
+              <g transform="translate(440 170)"><g<?= $fx('o:0>1 x:20>0@.35,.75') ?>>
+                <rect x="-50" y="-52" width="100" height="104" rx="14" class="jr-card"/><rect x="-50" y="-52" width="100" height="24" rx="14" fill="<?= $R ?>"/><rect x="-50" y="-36" width="100" height="8" fill="<?= $R ?>"/>
+                <?php for ($r = 0; $r < 3; $r++): for ($c = 0; $c < 5; $c++): ?><circle cx="<?= -32 + $c * 16 ?>" cy="<?= -12 + $r * 18 ?>" r="<?= ($r === 1 && $c === 2) ? 7 : 2.4 ?>" fill="<?= ($r === 1 && $c === 2) ? $N : '#C9D7E8' ?>"/><?php endfor; endfor; ?>
+              </g></g>
             </g>
 
-            <!-- 6 Visa received -->
+            <!-- 6 Visa received: passport + approval stamp -->
             <g data-scene="5" transform="translate(<?= 5 * $W ?> 0)">
-              <rect x="206" y="146" width="188" height="116" rx="8" fill="<?= $N ?>"/>
-              <rect x="214" y="150" width="84" height="106" rx="4" fill="#fff"/><rect x="302" y="150" width="84" height="106" rx="4" fill="#fff"/>
-              <rect x="226" y="166" width="30" height="36" rx="3" fill="<?= $S ?>"/><rect x="226" y="214" width="56" height="5" rx="2.5" fill="<?= $P ?>"/><rect x="226" y="226" width="44" height="5" rx="2.5" fill="<?= $P ?>"/>
-              <g transform="translate(344 204)"><g<?= $fx('o:0>1 s:1.5>1@.38,.5') ?>><circle r="26" fill="none" stroke="<?= $R ?>" stroke-width="3.5"/><circle r="19" fill="none" stroke="<?= $R ?>" stroke-width="1.5"/><path d="M-9 0 l6 6 l12 -12" fill="none" stroke="<?= $R ?>" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-              <g transform="translate(344 150)"><g<?= $fx('y:0>-110@.55,.9') ?>><g<?= $fx('y:-120>0@0,.4') ?>><rect x="-8" y="-46" width="16" height="30" rx="6" fill="<?= $R ?>"/><rect x="-22" y="-18" width="44" height="14" rx="4" fill="<?= $N ?>"/><rect x="-24" y="-4" width="48" height="6" rx="2" fill="<?= $R ?>"/></g></g></g>
-              <?= $stu(470) ?>
-              <?php foreach ([[440, 160], [500, 150], [470, 130]] as $k => [$cx, $cy]): ?><g transform="translate(<?= $cx ?> <?= $cy ?>)"><g<?= $fx('o:0>1 s:0>1 y:10>0@' . (.55 + $k * .1) . ',' . (.75 + $k * .08)) ?>><path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="<?= $Y ?>"/></g></g><?php endforeach; ?>
+              <rect x="170" y="82" width="104" height="146" rx="10" fill="<?= $N ?>" filter="url(#jr-sh)"/><circle cx="222" cy="140" r="20" fill="none" stroke="<?= $Y ?>" stroke-width="2"/><circle cx="222" cy="140" r="9" fill="none" stroke="<?= $Y ?>" stroke-width="2"/><rect x="198" y="190" width="48" height="5" rx="2.5" fill="<?= $Y ?>"/>
+              <rect x="294" y="72" width="140" height="166" rx="12" class="jr-card"/>
+              <rect x="312" y="92" width="34" height="42" rx="5" fill="#E3ECF6"/><rect x="356" y="96" width="60" height="6" rx="3" fill="<?= $N ?>"/><rect x="356" y="110" width="50" height="4" rx="2" class="jr-bar"/><rect x="356" y="120" width="40" height="4" rx="2" class="jr-bar"/>
+              <rect x="312" y="150" width="104" height="4" rx="2" class="jr-bar"/><rect x="312" y="160" width="84" height="4" rx="2" class="jr-bar"/>
+              <g transform="translate(372 198) rotate(-10)"><g<?= $fx('s:1.7>1 o:0>1@.25,.5') ?>><rect x="-50" y="-16" width="100" height="32" rx="6" fill="rgb(255 255 255 / .6)" stroke="<?= $R ?>" stroke-width="2.4"/><text x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.6" fill="<?= $R ?>" font-family="Arial, sans-serif" textLength="80" lengthAdjust="spacingAndGlyphs">APPROVED</text></g></g>
             </g>
 
             <!-- 7 Course payment -->
             <g data-scene="6" transform="translate(<?= 6 * $W ?> 0)">
-              <?= $stu(90) ?>
-              <g transform="translate(160 190)"><rect x="-38" y="-24" width="76" height="48" rx="7" fill="<?= $N ?>"/><rect x="-38" y="-12" width="76" height="9" fill="<?= $B ?>"/><rect x="-28" y="6" width="14" height="10" rx="2" fill="<?= $Y ?>"/></g>
-              <?= $uni(470, 110, 96) ?>
-              <path d="M200 180 Q 320 110 440 176" fill="none" stroke="<?= $S ?>" stroke-width="2" stroke-dasharray="3 7"/>
-              <?php foreach (['0,.5', '.15,.65', '.3,.8'] as $k => $rr): ?><g transform="translate(200 180)"><g<?= $fx('x:0>240 o:1>1@' . $rr) ?>><g<?= $fx('y:0>-46@' . explode(',', $rr)[0] . ',' . ((explode(',', $rr)[0] + explode(',', $rr)[1]) / 2)) ?>><circle r="10" fill="<?= $Y ?>"/><circle r="6" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/></g></g></g><?php endforeach; ?>
-              <g transform="translate(520 140)"><g<?= $fx('s:0>1 o:0>1@.8,1') ?>><?= $check(0, 0, 13) ?></g></g>
+              <g transform="translate(212 150) rotate(-6)"><rect x="-70" y="-44" width="140" height="88" rx="12" fill="<?= $N ?>" filter="url(#jr-sh)"/><rect x="-54" y="-20" width="22" height="16" rx="3" fill="<?= $Y ?>"/><rect x="-54" y="14" width="70" height="5" rx="2.5" fill="#8DB8E8"/><circle cx="42" cy="-26" r="8" fill="<?= $R ?>" opacity=".9"/><circle cx="52" cy="-26" r="8" fill="<?= $Y ?>" opacity=".8"/></g>
+              <path d="M290 150 h60" class="jr-l" stroke-dasharray="3 6"/>
+              <g transform="translate(290 150)"><g<?= $fx('x:0>56 o:0>1@.05,.45') ?>><path d="M0 -6 l8 6 l-8 6" class="jr-l" stroke="<?= $R ?>"/></g></g>
+              <g transform="translate(418 154)"><g<?= $fx('y:30>0 o:0>1@.3,.7') ?>>
+                <path d="M-52 -70 h104 v128 l-13 -8 l-13 8 l-13 -8 l-13 8 l-13 -8 l-13 8 l-13 -8 l-13 8 Z" fill="#fff" stroke="#DCE6F2" stroke-width="1.5" filter="url(#jr-sh)"/>
+                <rect x="-36" y="-52" width="50" height="6" rx="3" fill="<?= $N ?>"/><rect x="-36" y="-36" width="72" height="4" rx="2" class="jr-bar"/><rect x="-36" y="-26" width="60" height="4" rx="2" class="jr-bar"/><rect x="-36" y="-6" width="72" height="1.5" fill="#E3ECF6"/>
+                <rect x="-36" y="4" width="36" height="6" rx="3" fill="<?= $N ?>"/>
+              </g></g>
+              <g transform="translate(456 92)"><g<?= $fx('s:0>1 o:0>1@.7,.95') ?>><?= $check(0, 0, 13) ?></g></g>
             </g>
 
-            <!-- 8 Fly to Malaysia -->
+            <!-- 8 Fly to Malaysia: route arc -->
             <g data-scene="7" transform="translate(<?= 7 * $W ?> 0)">
-              <rect x="44" y="150" width="20" height="112" fill="#fff" stroke="<?= $N ?>" stroke-width="3"/><path d="M30 150 h48 l-6 -26 h-36 Z" fill="<?= $N ?>"/><rect x="40" y="130" width="28" height="12" fill="<?= $S ?>"/>
-              <path d="M120 248 Q 360 220 560 70" fill="none" stroke="<?= $S ?>" stroke-width="2" stroke-dasharray="3 8"/>
-              <g transform="translate(120 244)"><g<?= $fx('x:0>440 y:0>-178@0,1') ?>><g<?= $fx('r:0>-16@0,.3') ?>>
-                <path d="M-34 0 C-34 -8 -26 -10 -14 -10 H26 C34 -10 40 -6 42 0 C40 6 34 8 26 8 H-26 C-32 8 -34 4 -34 0 Z" fill="#fff" stroke="<?= $N ?>" stroke-width="2.5"/>
-                <path d="M-4 -2 L-18 -26 H-8 L14 -2 Z" fill="<?= $R ?>"/><path d="M-4 4 L-14 22 H-5 L12 4 Z" fill="<?= $N ?>"/><path d="M-30 -6 L-38 -22 H-30 L-20 -8 Z" fill="<?= $R ?>"/>
-                <?php for ($w = 0; $w < 4; $w++): ?><circle cx="<?= 20 - $w * 9 ?>" cy="-3" r="2.2" fill="<?= $S ?>"/><?php endfor; ?>
-              </g></g></g>
+              <path d="M150 220 Q 300 40 450 220" fill="none" stroke="#DCE6F2" stroke-width="2" stroke-dasharray="4 7"/>
+              <g transform="translate(150 220)"><circle r="7" fill="<?= $N ?>"/><text y="28" text-anchor="middle" font-size="13" font-weight="800" fill="<?= $N ?>" font-family="system-ui, sans-serif" letter-spacing="1">DAC</text></g>
+              <g transform="translate(450 220)"><circle r="12" fill="#FDE8EA"<?= $fx('s:0>1.6 o:0>1@.8,1') ?>/><circle r="7" fill="<?= $R ?>"/><text y="28" text-anchor="middle" font-size="13" font-weight="800" fill="<?= $R ?>" font-family="system-ui, sans-serif" letter-spacing="1">KUL</text></g>
+              <g transform="translate(150 220)"><g<?= $fx('x:0>300@0,.9') ?>><g<?= $fx('y:0>-90@0,.45') ?>><g<?= $fx('y:0>90@.45,.9') ?>><g<?= $fx('r:-50>50@0,.9') ?>>
+                <circle r="18" fill="#fff" filter="url(#jr-sh)"/>
+                <g fill="<?= $N ?>"><path d="M-12 -2.2 H9 C12.5 -2.2 14 -1 14 0 C14 1 12.5 2.2 9 2.2 H-12 Z"/><path d="M-2 -2 L-8 -13 H-4.5 L5 -2 Z M-2 2 L-8 13 H-4.5 L5 2 Z"/><path d="M-10 -2 L-13.5 -7.5 H-11 L-6.5 -2 Z M-10 2 L-13.5 7.5 H-11 L-6.5 2 Z"/></g>
+              </g></g></g></g></g>
             </g>
 
-            <!-- 9 Airport pickup in Kuala Lumpur -->
+            <!-- 9 Airport pickup: route map -->
             <g data-scene="8" transform="translate(<?= 8 * $W ?> 0)">
-              <g fill="#C9D8EA"><path d="M430 262 V118 l7 -18 l7 18 V262 Z"/><path d="M470 262 V118 l7 -18 l7 18 V262 Z"/><rect x="444" y="150" width="26" height="5"/><rect x="380" y="190" width="34" height="72"/><rect x="500" y="170" width="40" height="92"/><rect x="548" y="200" width="30" height="62"/></g>
-              <g<?= $fx('o:1>0@.72,.88') ?>><?= $stu(330) ?><rect x="342" y="236" width="20" height="26" rx="4" fill="<?= $B ?>"/></g>
-              <g transform="translate(250 262)"><g<?= $fx('o:0>1@0,.01') ?>><g<?= $fx('x:-420>0@0,.62') ?>>
-                <path d="M-62 -10 V-34 C-62 -42 -56 -46 -48 -46 H18 C28 -46 34 -42 40 -34 L54 -22 C60 -20 62 -16 62 -10 V-8 H-62 Z" fill="<?= $N ?>"/>
-                <rect x="-62" y="-24" width="124" height="5" fill="<?= $R ?>"/><path d="M-52 -40 H-14 V-28 H-52 Z M-8 -40 H16 C22 -40 26 -38 30 -34 L36 -28 H-8 Z" fill="<?= $S ?>"/>
-                <g<?= $fx('r:0>-900@0,.62') ?>><circle cx="-36" cy="-6" r="10" fill="#1B2733"/><rect x="-38" y="-14" width="4" height="16" fill="#9AA7B4"/></g>
-                <g<?= $fx('r:0>-900@0,.62') ?>><circle cx="36" cy="-6" r="10" fill="#1B2733"/><rect x="34" y="-14" width="4" height="16" fill="#9AA7B4"/></g>
-              </g></g></g>
+              <rect x="170" y="60" width="260" height="200" rx="16" class="jr-card"/>
+              <g stroke="#EEF3F9" stroke-width="10" fill="none" stroke-linecap="round"><path d="M180 120 H420 M180 200 H420 M240 70 V250 M360 70 V250"/></g>
+              <path d="M200 228 H240 V120 H360 V92" fill="none" stroke="#DCE6F2" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+              <g transform="translate(200 228)"><circle r="6" fill="<?= $N ?>"/></g>
+              <g transform="translate(360 88)"><g<?= $fx('y:-40>0 o:0>1@.6,.85') ?>><path d="M0 14 C-8 4 -12 -1 -12 -8 a12 12 0 0 1 24 0 C12 -1 8 4 0 14 Z" fill="<?= $R ?>"/><circle cy="-8" r="4.5" fill="#fff"/></g></g>
+              <g transform="translate(200 228)"><g<?= $fx('x:0>40@0,.15') ?>><g<?= $fx('y:0>-108@.15,.45') ?>><g<?= $fx('x:0>120@.45,.75') ?>><g<?= $fx('r:0>-90@.13,.17') ?>>
+                <rect x="-13" y="-8" width="26" height="16" rx="5" fill="<?= $N ?>"/><rect x="-6" y="-5" width="10" height="10" rx="2" fill="#8DB8E8"/>
+              </g></g></g></g></g>
             </g>
 
             <!-- 10 Accommodation -->
             <g data-scene="9" transform="translate(<?= 9 * $W ?> 0)">
-              <rect x="226" y="104" width="148" height="158" fill="#fff" stroke="<?= $N ?>" stroke-width="3"/><rect x="220" y="96" width="160" height="10" fill="<?= $N ?>"/>
-              <?php $wi = 0; for ($r = 0; $r < 4; $r++): for ($c = 0; $c < 3; $c++): $wx = 242 + $c * 42; $wy = 118 + $r * 30; ?>
-                <rect x="<?= $wx ?>" y="<?= $wy ?>" width="28" height="18" fill="<?= $P ?>"/>
-                <?php if (in_array($wi, [1, 3, 5, 7, 8, 10], true)): ?><rect x="<?= $wx ?>" y="<?= $wy ?>" width="28" height="18" fill="<?= $Y ?>"<?= $fx('o:0>1@' . round(.2 + $wi * .05, 2) . ',' . round(.3 + $wi * .05, 2)) ?>/><?php endif; ?>
+              <rect x="220" y="64" width="128" height="200" rx="10" class="jr-card"/>
+              <?php $wi = 0; for ($r = 0; $r < 5; $r++): for ($c = 0; $c < 3; $c++): $wx = 238 + $c * 34; $wy = 82 + $r * 30; ?>
+                <rect x="<?= $wx ?>" y="<?= $wy ?>" width="22" height="16" rx="3" fill="#EEF3F9"/>
+                <?php if (in_array($wi, [1, 3, 5, 7, 9, 10, 13], true)): ?><rect x="<?= $wx ?>" y="<?= $wy ?>" width="22" height="16" rx="3" fill="#FFE3A3"<?= $fx('o:0>1@' . round(.1 + $wi * .04, 2) . ',' . round(.2 + $wi * .04, 2)) ?>/><?php endif; ?>
               <?php $wi++; endfor; endfor; ?>
-              <rect x="286" y="232" width="28" height="30" fill="<?= $N ?>"/>
-              <g<?= $fx('x:150>0@0,.5') ?>><?= $stu(380) ?><rect x="392" y="236" width="20" height="26" rx="4" fill="<?= $B ?>"/></g>
-              <g transform="translate(300 214)"><g<?= $fx('y:20>-50 o:0>1 s:.5>1@.5,.85') ?>><circle cx="-10" r="9" fill="none" stroke="<?= $Y ?>" stroke-width="5"/><path d="M-1 0 H20 M12 0 V8 M18 0 V6" stroke="<?= $Y ?>" stroke-width="5" stroke-linecap="round"/></g></g>
+              <rect x="272" y="236" width="24" height="28" rx="3" fill="<?= $N ?>"/>
+              <g transform="translate(400 170)"><g<?= $fx('o:0>1 x:20>0@.45,.8') ?>>
+                <rect x="-38" y="-48" width="76" height="96" rx="14" class="jr-card"/>
+                <circle cx="0" cy="-12" r="16" fill="#FFF3D6"/><circle cx="-5" cy="-12" r="6" fill="none" stroke="#D99A1E" stroke-width="2.6"/><path d="M1 -12 H12 M8 -12 V-7 M12 -12 V-8" stroke="#D99A1E" stroke-width="2.6" stroke-linecap="round"/>
+                <rect x="-22" y="16" width="44" height="5" rx="2.5" fill="<?= $N ?>"/><rect x="-16" y="27" width="32" height="4" rx="2" class="jr-bar"/>
+              </g></g>
             </g>
 
             <!-- 11 Continue your study -->
             <g data-scene="10" transform="translate(<?= 10 * $W ?> 0)">
-              <rect x="190" y="172" width="220" height="90" fill="#fff" stroke="<?= $N ?>" stroke-width="3"/><path d="M250 172 a50 50 0 0 1 100 0 Z" fill="<?= $B ?>"/><rect x="292" y="112" width="16" height="12" fill="<?= $R ?>"/>
-              <?php for ($c = 0; $c < 6; $c++): ?><rect x="<?= 204 + $c * 34 ?>" y="188" width="18" height="26" fill="<?= $P ?>"/><?php endfor; ?><rect x="286" y="226" width="28" height="36" fill="<?= $N ?>"/>
-              <?= $stu(110) ?><g transform="translate(150 262)"><use href="#jr-stu2"/></g>
-              <?= $stu(470) ?>
-              <g transform="translate(470 192)"><g<?= $fx('y:0>-110 r:0>340@.1,.7') ?>><path d="M0 -8 L24 0 L0 8 L-24 0 Z" fill="<?= $N ?>"/><path d="M-12 4 v8 c8 5 16 5 24 0 v-8" fill="<?= $N ?>"/><path d="M24 0 v12" stroke="<?= $Y ?>" stroke-width="2.5"/></g></g>
-              <?php foreach ([[430, 80, $R], [520, 70, $Y], [480, 50, $B], [540, 110, $R], [420, 120, $Y]] as $k => [$cx, $cy, $cc]): ?><g transform="translate(<?= $cx ?> <?= $cy ?>)"><g<?= $fx('o:0>1 s:0>1 r:0>' . (120 + $k * 50) . '@.55,.9') ?>><rect x="-5" y="-2.5" width="10" height="5" rx="1" fill="<?= $cc ?>"/></g></g><?php endforeach; ?>
-              <g transform="translate(130 150)"><g<?= $fx('o:0>1 s:0>1@.7,.95') ?>><path d="M0 8 C0 -4 -16 -4 -16 6 C-16 14 0 22 0 26 C0 22 16 14 16 6 C16 -4 0 -4 0 8 Z" fill="<?= $R ?>"/></g></g>
+              <circle cx="300" cy="160" r="74" fill="#F4F7FB"/>
+              <g transform="translate(300 150)"><g<?= $fx('y:16>0 o:0>1@0,.4') ?>><path d="M0 -26 L52 -6 L0 14 L-52 -6 Z" fill="<?= $N ?>"/><path d="M-30 4 v18 c18 12 42 12 60 0 v-18" fill="<?= $N ?>"/><path d="M52 -6 v24" stroke="<?= $R ?>" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="22" r="4.5" fill="<?= $R ?>"/></g></g>
+              <?php foreach ([[196, 96, 'message-circle'], [404, 96, 'file'], [196, 228, 'home'], [404, 228, 'heart']] as $k => [$cx, $cy, $ic]): $a = round(.3 + $k * .14, 2); ?>
+                <g transform="translate(<?= $cx ?> <?= $cy ?>)"><g<?= $fx('s:.4>1 o:0>1@' . $a . ',' . ($a + .2)) ?>>
+                  <circle r="24" class="jr-card"/>
+                  <?php if ($ic === 'message-circle'): ?><path d="M-8 8 l2 -5 a9 9 0 1 1 3 3 Z" class="jr-l"/>
+                  <?php elseif ($ic === 'file'): ?><path d="M-6 -9 h8 l5 5 v13 h-13 Z M2 -9 v5 h5" class="jr-l"/>
+                  <?php elseif ($ic === 'home'): ?><path d="M-9 0 l9 -8 l9 8 v9 h-18 Z" class="jr-l"/>
+                  <?php else: ?><path d="M0 7 C-10 0 -10 -8 -4 -8 C-2 -8 0 -6 0 -4 C0 -6 2 -8 4 -8 C10 -8 10 0 0 7 Z" fill="<?= $R ?>"/><?php endif; ?>
+                </g></g>
+              <?php endforeach; ?>
+              <path d="M220 104 L262 132 M380 104 L338 132 M220 220 L262 186 M380 220 L338 186" stroke="#DCE6F2" stroke-width="1.6" stroke-dasharray="3 5"/>
             </g>
           </g>
         </svg>

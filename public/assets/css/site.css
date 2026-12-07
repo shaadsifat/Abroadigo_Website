@@ -1976,8 +1976,15 @@ html:not(.js) .proc__plane, .proc:not(.is-ready) .proc__plane { display: none; }
 
 /* ---------- Your study journey: picture story (pinned + scroll-scrubbed on desktop, swipe on phones) ---------- */
 .jr__stage { position: relative; display: flex; flex-direction: column; }
-.jr__svg { display: block; width: 100%; height: auto; aspect-ratio: 600 / 420; order: 1; touch-action: pan-y; user-select: none; }
-@media (min-width: 600px) { .jr__svg { aspect-ratio: 600 / 340; } }
+.jr__svg { display: block; width: 100%; height: auto; aspect-ratio: 360 / 260; order: 1; touch-action: pan-y; user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+@media (min-width: 700px) { .jr__svg { aspect-ratio: 760 / 420; } }
+.jr-card { fill: #fff; stroke: #E3ECF6; stroke-width: 1.5; filter: url(#jr-sh); }
+.jr-l { fill: none; stroke: var(--navy-800); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.jr-bar { fill: #E3ECF6; }
+.jr-track { stroke: #E3ECF6; stroke-width: 2; }
+.jr-node { fill: #fff; stroke: #C9D7E8; stroke-width: 2; }
+.jr-sec .jr__stage { background: #fff radial-gradient(rgb(11 59 111 / .05) 1px, transparent 1.3px) 0 0 / 22px 22px; }
 .jr__over { display: contents; }
 .jr__head { order: 0; padding: 0 var(--gutter) 18px; }
 .jr__title { margin: 8px 0 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); max-width: 20ch; }

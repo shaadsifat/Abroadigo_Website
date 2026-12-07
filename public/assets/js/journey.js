@@ -3,7 +3,7 @@
    Phones/tablets: swipe or wait; it glides to the next scene every few seconds. */
 export default function initJourney(root) {
   const svg = root.querySelector('.jr__svg');
-  const n = root.querySelectorAll('[data-scene]').length;
+  const n = parseInt(getComputedStyle(root).getPropertyValue('--n'), 10) || 11;
   const W = 600;
   const pin = root.querySelector('.jr__pin');
   const desk = matchMedia('(min-width: 1024px) and (min-height: 620px)');
@@ -17,7 +17,7 @@ export default function initJourney(root) {
     const [body, range = '0,1'] = el.dataset.fx.split('@');
     const [r0, r1] = range.split(',').map(Number);
     const props = body.trim().split(/\s+/).map((p) => { const [k, v] = p.split(':'); const [a, b] = v.split('>').map(Number); return { k, a, b }; });
-    el.style.transformBox = 'fill-box'; el.style.transformOrigin = 'center';
+    el.style.transformBox = 'fill-box'; el.style.transformOrigin = el.dataset.o || 'center';
     return { el, scene, r0, r1, props };
   });
   const par = [...svg.querySelectorAll('[data-par]')].map((el) => ({ el, f: +el.dataset.par }));
@@ -35,12 +35,12 @@ export default function initJourney(root) {
     for (const f of fx) {
       const st = f.scene < k ? 1 : f.scene > k ? 0 : act;
       const t = smooth(clamp((st - f.r0) / (f.r1 - f.r0)));
-      let x = 0, y = 0, r = 0, s = 1, o = null;
+      let x = 0, y = 0, r = 0, s = 1, sx = 1, o = null;
       for (const { k: key, a, b } of f.props) {
         const v = a + (b - a) * t;
-        if (key === 'x') x = v; else if (key === 'y') y = v; else if (key === 'r') r = v; else if (key === 's') s = v; else if (key === 'o') o = v;
+        if (key === 'x') x = v; else if (key === 'y') y = v; else if (key === 'r') r = v; else if (key === 's') s = v; else if (key === 'sx') sx = v; else if (key === 'o') o = v;
       }
-      f.el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
+      f.el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s * sx}, ${s})`;
       if (o !== null) f.el.style.opacity = o;
     }
     const cur = Math.round(cam);
@@ -96,7 +96,10 @@ export default function initJourney(root) {
     if (desk.matches) scrollTo({ top: root.getBoundingClientRect().top + scrollY - top() + span() * (i + .62) / n, behavior: reduce ? 'auto' : 'smooth' });
     else goTo(i);
   }));
-  const setup = () => { if (desk.matches) onScroll(); else render(pos); };
+  // Phones: zoom in on the middle of each scene so the drawing is big enough.
+  const fit = () => svg.setAttribute('viewBox', desk.matches || innerWidth >= 700 ? '-80 -40 760 420' : '120 40 360 260');
+  const setup = () => { fit(); if (desk.matches) onScroll(); else render(pos); };
+  addEventListener('resize', fit, { passive: true });
   desk.addEventListener('change', setup);
   setup();
 }

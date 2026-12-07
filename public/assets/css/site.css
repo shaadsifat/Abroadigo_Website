@@ -2040,3 +2040,68 @@ html:not(.js) .proc__plane, .proc:not(.is-ready) .proc__plane { display: none; }
   .jr__dot.is-done { background: var(--red-600); border-color: var(--red-600); }
   .jr__dot.is-on { width: 13px; background: #fff; border-color: var(--red-600); transform: scale(1.4); box-shadow: 0 0 0 4px rgb(220 13 29 / .15); }
 }
+
+/* ---------- Consultation form section (home 05 and any page) ---------- */
+.cf { display: grid; gap: 36px; align-items: start; }
+@media (min-width: 1024px) { .cf { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 80px); } }
+.cf__title { margin: 10px 0 14px; font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem); line-height: 1.2; }
+.cf__intro { margin: 0 0 28px; color: var(--ink-600); font-size: 1.0625rem; line-height: 1.65; max-width: 46ch; }
+.cf__sub { margin: 0 0 16px; font: 700 .8125rem/1.3 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--navy-600); }
+.cf__steps { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 0; }
+.cf__step { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding-bottom: 22px; }
+.cf__step:not(:last-child)::before { content: ""; position: absolute; left: 19.5px; top: 42px; bottom: 4px; width: 1px; background: repeating-linear-gradient(var(--line-strong) 0 4px, transparent 4px 8px); }
+.cf__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid var(--line-strong); font: 800 .9375rem/1 var(--font-head); color: var(--navy-800); box-shadow: 0 6px 16px -10px rgb(6 38 74 / .4); }
+.cf__step:first-child .cf__n { background: var(--red-600); border-color: var(--red-600); color: #fff; }
+.cf__st { margin: 8px 0 2px; font: 700 1.0625rem/1.35 var(--font-head); color: var(--navy-800); }
+.cf__sx { margin: 0; color: var(--ink-600); font-size: .9375rem; line-height: 1.55; }
+.cf__wa { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: #F1FBF4; border: 1px solid #CDEFD8; }
+.cf__wa-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #25D366; color: #fff; }
+.cf__wa-ic svg { width: 22px; height: 22px; }
+.cf__wa-txt { flex: 1; min-width: 0; }
+.cf__wa-t { margin: 0; font: 700 1rem/1.3 var(--font-head); color: var(--navy-800); }
+.cf__wa-s { margin: 2px 0 0; font-size: .875rem; color: var(--ink-600); }
+.cf__wa-s b { color: var(--navy-800); white-space: nowrap; }
+.cf__wa-btn { flex: none; }
+@media (max-width: 479px) { .cf__wa { flex-wrap: wrap; } .cf__wa-btn { width: 100%; justify-content: center; } }
+.cf__card { position: relative; padding: clamp(22px, 3vw, 38px); border-radius: var(--r-lg); border-color: var(--line); box-shadow: 0 2px 4px rgb(6 38 74 / .03), 0 40px 70px -40px rgb(6 38 74 / .35); overflow: hidden; }
+.cf__card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--red-600), var(--navy-600)); }
+.cf__head { display: flex; gap: 14px; align-items: center; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.cf__ft { margin: 0; font-size: 1.3125rem; }
+.cf__fs { margin: 2px 0 0; color: var(--ink-500); font-size: .875rem; }
+.cf__form { gap: 14px; }
+.cf__msg { min-height: 108px; }
+.cf__count { position: absolute; right: 12px; bottom: 8px; margin: 0; font-size: .75rem; color: var(--ink-400); pointer-events: none; }
+.cf__count.is-near { color: var(--red-700); }
+.cf .ff[data-field="message"] .ff__error { margin-top: 6px; }
+.cf__check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: .9063rem; line-height: 1.5; color: var(--ink-700); }
+.cf__check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cf__box { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 6px; border: 1.5px solid var(--line-strong); background: #fff; color: transparent; transition: background-color .2s, border-color .2s, color .2s; }
+.cf__box .icon { width: 14px; height: 14px; stroke-width: 3; }
+.cf__check input:checked + .cf__box { background: var(--red-600); border-color: var(--red-600); color: #fff; }
+.cf__check input:focus-visible + .cf__box { box-shadow: 0 0 0 4px rgb(26 95 168 / .2); }
+.cf__check a { color: var(--navy-600); }
+.cf__consent.ff--error .cf__box { border-color: var(--danger); }
+.cf__btn { width: 100%; justify-content: center; }
+.cf__done { padding: 28px 0 12px; }
+@media (max-width: 479px) { .cf__head .icon-circle { display: none; } .cf__head { margin-bottom: 18px; padding-bottom: 16px; } }
+
+/* Blog: 3 picked posts */
+.bp__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
+.bp__top .section-head { margin-bottom: 0; }
+.bp__btn { padding-bottom: 6px; }
+.bp-sec .post-grid { margin-top: clamp(28px, 3vw, 40px); }
+/* The "Ready when you are" band takes the colour of the section above it, so the page ends in one calm block. */
+body:has(main > .section--soft:last-child) .pre-footer { background: var(--bg-soft); }
+body:has(main > .section--navy:last-child) .pre-footer { padding-top: var(--section-y); }
+.pre-footer { padding-block: 0 var(--section-y); }
+main > .section:last-child { padding-bottom: clamp(48px, 5vw, 72px); }
+
+/* Country code: closed shows only "+880"; the open list shows country names. */
+.ff__ccw { position: relative; display: block; }
+.ff__ccv { display: flex; align-items: center; height: 58px; padding: 0 28px 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; font: 600 .9375rem var(--font-body); color: var(--navy-800);
+  background: var(--navy-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23475569' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center; pointer-events: none; }
+.ff__ccw .ff__cc { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.ff__ccw:focus-within .ff__ccv { border-color: var(--navy-600); box-shadow: 0 0 0 4px rgb(26 95 168 / .14); }
+.cf .ff--tel { grid-template-columns: 92px 1fr; }
+.cf .ff--tel .ff__label { left: calc(92px + 8px + 17px); }
+.cf__head { margin-bottom: 20px; padding-bottom: 0; border-bottom: 0; }

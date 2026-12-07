@@ -71,6 +71,23 @@ final class Blog
         return [$rows, $total];
     }
 
+    /** Hand-picked live posts in the given order; empty or unpublished picks are filled with the newest posts. */
+    public static function picks(array $ids, int $n = 3): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        $rows = [];
+        foreach ($ids as $id) {
+            if ($r = DB::one('SELECT ' . self::POST_COLS . ' ' . self::postFrom() . ' WHERE p.id = ? AND ' . self::liveP(), [$id])) {
+                $rows[] = $r;
+            }
+        }
+        if (count($rows) < $n) {
+            [$more] = self::posts(['per' => $n - count($rows), 'exclude' => array_column($rows, 'id') ?: [0]]);
+            $rows = array_merge($rows, $more);
+        }
+        return array_slice($rows, 0, $n);
+    }
+
     /** The newest featured live post (or the newest post) for the top of /blog. */
     public static function featured(?int $categoryPick = null): ?array
     {

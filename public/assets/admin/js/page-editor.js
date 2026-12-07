@@ -106,7 +106,7 @@
       if ($s.data('filled')) return;
       const v = $s.attr('data-value') || 'none';
       $s.html(linkTpl).data('filled', 1);
-      if (!$s.find(`option[value="${CSS.escape(v)}"]`).length) $s.append(`<option value="${esc(v)}">(missing — choose again)</option>`);
+      if (!$s.find(`option[value="${CSS.escape(v)}"]`).length) $s.append(`<option value="${esc(v)}">(missing - choose again)</option>`);
       $s.val(v);
       syncLink($s.closest('[data-linkf]'));
     });

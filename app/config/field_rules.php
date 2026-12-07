@@ -179,6 +179,8 @@ return [
                             'why' => 'Shown on the timeline card. Two or three lines on a phone.'],
     'step_long'         => ['label' => 'More detail', 'chars' => [0, 500], 'words' => [0, 90], 'max' => 600,
                             'why' => 'Optional. Shown under “More detail” on the process page only.'],
+    'intake_option'     => ['label' => 'Start option', 'chars' => [4, 30], 'words' => [1, 5], 'max' => 30,
+                            'why' => 'Short so it fits the dropdown on a phone. Use intakes the universities have confirmed.', 'example' => 'September 2027 intake'],
     'duration_hint'     => ['label' => 'Estimated time', 'chars' => [3, 20], 'words' => [1, 4], 'max' => 40,
                             'why' => 'A rough guide, e.g. “1–2 days”. Leave empty if it varies too much.', 'example' => '1–2 days'],
     'cta_label'         => ['label' => 'Button text', 'chars' => [4, 22], 'words' => [1, 4], 'max' => 30,

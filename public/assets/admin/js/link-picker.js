@@ -19,7 +19,7 @@
     if (!$s.data('filled')) $s.html(tpl()).data('filled', 1);
     const v = targetOf(l);
     $s.find('option[data-missing]').remove();
-    if (!$s.find(`option[value="${CSS.escape(v)}"]`).length) $s.append($('<option data-missing>').val(v).text('(missing — choose again)'));
+    if (!$s.find(`option[value="${CSS.escape(v)}"]`).length) $s.append($('<option data-missing>').val(v).text('(missing - choose again)'));
     $s.val(v);
     $lf.find('[data-l="url"]').val(l?.url || '');
     $lf.find('[data-l="text"]').val(l?.text || '');

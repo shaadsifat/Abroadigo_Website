@@ -20,6 +20,14 @@ $button  = ['key' => 'button', 'label' => 'Button', 'type' => 'button'];
 $buttons = ['key' => 'buttons', 'label' => 'Buttons', 'type' => 'repeater', 'min' => 0, 'max' => 2, 'item' => 'Button',
             'fields' => [['key' => 'button', 'label' => 'Button', 'type' => 'button']]];
 $head = [$eyebrow, $title, $intro];
+// Blog posts for the "3 picked posts" section (published first, newest first).
+$postOptions = ['' => 'Newest post (automatic)'];
+try {
+    foreach (\App\Core\DB::all("SELECT id, title, status FROM posts ORDER BY status = 'published' DESC, published_at DESC, id DESC LIMIT 300") as $p) {
+        $postOptions[(string) $p['id']] = mb_strimwidth(trim(str_replace('[DUMMY]', '', (string) $p['title'])), 0, 70, '...') . ($p['status'] !== 'published' ? ' (not published)' : '');
+    }
+} catch (\Throwable) {
+}
 
 $types = [
     'slider' => [
@@ -315,6 +323,17 @@ $types = [
             ['key' => 'show_posts', 'label' => 'Show blog posts', 'type' => 'toggle', 'default' => true],
         ],
     ],
+    'blog_picks' => [
+        'label' => 'Blog: 3 picked posts', 'icon' => 'newspaper', 'thumb' => 'cards',
+        'desc' => 'Three blog posts you choose, as cards with their cover photos. An empty pick shows the newest post.',
+        'fields' => [
+            ...$head,
+            ['key' => 'post_1', 'label' => 'First post', 'type' => 'select', 'options' => $postOptions, 'default' => ''],
+            ['key' => 'post_2', 'label' => 'Second post', 'type' => 'select', 'options' => $postOptions, 'default' => ''],
+            ['key' => 'post_3', 'label' => 'Third post', 'type' => 'select', 'options' => $postOptions, 'default' => ''],
+            $button,
+        ],
+    ],
     'testimonials' => [
         'label' => 'Testimonials', 'icon' => 'quote', 'thumb' => 'cards',
         'desc' => 'Real student quotes. Stays hidden until at least 3 approved testimonials exist.',
@@ -334,9 +353,28 @@ $types = [
         ],
     ],
     'contact_form' => [
-        'label' => 'Consultation form', 'icon' => 'send', 'thumb' => 'form', 'phase' => 9,
-        'desc' => 'The full free-consultation form.',
-        'fields' => $head,
+        'label' => 'Consultation form', 'icon' => 'send', 'thumb' => 'form',
+        'desc' => 'Left: title, "what happens next" steps and a WhatsApp card. Right: the full free-consultation form (leads go to Leads).',
+        'fields' => [
+            ...$head,
+            ['key' => 'next_title', 'label' => 'Steps heading', 'type' => 'text', 'rule' => 'card_title', 'help' => 'Small heading above the steps, e.g. "What happens next".'],
+            ['key' => 'steps', 'label' => 'What happens next', 'type' => 'repeater', 'min' => 0, 'max' => 4, 'item' => 'Step',
+             'fields' => [
+                ['key' => 'title', 'label' => 'Step title', 'type' => 'text', 'rule' => 'mini_step_title'],
+                ['key' => 'text', 'label' => 'Step text', 'type' => 'textarea', 'rule' => 'mini_step_text', 'rows' => 2],
+             ]],
+            ['key' => 'show_wa_card', 'label' => 'Show the "chat on WhatsApp" card under the steps', 'type' => 'toggle', 'default' => true],
+            ['key' => 'wa_title', 'label' => 'WhatsApp card title', 'type' => 'text', 'rule' => 'card_title'],
+            ['key' => 'wa_text', 'label' => 'WhatsApp card text', 'type' => 'text', 'rule' => 'card_text', 'help' => 'The WhatsApp number from Settings is added after this text.'],
+            ['key' => 'form_title', 'label' => 'Form title', 'type' => 'text', 'rule' => 'card_title'],
+            ['key' => 'form_sub', 'label' => 'Form subtitle', 'type' => 'text', 'rule' => 'card_text'],
+            ['key' => 'button_label', 'label' => 'Send button', 'type' => 'text', 'rule' => 'button_label'],
+            ['key' => 'show_university', 'label' => 'Ask for a preferred university', 'type' => 'toggle', 'default' => true],
+            ['key' => 'intakes', 'label' => '"When do you want to start?" options', 'type' => 'repeater', 'min' => 0, 'max' => 6, 'item' => 'Option',
+             'help' => 'Choices in the start-time dropdown, e.g. an intake month and year. "Not sure yet" is always added. Leave empty to hide the question.',
+             'fields' => [['key' => 'label', 'label' => 'Option', 'type' => 'text', 'rule' => 'intake_option']]],
+            $foot,
+        ],
     ],
 ];
 
@@ -347,7 +385,7 @@ return [
     'types' => $types,
     // Which section types each page template may use (PLAN 10.4 "only types allowed for that template").
     'templates' => [
-        'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'contact_form', 'map', 'universities_index', 'compare', 'process_timeline', 'blog_index', 'notices_index', 'events_list']))],
+        'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'map', 'universities_index', 'compare', 'process_timeline', 'blog_index', 'notices_index', 'events_list']))],
         'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider', 'compare']))],
         'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
         'contact'          => ['label' => 'Contact', 'types' => [...$content, 'map', 'contact_form', 'team']],

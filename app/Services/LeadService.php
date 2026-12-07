@@ -56,7 +56,7 @@ final class LeadService
         if ($name === '') {
             $err['full_name'] = 'Please enter your full name.';
         } elseif (mb_strlen($name) < 2 || mb_strlen($name) > 80 || !preg_match("/^[\\p{L}\\p{M} .\\-']+$/u", $name)) {
-            $err['full_name'] = 'Use 2–80 letters (spaces, dots, hyphens and apostrophes are fine).';
+            $err['full_name'] = 'Use 2 to 80 letters (spaces, dots, hyphens and apostrophes are fine).';
         }
         $wa = self::phone((string) ($in['wa_cc'] ?? '880'), (string) ($in['whatsapp'] ?? ''));
         if (trim((string) ($in['whatsapp'] ?? '')) === '') {
@@ -64,7 +64,7 @@ final class LeadService
         } elseif ($wa === null) {
             $err['whatsapp'] = ($in['wa_cc'] ?? '880') === '880'
                 ? 'Enter a Bangladeshi mobile number, e.g. 01712-345678.'
-                : 'Enter a valid WhatsApp number (7–15 digits).';
+                : 'Enter a valid WhatsApp number (7 to 15 digits).';
         }
         $level = (string) ($in['level_id'] ?? '');
         $levelId = null;
@@ -123,7 +123,7 @@ final class LeadService
     public static function waText(array $data): string
     {
         $level = $data['level_id'] ? (string) DB::value('SELECT name FROM programme_levels WHERE id = ?', [$data['level_id']]) : 'Not sure yet';
-        $field = !empty($data['field_id']) ? ' – ' . DB::value('SELECT name FROM study_fields WHERE id = ?', [$data['field_id']]) : '';
+        $field = !empty($data['field_id']) ? ' - ' . DB::value('SELECT name FROM study_fields WHERE id = ?', [$data['field_id']]) : '';
         $uni = !empty($data['university_id']) ? ', ' . DB::value('SELECT name FROM universities WHERE id = ?', [$data['university_id']]) : '';
         return "Hi Abroadigo, I'm {$data['full_name']}. I just submitted the form on your website. I'm interested in {$level}{$field}{$uni}. My WhatsApp: {$data['whatsapp_e164']}.";
     }

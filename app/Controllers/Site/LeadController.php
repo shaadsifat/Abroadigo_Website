@@ -60,9 +60,12 @@ final class LeadController extends Controller
             'utm' => is_array($utm) ? $utm : [], 'ip' => $request->ip(), 'ua' => $request->userAgent(),
         ]);
         $wa = LeadService::waText($data);
-        if ($ajax && $type === 'quick') {
-            // Quick inquiry stays on the page: inline success + "Continue on WhatsApp" (PLAN 6.2 S2).
-            return Response::json(['ok' => true, 'wa' => wa_link($wa), 'name' => $data['full_name']]);
+        if ($ajax) {
+            // With JS the form stays on the page: inline success + "Continue on WhatsApp" (forms without a
+            // success panel follow 'redirect' to /thank-you instead).
+            Session::set('lead_wa', $wa);
+            Session::set('lead_name', $data['full_name']);
+            return Response::json(['ok' => true, 'wa' => wa_link($wa), 'name' => $data['full_name'], 'redirect' => '/thank-you']);
         }
         Session::set('lead_wa', $wa);
         Session::set('lead_name', $data['full_name']);

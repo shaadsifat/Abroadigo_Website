@@ -15,11 +15,11 @@ const keepUtm = () => {
 function check(f) {
   const e = {}, v = (n) => (f.elements[n]?.value || '').trim();
   if (!v('full_name')) e.full_name = 'Please enter your full name.';
-  else if (!NAME.test(v('full_name'))) e.full_name = 'Use 2–80 letters (spaces, dots, hyphens and apostrophes are fine).';
+  else if (!NAME.test(v('full_name'))) e.full_name = 'Use 2 to 80 letters (spaces, dots, hyphens and apostrophes are fine).';
   const wa = v('whatsapp'), digits = wa.replace(/\D/g, ''), cc = v('wa_cc') || '880';
   if (!wa) e.whatsapp = 'Please enter your WhatsApp number.';
   else if (wa.startsWith('+') || wa.startsWith('00') ? !/^\d{7,15}$/.test(digits.replace(/^00/, '')) : cc === '880' ? !BD.test(digits) : !/^\d{6,13}$/.test(digits.replace(/^0+/, '')))
-    e.whatsapp = cc === '880' ? 'Enter a Bangladeshi mobile number, e.g. 01712-345678.' : 'Enter a valid WhatsApp number (7–15 digits).';
+    e.whatsapp = cc === '880' ? 'Enter a Bangladeshi mobile number, e.g. 01712-345678.' : 'Enter a valid WhatsApp number (7 to 15 digits).';
   if (f.elements.level_id && !v('level_id')) e.level_id = 'Please choose a study level.';
   if (f.elements.email) {
     if (!v('email')) e.email = 'Please enter your email.';
@@ -58,6 +58,19 @@ export default function form(f) {
   let fresh = false, busy = false;
   if (f.elements.utm) f.elements.utm.value = keepUtm();
   if (f.elements.source_url) f.elements.source_url.value = location.pathname + location.search;
+  // Country code: the closed box shows only "+880" (the list itself shows country names).
+  f.querySelectorAll('.ff__ccw select').forEach((sel) => {
+    const v = sel.previousElementSibling;
+    const upd = () => { v.textContent = '+' + sel.value; };
+    sel.addEventListener('change', upd); upd();
+  });
+  // Live character counter for textareas with data-count.
+  f.querySelectorAll('textarea[data-count]').forEach((t) => {
+    const out = document.getElementById(t.dataset.count);
+    const max = +t.maxLength || 1000;
+    const upd = () => { out.textContent = `${t.value.length} / ${max}`; out.classList.toggle('is-near', t.value.length > max * .9); };
+    t.addEventListener('input', upd); upd();
+  });
 
   f.addEventListener('focusin', () => {
     if (fresh) return;

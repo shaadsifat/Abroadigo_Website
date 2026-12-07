@@ -16,7 +16,7 @@ foreach ($sections as $s) {
 }
 $hasH1 = false;
 foreach ($sections as $s) {
-    if (!empty($s['visible']) && in_array($s['type'], ['page_header', 'intro'], true)) { $hasH1 = true; break; }
+    if (!empty($s['visible']) && in_array($s['type'], ['page_header', 'intro', 'contact_hero'], true)) { $hasH1 = true; break; }
 }
 ?>
 <?php if (!$hasH1 && $page['slug'] !== ''): ?>

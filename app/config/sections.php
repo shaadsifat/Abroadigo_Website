@@ -357,12 +357,25 @@ $types = [
         'desc' => 'Team members from Team. Hidden when there are none.',
         'fields' => $head,
     ],
-    'map' => [
-        'label' => 'Office & map', 'icon' => 'map-pin', 'thumb' => 'split', 'phase' => 9,
-        'desc' => 'Address card with a click-to-load Google Map and an office photo.',
+    'contact_hero' => [
+        'label' => 'Contact top', 'icon' => 'message-circle', 'thumb' => 'split', 'h1' => 'title',
+        'desc' => 'Page title (H1), a short lead and three quick ways to reach us (WhatsApp, email, office from Settings → Contact), with a two-photo collage.',
         'fields' => [
-            $eyebrow, $title,
-            ['key' => 'image', 'label' => 'Office photo', 'type' => 'image', 'slot' => 'gallery_4x3'],
+            $eyebrow,
+            ['key' => 'title', 'label' => 'Page title (H1)', 'type' => 'text', 'rule' => 'hero_title', 'required' => true],
+            ['key' => 'lead', 'label' => 'Lead text', 'type' => 'textarea', 'rule' => 'intro_lead'],
+            ['key' => 'image', 'label' => 'Main photo', 'type' => 'image', 'slot' => 'contact_main'],
+            ['key' => 'image_small', 'label' => 'Small photo', 'type' => 'image', 'slot' => 'contact_small'],
+            ['key' => 'badge_top', 'label' => 'Top badge', 'type' => 'text', 'rule' => 'photo_badge'],
+            ['key' => 'badge_bottom', 'label' => 'Bottom badge', 'type' => 'text', 'rule' => 'photo_badge'],
+        ],
+    ],
+    'map' => [
+        'label' => 'Office & map', 'icon' => 'map-pin', 'thumb' => 'split',
+        'desc' => 'Address, hours, WhatsApp and email (from Settings → Contact) with a Get directions button, beside a Google map that loads only when tapped.',
+        'fields' => [
+            ...$head,
+            ['key' => 'image', 'label' => 'Office photo (optional)', 'type' => 'image', 'slot' => 'gallery_4x3', 'help' => 'A real photo of the office or building. Shown at the top of the address card.'],
         ],
     ],
     'contact_form' => [
@@ -401,7 +414,7 @@ return [
         'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'map', 'universities_index', 'compare', 'process_timeline', 'blog_index', 'notices_index', 'events_list']))],
         'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider', 'compare']))],
         'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['slider']))],
-        'contact'          => ['label' => 'Contact', 'types' => [...$content, 'map', 'contact_form', 'team']],
+        'contact'          => ['label' => 'Contact', 'types' => [...$content, 'contact_hero', 'map', 'contact_form', 'team', 'review_images']],
         'process'          => ['label' => 'Apply process', 'types' => [...$content, 'process_preview', 'process_timeline', 'extra_support', 'contact_form', 'review_images', 'blog_picks']],
         'legal'            => ['label' => 'Legal page', 'types' => ['page_header', 'rich_text']],
         'thank-you'        => ['label' => 'Thank-you page', 'types' => ['page_header', 'rich_text', 'cta']],

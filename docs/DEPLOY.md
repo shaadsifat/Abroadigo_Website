@@ -1,5 +1,38 @@
 # Deploying Abroadigo Education
 
+## Quick path: cPanel, abroadigo.nirjharkhan.com
+
+On the PC (already done for 2026-12-08; repeat after content changes):
+
+```
+powershell -File scripts\dev\deploy-bundle.ps1                        # database export
+python scripts/dev/package-site.py abroadigo.nirjharkhan.com          # site zip + env-production.txt
+```
+
+Files in `website/storage/deploy/`: `abroadigo-site-*.zip` (everything incl. images), `abroadigo-db-*.sql`, `env-production.txt`.
+(The `abroadigo-media-*.zip` is not needed when you use the site zip: the images are already inside.)
+
+In cPanel:
+
+1. **Domains → Create a new domain**: `abroadigo.nirjharkhan.com`, untick "Share document root", document root:
+   `abroadigo.nirjharkhan.com/public`
+2. **File Manager** → open the folder `abroadigo.nirjharkhan.com` (in your home folder) → **Upload** `abroadigo-site-*.zip` → right-click → **Extract** here.
+   You should now see `app/`, `public/`, `storage/` … directly inside `abroadigo.nirjharkhan.com/`.
+3. **MySQL Databases**: create database (e.g. `abroadigo`), create user with a strong password, **Add user to database → ALL PRIVILEGES**.
+4. **phpMyAdmin** → click the new database → **Import** → choose `abroadigo-db-*.sql` → Go.
+5. **File Manager**: upload `env-production.txt` into `abroadigo.nirjharkhan.com/`, rename it to **`.env`**, edit it and fill `DB_NAME`, `DB_USER`, `DB_PASS` (full names as cPanel shows them, e.g. `cpuser_abroadigo`).
+   (Settings → "Show hidden files" to see `.env`.)
+6. **Select PHP Version** (or MultiPHP Manager) → PHP **8.2 or 8.3** for this domain, extensions on: `pdo_mysql, gd, fileinfo, mbstring, intl, openssl, zip, curl, xmlwriter, opcache`.
+7. **SSL/TLS Status** → Run AutoSSL so `https://abroadigo.nirjharkhan.com` has a certificate.
+8. Open `https://abroadigo.nirjharkhan.com` (site) and `https://abroadigo.nirjharkhan.com/<ADMIN_PATH from .env>` (admin), sign in with your usual admin email and password, then:
+   **change the password**, check **System Health** (all green), set **Settings → Email/SMTP** and **Social**, then **System Health → Clear cache**.
+9. Folder permissions if something cannot save: `storage/` and `public/media/` 755 (files 644).
+
+Then go on with section 8 ("Before you announce the site") below.
+
+---
+
+
 Plain PHP + MySQL. Works on any cPanel / LiteSpeed / Apache host with PHP 8.2+ and MySQL 8 (or MariaDB 10.6+).
 
 The code is in git. The **content and images are not**: they live in the database and in two media folders.

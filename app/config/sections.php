@@ -204,7 +204,7 @@ $types = [
     ],
     'process_preview' => [
         'label' => 'Process preview', 'icon' => 'route', 'thumb' => 'steps',
-        'desc' => 'The compact 11-dot journey line linking to the full process page.',
+        'desc' => 'The study journey chat story. Step titles and texts come from Process Steps; the chat pictures are fixed.',
         'fields' => [...$head, $button],
     ],
     'process_timeline' => [

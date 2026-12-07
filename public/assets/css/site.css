@@ -1896,3 +1896,74 @@ html:not(.js) .proc__plane, .proc:not(.is-ready) .proc__plane { display: none; }
 .mega__list--rich small { font-size: .75rem; font-weight: 400; color: var(--ink-500); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mega__list--rich .icon { width: 28px; height: 28px; padding: 6px; flex: none; border-radius: 9px; background: var(--navy-50); transition: background-color .2s, color .2s; }
 .mega__list--rich a:hover .icon { background: var(--red-600); color: #fff; }
+
+/* ---------- Find your direction: animated field illustrations, no boxes ---------- */
+.fx-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 56px 32px; }
+@media (min-width: 640px) { .fx-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .fx-grid { grid-template-columns: repeat(3, 1fr); gap: 48px 40px; } }
+.fx { position: relative; display: flex; flex-direction: column; text-align: center; padding: 4px 8px 8px; }
+.fx__text { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.fx__art { position: relative; margin: 0 auto 6px; max-width: 340px; transition: transform .6s var(--ease); }
+.fx__art::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 2px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgb(6 38 74 / .16), transparent); transition: transform .6s var(--ease), opacity .6s; }
+.fa { display: block; width: 100%; height: auto; overflow: visible; }
+.fa-blob { transform-box: fill-box; transform-origin: center; transition: transform .7s var(--ease), fill .5s; }
+.fx:hover .fx__art { transform: translateY(-8px); }
+.fx:hover .fx__art::after { transform: translateY(8px) scaleX(.8); opacity: .6; }
+.fx:hover .fa-blob { transform: scale(1.07); fill: #E3EDF9; }
+.fx__name { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.3; }
+.fx__name a { color: var(--navy-800); text-decoration: none; transition: color .3s; }
+.fx__name a > span { background: linear-gradient(var(--red-600), var(--red-600)) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size .45s var(--ease); }
+.fx:hover .fx__name a > span, .fx:focus-within .fx__name a > span { background-size: 100% 2px; }
+.fx__name a { display: inline; }
+.fx__last { white-space: nowrap; }
+.fx__arrow { display: inline-block; width: .85em; height: .85em; margin-left: 6px; vertical-align: -.08em; color: var(--red-600); stroke-width: 2.5; transition: transform .35s var(--ease-spring); }
+.fx:hover .fx__arrow { transform: translateX(4px); }
+.fx__sub { margin: 0 auto 14px; min-height: 0; max-width: 34ch; color: var(--ink-600); font-size: .9375rem; line-height: 1.55; }
+.fx__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fx__chips li { padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .78125rem; font-weight: 600; color: var(--navy-800); transition: border-color .3s, transform .4s var(--ease); }
+.fx:hover .fx__chips li { border-color: var(--navy-200, #B9D2EE); transform: translateY(-2px); }
+.fx:hover .fx__chips li:nth-child(2) { transition-delay: .05s; } .fx:hover .fx__chips li:nth-child(3) { transition-delay: .1s; }
+.fx:focus-within { outline: none; }
+.fx:has(.card__link:focus-visible) .fx__art { outline: 3px solid var(--focus, #2F6FB8); outline-offset: 4px; border-radius: 20px; }
+@media (max-width: 639px) {
+  .fx-grid { grid-template-columns: 1fr 1fr; gap: 32px 12px; }
+  .fx { padding: 0; }
+  .fx__art { margin-bottom: 4px; }
+  .fx__name { font-size: 1rem; margin-bottom: 4px; }
+  .fx__sub { margin: 0; font-size: .8125rem; line-height: 1.45; }
+  .fx__chips { display: none; }
+}
+}
+
+/* Illustration motion: transform/opacity only, plays while the item is on screen, faster on hover. */
+.fa-grow, .fa-bob, .fa-type, .fa-rise, .fa-scan, .fa-pop, .fa-blink { transform-box: fill-box; }
+.fa-orbit { transform-box: view-box; animation: fa-spin 28s linear infinite; }
+.fa-spin { transform-box: view-box; animation: fa-spin 9s linear infinite; }
+.fa-spin-r { transform-box: view-box; animation: fa-spin 6s linear infinite reverse; }
+.fa-spin-slow { transform-box: view-box; animation: fa-spin 16s linear infinite; }
+.fa-grow { transform-origin: 50% 100%; animation: fa-grow 3.2s var(--ease) var(--t, 0s) infinite; }
+.fa-draw { stroke-dasharray: 100; animation: fa-draw 3.2s var(--ease) var(--t, 0s) infinite; }
+.fa-pop { animation: fa-pop 3.2s var(--ease) infinite; }
+.fa-bob { animation: fa-bob 3s ease-in-out var(--t, 0s) infinite; }
+.fa-type { transform-origin: 0 50%; animation: fa-type 3.6s var(--ease) var(--t, 0s) infinite; }
+.fa-blink { animation: fa-blink 1.6s ease-in-out var(--t, 0s) infinite; }
+.fa-rise { animation: fa-rise 2.4s ease-out var(--t, 0s) infinite; }
+.fa-swing { transform-box: view-box; animation: fa-swing 2.6s ease-in-out infinite; }
+.fa-pulse { transform-box: view-box; animation: fa-pulse 2s ease-in-out infinite; }
+.fa-scan { animation: fa-scan 5s ease-in-out infinite; }
+.fa-glow { transform-box: view-box; animation: fa-glow 2.4s ease-in-out infinite; }
+@keyframes fa-spin { to { transform: rotate(360deg); } }
+@keyframes fa-grow { 0% { transform: scaleY(.15); } 30%, 80% { transform: scaleY(1); } 100% { transform: scaleY(.15); } }
+@keyframes fa-draw { 0% { stroke-dashoffset: 100; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; opacity: 0; } }
+@keyframes fa-pop { 0%, 35% { opacity: 0; transform: scale(.4); } 50%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes fa-bob { 50% { transform: translateY(-8px); } }
+@keyframes fa-type { 0% { transform: scaleX(0); } 25%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes fa-blink { 50% { opacity: .15; } }
+@keyframes fa-rise { 0% { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+@keyframes fa-swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes fa-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes fa-scan { 0%, 100% { transform: translate(-14px, -18px); } 50% { transform: translate(14px, 22px); } }
+@keyframes fa-glow { 0%, 100% { transform: scale(.85); opacity: .6; } 50% { transform: scale(1.15); opacity: 1; } }
+.fx .fa * { animation-play-state: paused; }
+.fx.is-in .fa *, .no-js .fx .fa * { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .fa * { animation: none !important; } }

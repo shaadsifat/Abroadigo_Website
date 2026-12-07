@@ -136,8 +136,10 @@ return [
                 ['key' => 'name', 'label' => 'Field name', 'type' => 'text', 'rule' => 'card_title', 'required' => true],
                 ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
                 ['key' => 'subtitle', 'label' => 'Subtitle', 'type' => 'text', 'rule' => 'field_subtitle'],
-                ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon'],
-                ['key' => 'image_media_id', 'label' => 'Tile & page image', 'type' => 'image', 'slot' => 'field_tile_4x5', 'help' => 'Portrait photo. The field name sits on the bottom part of the tile.'],
+                ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon', 'half' => true],
+                ['key' => 'art', 'label' => 'Home page animation', 'type' => 'select', 'half' => true, 'options' => ['business' => 'Business (chart + coin)', 'computing' => 'Computing (laptop + gears)', 'engineering' => 'Engineering (gears + atom)', 'creative' => 'Creative (easel + play)', 'hospitality' => 'Hospitality (dish + bell)', 'research' => 'Research (books + magnifier)'],
+                 'help' => 'The moving picture above this field on the home page "Find your direction" section. The first two Example subjects (Content tab) show as chips under it.'],
+                ['key' => 'image_media_id', 'label' => 'Page image', 'type' => 'image', 'slot' => 'field_tile_4x5', 'help' => 'Portrait photo for the field page.'],
             ]],
             'content' => ['label' => 'Content', 'icon' => 'book-open', 'fields' => [
                 ['key' => 'body', 'label' => 'Overview', 'type' => 'richtext', 'rule' => 'section_body'],

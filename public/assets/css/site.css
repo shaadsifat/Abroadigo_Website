@@ -1167,7 +1167,7 @@ select.ff__input { padding-right: 44px; background: #fff url("data:image/svg+xml
   .prog-table td[data-label="Duration"] { grid-column: 1 / -1; }
 }
 
-.intakes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.intakes { display: grid; grid-template-columns: 1fr; gap: 12px; list-style: none; margin: 0; padding: 0; }
 .intake { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
 .intake__cal { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 12px; background: var(--navy-800); color: #fff; font: 800 .9375rem var(--font-head); text-transform: uppercase; position: relative; overflow: hidden; }
 .intake__cal::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px; background: var(--red-600); }
@@ -2322,3 +2322,7 @@ html.rvx-lock { overflow: hidden; }
 }
 @media (max-width: 1023px) { .footer__bottom { padding-bottom: calc(84px + env(safe-area-inset-bottom)); } }
 body:has(.cmp-bar:not([hidden])) .wa-float { display: none; }
+/* Intakes & deadlines: three per row (each a third of the box), two on small tablets, one on phones */
+@media (min-width: 480px) { .intakes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .intakes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.intake > div { min-width: 0; }

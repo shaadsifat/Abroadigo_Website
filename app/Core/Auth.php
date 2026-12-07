@@ -18,7 +18,8 @@ final class Auth
 
     public static function hashPassword(string $password): string
     {
-        return password_hash($password, defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT);
+        // bcrypt: verified by every PHP build (shared hosts often lack Argon2), so logins work on any server.
+        return password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
     }
 
     /** Remaining lockout seconds for this IP + email, 0 if not locked. */
@@ -80,7 +81,7 @@ final class Auth
             return ['ok' => false, 'error' => 'This account is disabled. Ask a super admin to enable it.'];
         }
 
-        if (password_needs_rehash($admin['password_hash'], defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT)) {
+        if (password_needs_rehash($admin['password_hash'], PASSWORD_BCRYPT, ['cost' => 12])) {
             DB::update('admins', ['password_hash' => self::hashPassword($password)], 'id = ?', [$admin['id']]);
         }
 

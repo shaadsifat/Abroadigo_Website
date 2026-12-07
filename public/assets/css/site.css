@@ -2227,7 +2227,21 @@ html.rvx-lock { overflow: hidden; }
 .lvp-logos a:hover { transform: translateY(-3px); border-color: #C9DBEF; box-shadow: 0 16px 30px -20px rgb(6 38 74 / .45); }
 .lvp-logos picture, .lvp-logos img { display: block; width: 64%; height: auto; max-height: 64%; object-fit: contain; margin: auto; }
 .lvp-logos .monogram { width: 56%; height: auto; aspect-ratio: 1; }
-.topic-more--3 { grid-template-columns: 1fr; }
-@media (min-width: 768px) { .topic-more--3 { grid-template-columns: repeat(3, 1fr); } }
+.topic-more--3 { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .topic-more--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.topic-more__link > span:not(.icon-circle) { min-width: 0; }
 
 .mega__all { display: inline-flex; margin: 10px 0 0 10px; font-size: .875rem; font-weight: 600; }
+
+/* ---------- Field of study page ---------- */
+.field-hero__media .fh-ic { max-width: 560px; padding: 22px 26px 44px 30px; }
+.fh-ic .ic__back { width: 78%; height: 84%; }
+.fh-badge { position: absolute; z-index: 3; left: 8px; top: 2px; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: var(--red-600); color: #fff;
+  box-shadow: 0 16px 30px -12px rgb(200 16 32 / .55); }
+.fh-badge .icon { width: 26px; height: 26px; }
+.fh-ic .ic__badge--bottom { bottom: 6px; }
+.fd-skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px 20px; }
+@media (min-width: 640px) { .fd-skills { grid-template-columns: 1fr 1fr; } }
+.fd-skills li { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--navy-50, #F1F6FC); color: var(--navy-800); font-weight: 500; line-height: 1.45; }
+.fd-skills__ic { flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #fff; color: var(--red-600); }
+.fd-skills__ic .icon { width: 13px; height: 13px; stroke-width: 3; }

@@ -90,7 +90,7 @@ $logoUnis = $unis ?: $allUnis;
       <div class="card uni-facts">
         <h2 class="uni-facts__title">At a glance</h2>
         <dl class="uni-facts__list">
-          <?php if ($duration !== ''): ?><div><dt><?= icon('clock') ?>Typical duration</dt><dd><?= e($duration) ?> <small>— varies by university</small></dd></div><?php endif; ?>
+          <?php if ($duration !== ''): ?><div><dt><?= icon('clock') ?>Typical duration</dt><dd><?= e($duration) ?> <small>(varies by university)</small></dd></div><?php endif; ?>
           <div><dt><?= icon('building-2') ?>Universities</dt><dd><?= count($unis) ? count($unis) . ' on this site offer it' : 'Ask us which universities offer it' ?></dd></div>
           <div><dt><?= icon('wallet') ?>Fees</dt><dd>Ask us on WhatsApp for current fees</dd></div>
         </dl>
@@ -121,25 +121,7 @@ $logoUnis = $unis ?: $allUnis;
 </section>
 <?php endif; ?>
 
-<?php if ($allUnis): ?>
-<section class="section lvp-unis" aria-labelledby="h-lvp-unis">
-  <div class="container">
-    <div class="lvp-unis__box" data-reveal>
-      <div class="lvp-unis__text">
-        <p class="eyebrow">Find your university</p>
-        <h2 id="h-lvp-unis"><?= count($logoUnis) ?> universities in Malaysia, one shortlist made for you.</h2>
-        <p>Compare locations, study levels and fields, then let a counsellor help you choose. It takes a minute to start.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="<?= e($uniUrl) ?>" data-magnetic>Explore universities<?= icon('arrow-right', 'icon btn__arrow') ?></a><?= wa_button('Ask which fits me', $wa, '', ['wa-ctx' => 'level']) ?></div>
-      </div>
-      <ul class="lvp-logos" role="list" aria-label="Universities on this site">
-        <?php foreach (array_slice($logoUnis, 0, 12) as $u): $lg = !empty($u['logo_media_id']) ? media_picture((int) $u['logo_media_id'], 'uni_logo', ['alt' => $u['name'], 'sizes' => '120px', 'loading' => 'lazy']) : ''; ?>
-          <li><a href="/universities/<?= e($u['slug']) ?>" title="<?= e($u['name']) ?>"><?= $lg !== '' ? $lg : '<span class="monogram">' . e(\App\Services\SiteData::monogram($u)) . '</span>' ?></a></li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-  </div>
-</section>
-<?php endif; ?>
+<?= $this->partial('site/partials/uni-cta', ['unis' => $logoUnis, 'url' => $uniUrl, 'wa' => $wa]) ?>
 
 <?php if ($unis): ?>
 <section class="section section--soft" aria-labelledby="h-unis">
@@ -155,7 +137,7 @@ $logoUnis = $unis ?: $allUnis;
 <?php if ($faqs): ?>
 <section class="section" aria-labelledby="h-faq">
   <div class="container faq-sec">
-    <div class="section-head"><p class="eyebrow">Questions</p><h2 id="h-faq"><?= e($name) ?> — common questions</h2><span class="bar" aria-hidden="true"></span></div>
+    <div class="section-head"><p class="eyebrow">Questions</p><h2 id="h-faq"><?= e($name) ?>: common questions</h2><span class="bar" aria-hidden="true"></span></div>
     <div class="accordion" data-reveal>
       <?php foreach ($faqs as $i => $f): ?><details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($f['q']) ?><span class="accordion__chev"><?= icon('plus', 'icon icon--sm') ?></span></summary><div class="accordion__body"><?= nl2br(pt($f['a'])) ?></div></details><?php endforeach; ?>
     </div>

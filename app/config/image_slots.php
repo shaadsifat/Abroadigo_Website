@@ -37,7 +37,7 @@ return [
         'tip' => 'Campus building photos work best. Phones show a separate 4:3 crop.'],
     'uni_card' => ['label' => 'University card', 'ratio' => [16, 9], 'min' => [800, 450], 'rec' => [1200, 675], 'widths' => [400, 640, 800, 1200],
         'sizes' => '(max-width:767px) 100vw, (max-width:1279px) 50vw, 400px', 'kind' => 'photo'],
-    'uni_logo' => ['label' => 'University logo', 'ratio' => [1, 1], 'min' => [300, 300], 'rec' => [600, 600], 'widths' => [64, 128, 256],
+    'uni_logo' => ['label' => 'University logo', 'ratio' => [1, 1], 'min' => [300, 300], 'rec' => [600, 600], 'widths' => [64, 96, 128, 192, 256, 384],
         'sizes' => '64px', 'kind' => 'logo', 'tip' => 'Transparent PNG recommended.'],
     'gallery_4x3' => ['label' => 'Gallery photo', 'ratio' => [4, 3], 'min' => [1200, 900], 'rec' => [1600, 1200], 'widths' => [400, 800, 1200, 1600],
         'sizes' => '(max-width:767px) 50vw, 25vw', 'kind' => 'photo', 'people' => true],

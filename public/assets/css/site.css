@@ -1032,7 +1032,9 @@ select.ff__input { padding-right: 44px; background: #fff url("data:image/svg+xml
 .chip--rm:hover { background: var(--navy-800); color: #fff; }
 .uf__clear { border: 0; background: none; color: var(--red-700); font: 600 .8125rem var(--font-body); cursor: pointer; text-decoration: underline; }
 .uf__cell[hidden] { display: none; }
-.uf__grid { align-items: stretch; }
+.uf__grid { align-items: stretch; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .uf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .uf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .uf__cell > .card { height: 100%; }
 .uf__empty { text-align: center; padding: 56px 20px; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--bg-soft); }
 .uf__empty .icon-circle { margin: 0 auto 16px; }

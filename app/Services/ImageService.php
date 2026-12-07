@@ -295,7 +295,7 @@ final class ImageService
         foreach ($use as $w) {
             $h = max(1, (int) round($h0 * $w / $w0));
             $scaled = $w === $w0 ? $img : self::resize($img, $w, $h);
-            if ($w < 800 && $w !== $w0) {
+            if ($w < 800 && $w !== $w0 && $kind !== 'logo') {
                 self::sharpen($scaled);
             }
             foreach ($formats as $fmt) {
@@ -323,8 +323,9 @@ final class ImageService
     private static function encode(GdImage $img, string $path, string $fmt, string $kind): void
     {
         $ok = match ($fmt) {
-            'avif' => imageavif($img, $path, $kind === 'logo' ? 70 : 52, 6),
-            'webp' => imagewebp($img, $path, $kind === 'logo' ? 90 : 76),
+            // Logos are small flat graphics: keep them crisp (near-lossless AVIF, lossless WebP).
+            'avif' => imageavif($img, $path, $kind === 'logo' ? 95 : 52, 6),
+            'webp' => imagewebp($img, $path, $kind === 'logo' ? IMG_WEBP_LOSSLESS : 76),
             'png'  => imagepng($img, $path, 9),
             'jpg'  => imagejpeg(self::flatten($img), $path, 82),
         };

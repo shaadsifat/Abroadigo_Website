@@ -113,16 +113,7 @@ $steps = [
   <div class="container">
     <div class="section-head">
       <p class="eyebrow"><span class="eyebrow__num">05</span> Cards</p>
-      <h2>Features, steps and services</h2><span class="bar" data-reveal></span>
-    </div>
-    <div class="grid grid--3" style="margin-bottom:24px">
-      <?php foreach (array_slice($services, 0, 3) as $i => $s): ?>
-        <article class="card card--hover card-feature" data-reveal style="--d:<?= $i ?>">
-          <span class="icon-circle"><?= icon($s['icon'] ?: 'check') ?></span>
-          <h3><a class="card__link" href="/services/<?= e($s['slug']) ?>"><?= e($s['title']) ?></a></h3>
-          <p><?= e($s['summary']) ?></p>
-        </article>
-      <?php endforeach; ?>
+      <h2>Features and steps</h2><span class="bar" data-reveal></span>
     </div>
     <div class="grid grid--3">
       <?php foreach ($steps as $i => [$ic, $t, $txt]): ?>

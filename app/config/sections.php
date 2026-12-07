@@ -245,13 +245,6 @@ $types = [
             ['key' => 'show_past', 'label' => 'Show past events below', 'type' => 'toggle', 'default' => true],
         ],
     ],
-    'services_grid' => [
-        'label' => 'Services grid', 'icon' => 'briefcase', 'thumb' => 'cards',
-        'desc' => 'Every visible service as a card, grouped by stage of the journey. Edit the services under Services.',
-        'fields' => [
-            ['key' => 'grouped', 'label' => 'Group by stage (Before you apply, Visa & travel …)', 'type' => 'toggle', 'default' => true],
-        ],
-    ],
     'universities_featured' => [
         'label' => 'Featured universities', 'icon' => 'graduation-cap', 'thumb' => 'cards',
         'desc' => 'University cards marked “featured”, in their featured order.',
@@ -290,7 +283,7 @@ $types = [
     ],
     'extra_support' => [
         'label' => 'Link cards', 'icon' => 'heart-handshake', 'thumb' => 'cards4',
-        'desc' => 'Cards with an icon, text and a link (e.g. Extra support → service pages).',
+        'desc' => 'Cards with an icon, text and a link.',
         'fields' => [
             ...$head,
             ['key' => 'items', 'label' => 'Cards', 'type' => 'repeater', 'min' => 2, 'max' => 8, 'item' => 'Card',
@@ -405,10 +398,10 @@ return [
         'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider', 'compare']))],
         'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
         'contact'          => ['label' => 'Contact', 'types' => [...$content, 'map', 'contact_form', 'team']],
-        'process'          => ['label' => 'Our process', 'types' => [...$content, 'process_preview', 'process_timeline', 'extra_support']],
+        'process'          => ['label' => 'Apply process', 'types' => [...$content, 'process_preview', 'process_timeline', 'extra_support', 'contact_form', 'review_images', 'blog_picks']],
         'legal'            => ['label' => 'Legal page', 'types' => ['page_header', 'rich_text']],
         'thank-you'        => ['label' => 'Thank-you page', 'types' => ['page_header', 'rich_text', 'cta']],
-        'index'            => ['label' => 'Listing page', 'types' => ['page_header', 'rich_text', 'faq', 'cta', 'universities_index', 'levels', 'fields', 'compare', 'features', 'services_grid', 'extra_support', 'blog_index', 'notices_index', 'events_list', 'latest']],
+        'index'            => ['label' => 'Listing page', 'types' => ['page_header', 'rich_text', 'faq', 'cta', 'universities_index', 'levels', 'fields', 'compare', 'features', 'extra_support', 'blog_index', 'notices_index', 'events_list', 'latest']],
     ],
     // Recommended words of visible text per template (SEO checklist "word count").
     'min_words' => ['home' => 500, 'legal' => 400, 'thank-you' => 40, 'index' => 80, 'default' => 300],

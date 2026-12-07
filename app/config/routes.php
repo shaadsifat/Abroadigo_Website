@@ -14,7 +14,6 @@ use App\Controllers\Admin\PopupsController;
 use App\Controllers\Admin\UniversitiesController;
 use App\Controllers\Admin\LevelsController;
 use App\Controllers\Admin\ProcessController;
-use App\Controllers\Admin\ServicesController;
 use App\Controllers\Admin\FieldsController;
 use App\Controllers\Admin\PostsController;
 use App\Controllers\Admin\NoticesController;
@@ -104,7 +103,7 @@ return static function (Router $r): void {
                 $r->post('universities/featured', [UniversitiesController::class, 'featuredSave']);
                 $r->get('universities/{id}/programmes-csv', [UniversitiesController::class, 'programmesCsv']);
                 $r->post('universities/{id}/feature', [UniversitiesController::class, 'feature']);
-                foreach (['universities' => UniversitiesController::class, 'study-levels' => LevelsController::class, 'fields-of-study' => FieldsController::class, 'services' => ServicesController::class,
+                foreach (['universities' => UniversitiesController::class, 'study-levels' => LevelsController::class, 'fields-of-study' => FieldsController::class,
                           'blog/posts' => PostsController::class, 'notices' => NoticesController::class, 'blog/categories' => CategoriesController::class,
                           'blog/authors' => AuthorsController::class, 'blog/tags' => TagsController::class] as $base => $ctl) {
                     if ($base !== 'universities') {
@@ -152,7 +151,6 @@ return static function (Router $r): void {
     $r->get('/universities/{slug}', [CollectionController::class, 'university']);
     $r->get('/study-levels/{slug}', [CollectionController::class, 'level']);
     $r->get('/fields-of-study/{slug}', [CollectionController::class, 'field']);
-    $r->get('/services/{slug}', [CollectionController::class, 'service']);
     // Blog, notices, events, feeds (PLAN 6.12, 6.13, 19.8). /blog, /notices, /events are section-builder pages.
     $r->get('/blog/feed.xml', [BlogController::class, 'feed']);
     $r->get('/feed.xml', [BlogController::class, 'feed']);

@@ -271,9 +271,6 @@ final class Sections
         foreach (SiteData::fields() as $f) {
             $groups['Fields of study']['path:/fields-of-study/' . $f['slug']] = $f['name'] ?? $f['title'] ?? $f['slug'];
         }
-        foreach (SiteData::services() as $s) {
-            $groups['Services']['path:/services/' . $s['slug']] = $s['title'] ?? $s['slug'];
-        }
         return $groups;
     }
 

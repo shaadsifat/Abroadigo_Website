@@ -149,61 +149,6 @@ return [
         ],
     ],
 
-    'service' => [
-        'table' => 'services', 'label' => 'Service', 'plural' => 'Services', 'icon' => 'briefcase',
-        'admin' => 'services', 'nav' => 'services', 'public' => 'services/', 'title_key' => 'title',
-        'image_key' => 'image_media_id', 'status' => 'visible', 'faq_scope' => 'service', 'min_words' => 250,
-        'tabs' => [
-            'basic' => ['label' => 'Basic', 'icon' => 'info', 'fields' => [
-                ['key' => 'title', 'label' => 'Service name', 'type' => 'text', 'rule' => 'service_title', 'required' => true],
-                ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
-                ['key' => 'summary', 'label' => 'Summary', 'type' => 'textarea', 'rule' => 'service_summary', 'help' => 'Shown on the service card and as the page intro.'],
-                ['key' => 'group_key', 'label' => 'Stage of the journey', 'type' => 'select', 'half' => true, 'default' => 'journey',
-                 'options' => ['before' => 'Before you apply', 'journey' => 'Visa & travel', 'after' => 'After you arrive', 'extra' => 'Extra support'],
-                 'help' => 'Services are grouped by stage on the Services page.'],
-                ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon', 'half' => true],
-                ['key' => 'image_media_id', 'label' => 'Page image', 'type' => 'image', 'slot' => 'page_hero', 'help' => 'Optional. Shown beside the title at the top of the service page.'],
-                ['key' => 'whatsapp_text', 'label' => 'WhatsApp message', 'type' => 'text', 'rule' => 'wa_text', 'placeholder' => 'Hi, I need help with {service}'],
-            ]],
-            'content' => ['label' => 'Content', 'icon' => 'book-open', 'fields' => [
-                ['key' => 'who_for', 'label' => 'Who it’s for', 'type' => 'textarea', 'rule' => 'who_for', 'rows' => 4],
-                ['key' => 'included', 'label' => 'What’s included', 'type' => 'repeater', 'store' => 'json', 'min' => 0, 'max' => 12, 'item' => 'Item',
-                 'fields' => [['key' => 'text', 'label' => 'Included', 'type' => 'text', 'rule' => 'list_item']]],
-                ['key' => 'how_it_works', 'label' => 'How it works', 'type' => 'repeater', 'store' => 'json', 'min' => 0, 'max' => 6, 'item' => 'Step',
-                 'fields' => [
-                    ['key' => 'title', 'label' => 'Step title', 'type' => 'text', 'rule' => 'mini_step_title'],
-                    ['key' => 'text', 'label' => 'Step text', 'type' => 'textarea', 'rule' => 'mini_step_text'],
-                 ]],
-                ['key' => 'body', 'label' => 'More about this service', 'type' => 'richtext', 'rule' => 'section_body', 'help' => 'Optional longer text under “How it works”.'],
-            ]],
-            'faq' => ['label' => 'FAQ', 'icon' => 'circle-help', 'fields' => [$faqRepeater]],
-        ],
-    ],
-
-    // ---------------------------------------------------------------- Phase 8: blog, notices
-    'post' => [
-        'table' => 'posts', 'label' => 'Post', 'plural' => 'Posts', 'icon' => 'newspaper',
-        'admin' => 'blog/posts', 'nav' => 'blog', 'public' => 'blog/', 'title_key' => 'title',
-        'image_key' => 'cover_media_id', 'status' => 'status', 'schedule' => true, 'faq_scope' => 'post', 'min_words' => 600,
-        'create' => ['body' => ''],
-        'tabs' => [
-            'basic' => ['label' => 'Write', 'icon' => 'square-pen', 'fields' => [
-                ['key' => 'title', 'label' => 'Title', 'type' => 'text', 'rule' => 'post_title', 'required' => true],
-                ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
-                ['key' => 'excerpt', 'label' => 'Excerpt', 'type' => 'textarea', 'rule' => 'post_excerpt', 'rows' => 3],
-                ['key' => 'body', 'label' => 'Article', 'type' => 'richtext', 'rule' => 'post_body', 'toolbar' => 'full'],
-            ]],
-            'details' => ['label' => 'Details', 'icon' => 'tag', 'fields' => [
-                ['key' => 'category_id', 'label' => 'Category', 'type' => 'select', 'half' => true, 'options' => '@categories'],
-                ['key' => 'author_id', 'label' => 'Author', 'type' => 'select', 'half' => true, 'options' => '@authors'],
-                ['key' => 'tags', 'label' => 'Tags', 'type' => 'text', 'store' => 'tags', 'rule' => 'tags_text', 'placeholder' => 'e.g. Documents, Budget'],
-                ['key' => 'cover_media_id', 'label' => 'Cover image', 'type' => 'image', 'slot' => 'card_16x9', 'help' => '16:9. Shown at the top of the post and on cards. Leave empty for a clean branded cover.'],
-                ['key' => 'cover_caption', 'label' => 'Cover caption', 'type' => 'text', 'rule' => 'cover_caption'],
-                ['key' => 'is_featured', 'label' => 'Feature at the top of the blog', 'type' => 'toggle'],
-            ]],
-            'faq' => ['label' => 'FAQ', 'icon' => 'circle-help', 'fields' => [$faqRepeater]],
-        ],
-    ],
     'notice' => [
         'table' => 'notices', 'label' => 'Notice', 'plural' => 'Notices', 'icon' => 'megaphone',
         'admin' => 'notices', 'nav' => 'notices', 'public' => 'notices/', 'title_key' => 'title',

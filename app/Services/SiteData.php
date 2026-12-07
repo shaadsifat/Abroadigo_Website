@@ -44,11 +44,6 @@ final class SiteData
         return self::memo('fields', static fn () => DB::all('SELECT id, slug, name, subtitle, icon FROM study_fields WHERE is_visible = 1 ORDER BY sort_order'));
     }
 
-    public static function services(): array
-    {
-        return self::memo('services', static fn () => DB::all('SELECT id, slug, title, summary, icon, group_key FROM services WHERE is_visible = 1 ORDER BY sort_order'));
-    }
-
     /** True if a notice was published in the last 7 days (red dot on "Notices"). */
     public static function hasFreshNotice(): bool
     {
@@ -114,20 +109,10 @@ final class SiteData
     {
         return [
             ['label' => 'Home', 'url' => '/', 'mobile_only' => true], // the logo is the home link on desktop
-            ['label' => 'About', 'url' => '/about', 'type' => 'dropdown', 'children' => [
-                ['label' => 'About Abroadigo', 'url' => '/about', 'icon' => 'building', 'desc' => 'Who we are and how we help'],
-                ['label' => 'Why Choose Us', 'url' => '/about#why-us', 'icon' => 'badge-check', 'desc' => 'Honest, personal guidance'],
-                ['label' => 'Our Team', 'url' => '/about#team', 'icon' => 'users', 'desc' => 'Meet your counsellors'],
-            ]],
+            ['label' => 'About', 'url' => '/about'],
             ['label' => 'Study in Malaysia', 'url' => '/study-in-malaysia', 'type' => 'mega_study'],
             ['label' => 'Universities', 'url' => '/universities', 'type' => 'mega_universities'],
-            ['label' => 'Our Process', 'url' => '/process'],
-            ['label' => 'Services', 'url' => '/services', 'type' => 'dropdown', 'children' => array_map(
-                static fn ($s) => ['label' => $s['title'], 'url' => '/services/' . $s['slug'], 'icon' => $s['icon'] ?: 'check', 'desc' => null],
-                array_values(array_filter(self::services(), static fn ($s) => in_array($s['slug'], [
-                    'admission-support', 'visa-guidance', 'airport-pickup', 'accommodation-help', 'after-arrival-support', 'switching-country',
-                ], true)))
-            )],
+            ['label' => 'Apply Process', 'url' => '/process'],
             ['label' => 'Notices', 'url' => '/notices', 'dot' => self::hasFreshNotice()],
             ['label' => 'Blog', 'url' => '/blog'],
             ['label' => 'Contact', 'url' => '/contact'],
@@ -153,7 +138,7 @@ final class SiteData
     {
         return [
             'Quick Links' => [
-                ['About', '/about'], ['Our Process', '/process'], ['Universities', '/universities'], ['Services', '/services'],
+                ['About', '/about'], ['Apply Process', '/process'], ['Universities', '/universities'],
                 ['Notices', '/notices'], ['Blog', '/blog'], ['FAQ', '/faq'], ['Contact', '/contact'],
             ],
             'Study in Malaysia' => [

@@ -237,13 +237,6 @@ final class EntityService
                 $warnings['page.card_excerpt'] = 'Featured universities show this text on the home page.';
             }
         }
-        if ($type === 'service') {
-            $data['included'] = array_values(array_filter($data['included'] ?? [], static fn ($r) => trim($r['text']) !== ''));
-            $data['how_it_works'] = array_values(array_filter($data['how_it_works'] ?? [], static fn ($r) => trim($r['title']) !== '' || trim($r['text']) !== ''));
-            if (($data['summary'] ?? '') === '') {
-                $errors['page.summary'] = 'Add a short summary — it is shown on the service card.';
-            }
-        }
         if ($type === 'post') {
             $tags = array_values(array_unique(array_filter(array_map(static fn ($t) => trim(preg_replace('/\s+/u', ' ', $t) ?? ''), explode(',', (string) ($data['tags'] ?? ''))), static fn ($t) => $t !== '')));
             if (count($tags) > 10) {
@@ -484,9 +477,6 @@ final class EntityService
         $order = (int) DB::value("SELECT COALESCE(MAX(sort_order), 0) + 1 FROM {$def['table']}");
         $row = ['slug' => $slug, $def['title_key'] => $name, 'sort_order' => $order, 'created_by' => Auth::id(), 'updated_by' => Auth::id()];
         $row += $def['status'] === 'status' ? ['status' => 'draft'] : ['is_visible' => 0];
-        if ($type === 'service') {
-            $row['summary'] = '';
-        }
         $row += $def['create'] ?? [];
         $id = DB::insert($def['table'], $row);
         ActivityLog::log('create', $type, $id, 'Created ' . strtolower($def['label']) . " “{$name}”");

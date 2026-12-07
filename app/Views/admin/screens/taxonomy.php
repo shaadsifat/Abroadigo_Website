@@ -8,7 +8,6 @@ $this->layout('admin/layout', [
     'title'       => $def['plural'],
     'description' => match ($type) {
         'level' => 'The study levels shown as cards and as their own pages. Drag to change the order.',
-        'service' => 'Every service has its own page. Drag to change the order on the Services page.',
         'post_category' => 'Each category has its own page with intro, featured post and SEO. Drag to change the order of the chips on the blog.',
         'author' => 'Authors shown on posts, with their own page (bio + posts). Real people only, with permission.',
         'tag' => 'Tags group posts across categories. Tag pages are hidden from Google unless you allow it.',
@@ -29,11 +28,6 @@ $base = admin_url($def['admin']);
   <?php if ($isBlog): ?>
   <h3>Empty <?= e(strtolower($def['plural'])) ?></h3>
   <p>A <?= e(strtolower($def['label'])) ?> without published posts is hidden from the blog chips and its page is not indexed by Google until it has posts.</p>
-  <?php elseif ($isSvc): ?>
-  <h3>Groups</h3>
-  <p>The Services page groups services by <b>Stage of the journey</b> (Basic tab).</p>
-  <h3>WhatsApp message</h3>
-  <p>Each service page has a WhatsApp button. Leave the message empty to use “Hi, I need help with {service}”.</p>
   <?php else: ?>
   <h3>Which universities appear</h3>
   <p>Each page lists the universities that have this <?= e(strtolower($def['label'])) ?> ticked on their <b>Basic</b> tab.</p>

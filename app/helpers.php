@@ -354,3 +354,10 @@ function uni_excerpt(array $u, int $len = 165): string
     $cut = preg_replace('/\s+\S*$/u', '', $cut) ?? $cut;
     return rtrim($cut, " ,.;:") . '…';
 }
+
+/** Short study-level label for cards: "Diploma Programme" -> "Diploma", "PhD / Doctoral Programme" -> "PhD". */
+function level_short(string $name): string
+{
+    $n = trim((string) preg_replace('/\s+Programme$/i', '', trim($name)));
+    return str_starts_with($n, 'PhD') ? 'PhD' : $n;
+}

@@ -363,6 +363,15 @@ select.ff__input { padding-right: 44px; background: #fff url("data:image/svg+xml
 @supports (backdrop-filter: blur(1px)) { .site-header { background: rgb(255 255 255 / .86); backdrop-filter: saturate(1.6) blur(14px); } }
 .site-header__inner { display: flex; align-items: center; gap: 20px; height: var(--header-h); }
 .is-compact .site-header { box-shadow: var(--shadow-md); }
+/* Compact = 12 px shorter. The same 12 px is added back as margin under the header,
+   so the page below never moves and the switch can't flip back and forth. */
+@media (min-width: 1024px) {
+  .site-header__inner { transition: height .25s var(--ease); }
+  .site-header { transition: box-shadow .25s, background-color .25s, margin-bottom .25s var(--ease); }
+  .is-compact .site-header { margin-bottom: 12px; }
+  .is-compact .site-header__inner { height: 64px; }
+  .is-compact .uni-tabs, .is-compact .proc__mini { top: 64px; }
+}
 .brand { display: block; flex: none; margin-right: auto; }
 .brand img { height: 36px; width: auto; transition: transform .25s var(--ease); transform-origin: left center; }
 @media (min-width: 1024px) { .brand img { height: 44px; } .is-compact .brand img { transform: scale(.9); } }
@@ -563,9 +572,9 @@ select.ff__input { padding-right: 44px; background: #fff url("data:image/svg+xml
 /* The cap: its red knot is the exact pointer position. */
 .cc-cap { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -10.6px 0 0 -15px; transform-origin: 15px 10.6px; will-change: transform; }
 .cc-cap svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 3px rgb(6 38 74 / .28)); transition: scale .3s var(--ease-spring), opacity .2s; transform-origin: 50% 35%; }
-.cc-tassel { transform-origin: 17px 12px; transform: rotate(var(--sway, 0deg)); }
-.cc.is-click .cc-tassel { animation: tassel .7s var(--ease); }
-@keyframes tassel { 20% { transform: rotate(34deg); } 45% { transform: rotate(-22deg); } 70% { transform: rotate(10deg); } 100% { transform: rotate(var(--sway, 0deg)); } }
+.cc.is-click .cc-cap svg { animation: cap-pop .45s var(--ease-spring); }
+@keyframes cap-pop { 40% { scale: .78; } 100% { scale: 1; } }
+.cc.is-click.is-link .cc-cap svg { animation: none; }
 /* The ring: glides after the cap, grows softly over links. Size changes use scale only (no layout). */
 .cc-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
 .cc-ring__c { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgb(9 53 97 / .35); background: transparent; scale: .62; transition: scale .35s var(--ease-spring), background-color .25s, border-color .25s, opacity .25s; }

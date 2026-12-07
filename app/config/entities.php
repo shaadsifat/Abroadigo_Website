@@ -46,7 +46,7 @@ return [
                 ['key' => 'country', 'label' => 'Country', 'type' => 'text', 'rule' => 'city', 'half' => true, 'help' => 'Shown with the city, e.g. "Subang Jaya, Malaysia".'],
                 ['key' => 'institution_type', 'label' => 'Type', 'type' => 'select', 'half' => true, 'options' => ['' => 'Not set (hidden)', 'Private university' => 'Private university', 'Public university' => 'Public university', 'University college' => 'University college', 'International branch campus' => 'International branch campus']],
                 ['key' => 'established_year', 'label' => 'Established', 'type' => 'text', 'rule' => 'year', 'inputmode' => 'numeric', 'half' => true, 'help' => 'Leave empty unless the university states it.'],
-                ['key' => 'official_url', 'label' => 'Official website', 'type' => 'text', 'rule' => 'web_url', 'mono' => true, 'help' => 'Opens in a new tab with “nofollow”.'],
+                ['key' => 'official_url', 'label' => 'Official website (not shown)', 'type' => 'text', 'rule' => 'web_url', 'mono' => true, 'help' => 'For your own reference only. It is not shown or linked anywhere on the site.'],
                 ['key' => 'levels', 'label' => 'Study levels offered', 'type' => 'checks', 'options' => '@levels', 'store' => 'pivot', 'pivot' => ['university_levels', 'university_id', 'level_id'],
                  'help' => 'Used by the filters and the study-level pages. Tick only what you have confirmed.'],
                 ['key' => 'fields', 'label' => 'Fields of study', 'type' => 'checks', 'options' => '@fields', 'store' => 'pivot', 'pivot' => ['university_fields', 'university_id', 'field_id']],
@@ -55,12 +55,13 @@ return [
             'images' => ['label' => 'Images', 'icon' => 'image', 'fields' => [
                 ['key' => 'logo_media_id', 'label' => 'Logo', 'type' => 'image', 'slot' => 'uni_logo', 'help' => 'Only with the university’s permission. Until then the monogram badge is shown.'],
                 ['key' => 'cover_media_id', 'label' => 'Cover photo', 'type' => 'image', 'slot' => 'uni_cover', 'help' => 'The wide photo at the top of the landing page. Use your own or licensed photos — never from the university website.'],
-                ['key' => 'card_media_id', 'label' => 'Card photo', 'type' => 'image', 'slot' => 'uni_card', 'help' => 'Shown on the university card and in the home page gallery ribbon. Best: your own photo of students at this campus. Leave empty to use the cover photo.'],
+                ['key' => 'card_media_id', 'label' => 'Featured photo', 'type' => 'image', 'slot' => 'uni_card', 'help' => 'Shown at the top right of the university page, on the university card and in the home page ribbon. Best: your own photo of students at this campus.'],
                 ['key' => 'gallery', 'label' => 'Gallery', 'type' => 'repeater', 'store' => 'gallery', 'min' => 0, 'max' => 12, 'item' => 'Photo',
                  'fields' => [['key' => 'image', 'label' => 'Photo', 'type' => 'image', 'slot' => 'gallery_4x3']]],
             ]],
             'life' => ['label' => 'Overview & life', 'icon' => 'book-open', 'fields' => [
-                ['key' => 'overview', 'label' => 'Overview', 'type' => 'richtext', 'rule' => 'uni_overview'],
+                ['key' => 'overview', 'label' => 'Overview', 'type' => 'richtext', 'rule' => 'uni_overview', 'help' => 'Two or three short paragraphs: history, campus, what it is known for. Facts only, no fees or rankings.'],
+                ['key' => 'highlights', 'label' => 'Highlights', 'type' => 'textarea', 'rule' => 'list_lines', 'store' => 'lines', 'rows' => 6, 'help' => 'One short fact per line (4 to 6 works best). Shown as ticked boxes under At a glance.'],
                 ['key' => 'campus_life', 'label' => 'Campus life', 'type' => 'richtext', 'rule' => 'section_body'],
                 ['key' => 'accommodation_text', 'label' => 'Accommodation near campus', 'type' => 'richtext', 'rule' => 'section_body'],
                 ['key' => 'accommodation_media_id', 'label' => 'Accommodation photo', 'type' => 'image', 'slot' => 'gallery_4x3'],
@@ -76,6 +77,7 @@ return [
                     ['key' => 'month', 'label' => 'Month', 'type' => 'select', 'options' => '@months', 'half' => true],
                     ['key' => 'note', 'label' => 'Note', 'type' => 'text', 'rule' => 'item_note', 'half' => true],
                  ]],
+                ['key' => 'intake_note', 'label' => 'Intake note', 'type' => 'text', 'rule' => 'item_note', 'help' => 'Shown under Intakes when no months are listed above, e.g. "Several intakes a year".'],
                 ['key' => 'fee_note', 'label' => 'Fee note', 'type' => 'text', 'rule' => 'fee_note', 'help' => 'Leave empty to show “Ask us on WhatsApp for current fees”. Never type a fee you have not confirmed.'],
             ]],
             'location' => ['label' => 'Location', 'icon' => 'map-pin', 'fields' => [

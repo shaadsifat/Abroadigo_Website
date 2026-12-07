@@ -21,7 +21,10 @@ $place = implode(', ', array_filter([$city, $state !== $city ? $state : '', trim
 $waText = wa_msg('university', ['university' => $name]);
 $crumbs = [['Home', '/'], ['Universities', '/universities'], [$name, null]];
 
-$cover = media_picture($p['cover_media_id'] ?? null, 'uni_cover', ['alt' => '', 'priority' => true, 'sizes' => '100vw', 'img_class' => 'uni-hero__img']);
+// Featured photo (top right): the Card photo, else the Cover photo.
+$feat = !empty($p['card_media_id'])
+    ? media_picture((int) $p['card_media_id'], 'uni_card', ['alt' => '', 'priority' => true, 'class' => 'ic__img', 'sizes' => '(max-width: 899px) 92vw, 560px'])
+    : media_picture($p['cover_media_id'] ?? null, 'uni_cover', ['alt' => '', 'priority' => true, 'class' => 'ic__img', 'sizes' => '(max-width: 899px) 92vw, 560px']);
 $logo = media_picture($p['logo_media_id'] ?? null, 'uni_logo', ['alt' => $name . ' logo', 'sizes' => '88px', 'priority' => true]);
 
 $reqs = array_values(array_filter($p['entry_requirements'] ?? [], static fn ($r) => has_text($r['body'] ?? '')));
@@ -29,14 +32,26 @@ $intakes = $p['intakes'] ?? [];
 $gallery = array_values(array_filter($p['gallery'] ?? [], static fn ($g) => !empty($g['image'])));
 $faqs = $p['faqs'] ?? [];
 $hasOverview = has_text($p['overview'] ?? '');
+$lines = static fn ($v) => array_values(array_filter(array_map(static fn ($l) => trim(html_entity_decode(pt($l), ENT_QUOTES)), explode("\n", (string) $v)), static fn ($l) => $l !== ''));
+$highlights = $lines($p['highlights'] ?? '');
 $hasCampus = has_text($p['campus_life'] ?? '');
 $hasAccom = has_text($p['accommodation_text'] ?? '') || !empty($p['accommodation_media_id']);
 $hasMap = trim((string) ($p['address'] ?? '')) !== '' || (($p['map_lat'] ?? '') !== '' && ($p['map_lng'] ?? '') !== '') || ($p['map_url'] ?? '') !== '';
 $months = EntityService::MONTHS;
 $intakeMonths = array_values(array_unique(array_map(static fn ($i) => $months[$i['month']] ?? '', $intakes)));
 
+$facts = [
+    ['building-2', 'Type', ($p['institution_type'] ?? '') ?: 'Ask us'],
+    ['calendar', 'Established', ($p['established_year'] ?? '') ?: 'Ask us'],
+    ['map-pin', 'Location', $place],
+    ['layers', 'Study levels', $levels ? implode(', ', $levels) : 'Ask us which levels are open'],
+    ['compass', 'Fields of study', $fields ? implode(', ', $fields) : 'Ask us which fields are taught'],
+    ['calendar-days', 'Intakes', $intakeMonths ? implode(', ', $intakeMonths) : (trim(html_entity_decode(pt($p['intake_note'] ?? ''), ENT_QUOTES)) ?: 'Ask us for the next intake')],
+    ['wallet', 'Fees', ($p['fee_note'] ?? '') !== '' ? trim(html_entity_decode(pt($p['fee_note']), ENT_QUOTES)) : 'Ask us on WhatsApp for current fees'],
+];
 $tabs = array_filter([
     'overview' => $hasOverview ? 'Overview' : null,
+    'glance' => 'At a glance',
     'requirements' => $reqs ? 'Entry requirements' : null,
     'intakes' => $intakes ? 'Intakes' : null,
     'campus' => $hasCampus || $hasAccom ? 'Campus life' : null,
@@ -55,7 +70,6 @@ $related = Catalog::related(['id' => $p['id'], 'city' => $city, 'levels' => $lev
 $ld = array_filter([
     '@context' => 'https://schema.org', '@type' => 'CollegeOrUniversity', 'name' => $name,
     'url' => url('/universities/' . $slug),
-    'sameAs' => ($p['official_url'] ?? '') !== '' ? [$p['official_url']] : null,
     'description' => pt($p['card_excerpt'] ?? '') ?: null,
     'logo' => !empty($p['logo_media_id']) ? url(media_src((int) $p['logo_media_id'], 'uni_logo', 256)) : null,
     'image' => !empty($p['cover_media_id']) ? url(media_src((int) $p['cover_media_id'], 'uni_cover', 1440)) : null,
@@ -63,24 +77,32 @@ $ld = array_filter([
     'address' => array_filter(['@type' => 'PostalAddress', 'streetAddress' => trim((string) ($p['address'] ?? '')) ?: null, 'addressLocality' => $city ?: null, 'addressRegion' => $state ?: null, 'addressCountry' => 'MY']),
 ]);
 ?>
-<section class="uni-hero<?= $cover !== '' ? ' uni-hero--cover' : '' ?>">
-  <?php if ($cover !== ''): ?><div class="uni-hero__media"><?= $cover ?></div><?php else: ?>
-    <?= $this->partial('site/partials/flight', ['class' => 'uni-hero__path', 'vb' => '0 0 720 300', 'd' => 'M10 270 C 170 210, 250 290, 400 170 S 620 50, 710 30', 'from' => [10, 270], 'to' => [710, 30], 'dur' => 12]) ?>
-  <?php endif; ?>
-  <div class="container uni-hero__inner">
-    <?= $this->partial('site/partials/breadcrumb', ['crumbs' => $crumbs]) ?>
-    <div class="uni-hero__head">
-      <span class="uni-hero__logo<?= $logo !== '' ? ' has-logo' : '' ?>"><?= $logo !== '' ? $logo : '<span aria-hidden="true">' . e($mono) . '</span>' ?></span>
-      <div class="uni-hero__text">
-        <h1><?= e($name) ?></h1>
-        <?php if (($p['tagline'] ?? '') !== ''): ?><p class="uni-hero__tag"><?= pt($p['tagline']) ?></p><?php endif; ?>
-        <p class="uni-hero__place"><?= icon('map-pin', 'icon icon--sm') ?><?= e($place) ?></p>
+<section class="page-hero page-hero--media field-hero uni-hero2">
+  <?= $this->partial('site/partials/flight', ['class' => 'page-hero__path', 'vb' => '0 0 720 300', 'd' => 'M20 260 C 180 200, 260 280, 400 170 S 620 40, 700 30', 'from' => [20, 260], 'to' => [700, 30], 'dur' => 12]) ?>
+  <div class="container page-hero__grid">
+    <div>
+      <?= $this->partial('site/partials/breadcrumb', ['crumbs' => $crumbs]) ?>
+      <p class="eyebrow"><?= e(($p['institution_type'] ?? '') ?: 'University') ?><?= ($p['established_year'] ?? '') !== '' ? ' · Since ' . e($p['established_year']) : '' ?></p>
+      <h1><?= e($name) ?></h1>
+      <?php if (($p['tagline'] ?? '') !== ''): ?><p class="lead"><?= pt($p['tagline']) ?></p><?php endif; ?>
+      <p class="uni-hero2__place"><?= icon('map-pin', 'icon icon--sm') ?><?= e($place) ?></p>
+      <div class="btn-row page-hero__btns">
+        <a class="btn btn-primary btn--lg" href="/contact?university=<?= e($slug) ?>#form">Apply with Abroadigo <?= icon('arrow-right', 'icon btn__arrow') ?></a>
+        <?= wa_button('Ask on WhatsApp', $waText, 'btn--lg', ['wa-ctx' => 'university']) ?>
       </div>
     </div>
-    <?php if ($levels): ?><ul class="chips uni-hero__chips" aria-label="Study levels offered"><?php foreach ($levels as $l): ?><li class="chip"><?= icon('graduation-cap') ?><?= e($l) ?></li><?php endforeach; ?></ul><?php endif; ?>
-    <div class="btn-row uni-hero__btns">
-      <a class="btn btn-primary btn--lg" href="/contact?university=<?= e($slug) ?>" data-magnetic>Apply with Abroadigo <?= icon('arrow-right') ?></a>
-      <?= wa_button('Ask on WhatsApp', $waText, 'btn--lg', ['wa-ctx' => 'university']) ?>
+    <div class="field-hero__media uh-media">
+      <?php if ($feat !== ''): ?>
+        <div class="ic fh-ic uh-ic">
+          <span class="ic__back" aria-hidden="true"></span>
+          <span class="ic__dots" aria-hidden="true"></span>
+          <figure class="ic__main" data-reveal="zoom"><?= $feat ?></figure>
+          <span class="uh-logo"><?= $logo !== '' ? $logo : '<span aria-hidden="true">' . e($mono) . '</span>' ?></span>
+          <?php if ($levels): ?><p class="ic__badge ic__badge--bottom" data-reveal style="--d:3"><span class="ic__bi ic__bi--red"><?= icon('graduation-cap') ?></span><?= count($levels) ?> study level<?= count($levels) === 1 ? '' : 's' ?></p><?php endif; ?>
+        </div>
+      <?php else: ?>
+        <span class="uni-hero__logo has-logo uh-logo--solo"><?= $logo !== '' ? $logo : '<span aria-hidden="true">' . e($mono) . '</span>' ?></span>
+      <?php endif; ?>
     </div>
   </div>
 </section>
@@ -94,22 +116,18 @@ $ld = array_filter([
 <?php else: ?><span hidden data-js="<?= e(asset('js/uni-page.js')) ?>"></span><?php endif; ?>
 
 <div class="container uni-layout">
-  <aside class="uni-aside" aria-label="Key facts">
+  <aside class="uni-aside" aria-label="Plan your application">
     <div class="card uni-facts">
-      <h2 class="uni-facts__title">Key facts</h2>
-      <dl class="uni-facts__list">
-        <div><dt><?= icon('map-pin') ?>Location</dt><dd><?= e($place) ?></dd></div>
-        <?php if (($p['institution_type'] ?? '') !== ''): ?><div><dt><?= icon('building-2') ?>Type</dt><dd><?= e($p['institution_type']) ?></dd></div><?php endif; ?>
-        <?php if (($p['established_year'] ?? '') !== ''): ?><div><dt><?= icon('calendar') ?>Established</dt><dd><?= e($p['established_year']) ?></dd></div><?php endif; ?>
-        <?php if ($levels): ?><div><dt><?= icon('layers') ?>Levels</dt><dd><?= e(implode(', ', $levels)) ?></dd></div><?php endif; ?>
-        <?php if ($fields): ?><div><dt><?= icon('compass') ?>Fields</dt><dd><?= e(implode(', ', $fields)) ?></dd></div><?php endif; ?>
-        <div><dt><?= icon('calendar-days') ?>Intakes</dt><dd><?= $intakeMonths ? e(implode(', ', $intakeMonths)) : 'Ask us for the next intake' ?></dd></div>
-        <div><dt><?= icon('wallet') ?>Fees</dt><dd><?= ($p['fee_note'] ?? '') !== '' ? pt($p['fee_note']) : 'Ask us on WhatsApp for current fees' ?></dd></div>
-        <?php if (($p['official_url'] ?? '') !== ''): ?><div><dt><?= icon('globe') ?>Website</dt><dd><a href="<?= e($p['official_url']) ?>" target="_blank" rel="noopener nofollow"><span><?= e(preg_replace('#^https?://(www\.)?|/$#', '', $p['official_url'])) ?></span><?= icon('arrow-up-right', 'icon icon--xs') ?></a></dd></div><?php endif; ?>
-      </dl>
+      <h2 class="uni-facts__title">Plan your application</h2>
+      <ul class="uh-steps" role="list">
+        <li><?= icon('message-circle', 'icon icon--sm') ?>Share your results on WhatsApp</li>
+        <li><?= icon('graduation-cap', 'icon icon--sm') ?>We check programmes and entry requirements</li>
+        <li><?= icon('file-check', 'icon icon--sm') ?>We guide your application and Student Pass</li>
+      </ul>
       <div class="uni-facts__cta">
-        <p>Free guidance on <?= e($p['short_name'] ?: $name) ?>: choosing a course, documents and visa.</p>
+        <p>Free guidance on <?= e($p['short_name'] ?: $name) ?>. Fees and intake dates change, so ask us for the latest.</p>
         <?= wa_button('Ask a counsellor', $waText, 'btn--block', ['wa-ctx' => 'university-facts']) ?>
+        <a class="link-arrow uh-compare" href="/compare?u=<?= e($slug) ?>">Compare with other universities <?= icon('arrow-right') ?></a>
       </div>
     </div>
   </aside>
@@ -118,8 +136,17 @@ $ld = array_filter([
     <?php if ($hasOverview): ?>
       <section class="uni-sec" id="overview" aria-labelledby="h-overview">
         <h2 id="h-overview">Overview</h2>
-        <div class="prose"><?= rich($p['overview']) ?></div>
-        <?php if ($fields): ?><div class="uni-sec__sub"><h3>Fields of study</h3><ul class="chips"><?php foreach ($fields as $f): ?><li class="chip chip--outline"><?= e($f) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
+        <div class="prose uh-prose"><?= rich($p['overview']) ?></div>
+      </section>
+      <section class="uni-sec" id="glance" aria-labelledby="h-glance">
+        <h2 id="h-glance">At a glance</h2>
+        <dl class="uh-facts">
+          <?php foreach ($facts as [$ic, $lbl, $val]): ?><div class="uh-fact"><span class="uh-fact__ic"><?= icon($ic, 'icon icon--sm') ?></span><div><dt><?= e($lbl) ?></dt><dd><?= e($val) ?></dd></div></div><?php endforeach; ?>
+        </dl>
+        <?php if ($highlights): ?>
+          <h3 class="uh-sub">Highlights</h3>
+          <ul class="fd-skills" role="list"><?php foreach ($highlights as $h): ?><li><span class="fd-skills__ic"><?= icon('check', 'icon icon--sm') ?></span><?= e($h) ?></li><?php endforeach; ?></ul>
+        <?php endif; ?>
       </section>
     <?php endif; ?>
 

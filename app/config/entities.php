@@ -43,6 +43,7 @@ return [
                 ['key' => 'card_excerpt', 'label' => 'Card text', 'type' => 'textarea', 'rule' => 'uni_card_excerpt', 'help' => 'Shown on university cards and in search results inside the site.'],
                 ['key' => 'city', 'label' => 'City', 'type' => 'text', 'rule' => 'city', 'half' => true],
                 ['key' => 'state', 'label' => 'State', 'type' => 'text', 'rule' => 'city', 'half' => true],
+                ['key' => 'country', 'label' => 'Country', 'type' => 'text', 'rule' => 'city', 'half' => true, 'help' => 'Shown with the city, e.g. "Subang Jaya, Malaysia".'],
                 ['key' => 'institution_type', 'label' => 'Type', 'type' => 'select', 'half' => true, 'options' => ['' => 'Not set (hidden)', 'Private university' => 'Private university', 'Public university' => 'Public university', 'University college' => 'University college', 'International branch campus' => 'International branch campus']],
                 ['key' => 'established_year', 'label' => 'Established', 'type' => 'text', 'rule' => 'year', 'inputmode' => 'numeric', 'half' => true, 'help' => 'Leave empty unless the university states it.'],
                 ['key' => 'official_url', 'label' => 'Official website', 'type' => 'text', 'rule' => 'web_url', 'mono' => true, 'help' => 'Opens in a new tab with “nofollow”.'],

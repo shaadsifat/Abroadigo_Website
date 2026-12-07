@@ -20,7 +20,7 @@ final class Catalog
         if (self::$unis !== null) {
             return self::$unis;
         }
-        $rows = DB::all("SELECT id, slug, name, short_name, city, state, card_excerpt, logo_media_id, card_media_id, cover_media_id,
+        $rows = DB::all("SELECT id, slug, name, short_name, city, state, country, card_excerpt, logo_media_id, card_media_id, cover_media_id,
                                 is_featured, featured_order, sort_order
                            FROM universities WHERE status = 'published' ORDER BY sort_order, name");
         $lv = [];

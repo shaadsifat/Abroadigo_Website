@@ -80,7 +80,7 @@ $cardSlot = ImageService::slot('uni_card');
         </div>
         <div class="umed__text">
           <a href="<?= e(admin_url('universities/' . (int) $r['id'])) ?>"><b><?= e($r['name']) ?></b></a>
-          <small><?= e($r['city'] ?: 'City not set') ?><?= $r['status'] !== 'published' ? ' · Draft' : '' ?></small>
+          <small><?= icon('map-pin', 'icon icon--xs') ?><?= e($r['city'] ? SiteData::location($r) : 'City not set') ?><?= $r['status'] !== 'published' ? ' · Draft' : '' ?></small>
           <span class="umed__chips">
             <span class="umed__chip<?= $logo ? ' is-ok' : '' ?>" data-chip="logo"><?= icon($logo ? 'check' : 'minus') ?>Logo</span>
             <span class="umed__chip<?= ($card || $cover) ? ' is-ok' : '' ?>" data-chip="card"><?= icon(($card || $cover) ? 'check' : 'minus') ?>Photo</span>

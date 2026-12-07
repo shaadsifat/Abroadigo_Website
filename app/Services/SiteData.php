@@ -71,6 +71,13 @@ final class SiteData
         return $out;
     }
 
+    /** "City, Country" for a university (country defaults to Malaysia). */
+    public static function location(array $u): string
+    {
+        $country = trim((string) ($u['country'] ?? '')) ?: 'Malaysia';
+        return implode(', ', array_filter([trim((string) ($u['city'] ?? '')), $country]));
+    }
+
     /** University monogram, e.g. "TU", "MMU" (PLAN 1.4). */
     public static function monogram(array $u): string
     {

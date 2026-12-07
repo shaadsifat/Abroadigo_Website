@@ -21,7 +21,7 @@ $city = trim((string) ($u['city'] ?? ''));
   </div>
   <div class="card__body">
     <<?= $heading ?> class="card__title"><a class="card__link" href="/universities/<?= e($u['slug']) ?>"><?= e($u['name']) ?></a></<?= $heading ?>>
-    <p class="card-uni__city"><?= icon('map-pin', 'icon icon--sm') ?><?= e($city !== '' ? $city . ', Malaysia' : 'Malaysia') ?></p>
+    <p class="card-uni__city"><?= icon('map-pin', 'icon icon--sm') ?><?= e(\App\Services\SiteData::location($u)) ?></p>
     <?php if ($lv): ?><ul class="chips card-uni__chips" aria-label="Study levels"><?php foreach (array_slice($lv, 0, 3) as $l): ?><li class="chip chip--outline"><?= e($l) ?></li><?php endforeach; ?><?= count($lv) > 3 ? '<li class="chip chip--outline">+' . (count($lv) - 3) . '</li>' : '' ?></ul><?php endif; ?>
     <?php if (($u['card_excerpt'] ?? '') !== ''): ?><p class="card-uni__excerpt"><?= pt($u['card_excerpt']) ?></p><?php endif; ?>
     <div class="card-uni__foot">

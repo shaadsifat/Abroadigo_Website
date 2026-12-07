@@ -49,7 +49,7 @@ final class UniversitiesController extends EntityController
     /** Photos & logos: every university's logo and card photo on one screen; each change saves at once. */
     public function media(Request $request): Response
     {
-        $rows = DB::all('SELECT id, slug, name, short_name, city, status, logo_media_id, card_media_id, cover_media_id FROM universities ORDER BY sort_order, name');
+        $rows = DB::all('SELECT id, slug, name, short_name, city, country, status, logo_media_id, card_media_id, cover_media_id FROM universities ORDER BY sort_order, name');
         return $this->admin('universities-media', ['rows' => $rows]);
     }
 

@@ -6,7 +6,7 @@ use App\Core\DB;
 use App\Services\Sections;
 use App\Services\SiteData;
 
-$unis = DB::all("SELECT id, slug, name, short_name, city, logo_media_id, card_media_id, cover_media_id FROM universities WHERE status = 'published' ORDER BY sort_order, name");
+$unis = DB::all("SELECT id, slug, name, short_name, city, country, logo_media_id, card_media_id, cover_media_id FROM universities WHERE status = 'published' ORDER BY sort_order, name");
 if (!$unis) { return; }
 $eb = (string) ($d['eyebrow'] ?? '');
 $title = trim((string) ($d['title'] ?? ''));
@@ -43,7 +43,7 @@ $per = ($d['speed'] ?? 'slow') === 'normal' ? 5 : 8; // seconds per card
           <span class="ucard__logo"><?php if ($logo !== ''): ?><?= $logo ?><?php else: ?><span class="ucard__lm"><?= e($mono) ?></span><?php endif; ?></span>
           <span class="ucard__body">
             <span class="ucard__name"><?= e($u['name']) ?></span>
-            <?php if (trim((string) $u['city']) !== ''): ?><span class="ucard__city"><?= icon('map-pin', 'icon icon--xs') ?><?= e($u['city']) ?></span><?php endif; ?>
+            <span class="ucard__city"><?= icon('map-pin', 'icon icon--xs') ?><?= e(SiteData::location($u)) ?></span>
           </span>
           <span class="ucard__go" aria-hidden="true"><?= icon('arrow-up-right') ?></span>
         </a>

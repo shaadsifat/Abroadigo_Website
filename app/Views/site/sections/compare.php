@@ -15,7 +15,7 @@ $names = array_column($rows, 'name');
 $wa = $names ? 'Hi Abroadigo, please help me compare ' . (count($names) > 1 ? implode(', ', array_slice($names, 0, -1)) . ' and ' . end($names) : $names[0]) . '.' : null;
 $val = static fn ($v) => $v !== null && $v !== '' && $v !== [] ? $v : null;
 $facts = [
-    ['map-pin', 'Location', static fn ($u) => trim(implode(', ', array_filter([$u['city'], $u['state'] !== $u['city'] ? $u['state'] : '', 'Malaysia'])))],
+    ['map-pin', 'Location', static fn ($u) => trim(implode(', ', array_filter([$u['city'], $u['state'] !== $u['city'] ? $u['state'] : '', ($u['country'] ?? '') ?: 'Malaysia'])))],
     ['building-2', 'Type', static fn ($u) => $val($u['institution_type'])],
     ['calendar', 'Established', static fn ($u) => $val($u['established_year'])],
     ['layers', 'Study levels', static fn ($u) => $u['level_names'] ? implode(', ', $u['level_names']) : null],

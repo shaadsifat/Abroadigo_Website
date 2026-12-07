@@ -119,7 +119,7 @@ $statusLabels = $schedule ? ['draft' => 'Draft (hidden)', 'scheduled' => 'Schedu
       <?php if ($isUni): ?>
         <div class="ent-id">
           <span class="ent-id__badge monogram-adm" data-ent-badge><?= $row['logo_media_id'] ? '<img src="' . e(media_src((int) $row['logo_media_id'], 'uni_logo', 128)) . '" alt="">' : e(\App\Services\SiteData::monogram($row)) ?></span>
-          <div><b><?= e($title) ?></b><small><?= e(trim(($row['city'] ?? '') . ($row['city'] ? ', ' : '') . 'Malaysia')) ?></small></div>
+          <div><b><?= e($title) ?></b><small><?= e(\App\Services\SiteData::location($row)) ?></small></div>
         </div>
       <?php endif; ?>
       <div class="field sf" data-pe-status>

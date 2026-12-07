@@ -17,7 +17,7 @@ $fields = array_values(array_intersect_key($fieldNames, array_flip($fieldIds)));
 $mono = SiteData::monogram(['short_name' => $p['short_name'] ?? '', 'name' => $name]);
 $city = trim((string) ($p['city'] ?? ''));
 $state = trim((string) ($p['state'] ?? ''));
-$place = implode(', ', array_filter([$city, $state !== $city ? $state : '', 'Malaysia']));
+$place = implode(', ', array_filter([$city, $state !== $city ? $state : '', trim((string) ($p['country'] ?? '')) ?: 'Malaysia']));
 $waText = wa_msg('university', ['university' => $name]);
 $crumbs = [['Home', '/'], ['Universities', '/universities'], [$name, null]];
 

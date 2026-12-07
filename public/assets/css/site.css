@@ -2326,3 +2326,18 @@ body:has(.cmp-bar:not([hidden])) .wa-float { display: none; }
 @media (min-width: 480px) { .intakes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .intakes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .intake > div { min-width: 0; }
+
+/* Compare table on phones: slim pinned label column, readable columns, swipe hint */
+.cmp-swipe { display: none; }
+@media (max-width: 599px) {
+  .cmp-swipe { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 10px; font-size: .8125rem; font-weight: 600; color: var(--ink-500); }
+  .cmp-table { min-width: calc(96px + var(--cols) * 200px); font-size: .875rem; }
+  .cmp-table thead th { padding: 14px 12px; }
+  .cmp-table__corner { position: sticky; left: 0; z-index: 2; background: #fff; }
+  .cmp-table tbody th { width: 96px; padding: 12px 10px; white-space: normal; font-size: .75rem; line-height: 1.35; }
+  .cmp-table tbody th .icon { display: block; margin: 0 0 4px; width: 15px; height: 15px; }
+  .cmp-table td { padding: 12px; line-height: 1.5; }
+  .cmp-table__name { font-size: .9688rem; }
+}
+/* University page on phones: the Plan your application card after the main content */
+@media (max-width: 1023px) { .uni-aside { order: 2; } }

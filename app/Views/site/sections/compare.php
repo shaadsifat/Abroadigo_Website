@@ -46,6 +46,7 @@ $facts = [
         <a class="link-arrow" href="/universities">Browse universities <?= icon('arrow-right') ?></a>
       </div>
     <?php else: ?>
+      <?php if (count($rows) > 1): ?><p class="cmp-swipe" aria-hidden="true"><?= icon('arrow-left', 'icon icon--xs') ?>Swipe to see all <?= count($rows) ?><?= icon('arrow-right', 'icon icon--xs') ?></p><?php endif; ?>
       <div class="cmp-scroll" tabindex="0" role="region" aria-label="Comparison table">
         <table class="cmp-table" style="--cols:<?= count($rows) ?>">
           <thead>

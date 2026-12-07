@@ -35,6 +35,9 @@ final class EntityService
             '@levels_any' => ['' => '— Level —'] + $levels, '@fields_any' => ['' => '— Field —'] + $fields,
             '@levels_general' => ['general' => 'All levels (general)'] + $levels,
             '@months' => self::MONTHS,
+            '@categories' => ['' => '— No category —'] + array_column(DB::all('SELECT id, name FROM post_categories ORDER BY sort_order, id'), 'name', 'id'),
+            '@authors' => ['' => '— No author —'] + array_column(DB::all('SELECT id, name FROM authors ORDER BY sort_order, id'), 'name', 'id'),
+            '@posts' => ['' => '— The newest post —'] + array_map(static fn ($t) => mb_strimwidth(pt($t), 0, 70, '…'), array_column(DB::all('SELECT id, title FROM posts ORDER BY published_at DESC, id DESC LIMIT 300'), 'title', 'id')),
         ];
         $fill = static function (array $fields) use (&$fill, $lists): array {
             foreach ($fields as &$f) {
@@ -85,7 +88,29 @@ final class EntityService
 
     public static function isLive(array $def, array $row): bool
     {
-        return $def['status'] === 'status' ? $row['status'] === 'published' : (bool) $row['is_visible'];
+        if ($def['status'] !== 'status') {
+            return (bool) $row['is_visible'];
+        }
+        if (!empty($def['schedule'])) {
+            return Blog::isLivePost($row);
+        }
+        return $row['status'] === 'published';
+    }
+
+    /** "Y-m-d H:i:s" (or '') from a datetime-local value; null when it cannot be read. */
+    public static function parseDateTime(string $v): ?string
+    {
+        $v = trim($v);
+        if ($v === '') {
+            return '';
+        }
+        $d = \DateTime::createFromFormat('Y-m-d\TH:i', $v) ?: \DateTime::createFromFormat('Y-m-d H:i:s', $v) ?: \DateTime::createFromFormat('Y-m-d H:i', $v);
+        return $d ? $d->format('Y-m-d H:i:00') : null;
+    }
+
+    public static function inputDateTime(?string $dt): string
+    {
+        return $dt ? date('Y-m-d\TH:i', (int) strtotime($dt)) : '';
     }
 
     // ------------------------------------------------------------------ read
@@ -112,9 +137,11 @@ final class EntityService
                 ], DB::all('SELECT * FROM university_programmes WHERE university_id = ? ORDER BY sort_order, id', [$id])),
                 'faqs' => array_map(static fn ($r) => ['q' => (string) $r['question'], 'a' => (string) $r['answer']],
                     DB::all('SELECT question, answer FROM faqs WHERE scope_type = ? AND scope_id = ? ORDER BY sort_order, id', [$def['faq_scope'], $id])),
+                'tags' => implode(', ', array_column(DB::all('SELECT t.name FROM tags t JOIN post_tags pt ON pt.tag_id = t.id WHERE pt.post_id = ? ORDER BY t.name', [$id]), 'name')),
                 default => match ($f['type']) {
                     'toggle' => (bool) ($row[$k] ?? false),
-                    'image' => !empty($row[$k]) ? (int) $row[$k] : null,
+                    'image', 'file' => !empty($row[$k]) ? (int) $row[$k] : null,
+                    'datetime' => self::inputDateTime($row[$k] ?? null),
                     'slug' => (string) $row['slug'],
                     default => (string) ($row[$k] ?? ''),
                 },
@@ -124,7 +151,15 @@ final class EntityService
         if ($type === 'university' && !is_array(json_decode((string) ($row['entry_requirements'] ?? ''), true)) && trim((string) $row['entry_requirements']) !== '') {
             $p['entry_requirements'] = [['level' => 'general', 'body' => (string) $row['entry_requirements']]];
         }
-        $p['status'] = self::isLive($def, $row) ? 'published' : 'draft';
+        if (!empty($def['schedule'])) {
+            $p['status'] = in_array($row['status'], ['draft', 'scheduled', 'published'], true) ? $row['status'] : 'draft';
+            if ($p['status'] === 'scheduled' && self::isLive($def, $row)) {
+                $p['status'] = 'published'; // its time has come
+            }
+            $p['published_at'] = self::inputDateTime($row['published_at'] ?? null);
+        } else {
+            $p['status'] = self::isLive($def, $row) ? 'published' : 'draft';
+        }
         $seo = PageService::seoArray($row['seo_id'] ? DB::one('SELECT * FROM seo_meta WHERE id = ?', [(int) $row['seo_id']]) : null);
         return ['page' => $p, 'seo' => $seo];
     }
@@ -180,7 +215,14 @@ final class EntityService
             }
         }
         // Column length limits that are tighter than the shared rules
-        foreach (['name' => $type === 'field' ? 50 : ($type === 'level' ? 40 : 100), 'title' => 60, 'summary' => 200, 'whatsapp_text' => 200, 'short_name' => 20, 'typical_duration' => 60, 'short_text' => 140, 'subtitle' => 90] as $k => $max) {
+        $limits = [
+            'name' => match ($type) { 'field' => 50, 'level', 'post_category', 'tag' => 40, 'author' => 60, default => 100 },
+            'title' => match ($type) { 'post' => 90, 'notice' => 100, default => 60 },
+            'excerpt' => $type === 'notice' ? 160 : 200,
+            'summary' => 200, 'whatsapp_text' => 200, 'short_name' => 20, 'typical_duration' => 60, 'short_text' => 140, 'subtitle' => 90,
+            'page_title' => 65, 'description' => 200, 'bio' => 300, 'role_title' => 80, 'event_location' => 160, 'cover_caption' => 160,
+        ];
+        foreach ($limits as $k => $max) {
             if (isset($data[$k]) && is_string($data[$k]) && mb_strlen($data[$k]) > $max && !isset($errors["page.$k"])) {
                 $errors["page.$k"] = "Keep this under $max characters.";
             }
@@ -202,10 +244,53 @@ final class EntityService
                 $errors['page.summary'] = 'Add a short summary — it is shown on the service card.';
             }
         }
+        if ($type === 'post') {
+            $tags = array_values(array_unique(array_filter(array_map(static fn ($t) => trim(preg_replace('/\s+/u', ' ', $t) ?? ''), explode(',', (string) ($data['tags'] ?? ''))), static fn ($t) => $t !== '')));
+            if (count($tags) > 10) {
+                $errors['page.tags'] = 'Use at most 10 tags.';
+            }
+            foreach ($tags as $t) {
+                if (mb_strlen($t) > 40) {
+                    $errors['page.tags'] = 'Each tag must stay under 40 characters.';
+                }
+            }
+            $data['tags'] = implode(', ', $tags);
+            if (($data['excerpt'] ?? '') === '') {
+                $warnings['page.excerpt'] = 'Add an excerpt — it is shown on the post card.';
+            }
+        }
+        if ($type === 'notice') {
+            if ($data['type'] === 'event' && ($data['event_starts_at'] ?? '') === '') {
+                $warnings['page.event_starts_at'] = 'Events without a date are not listed on the Events page.';
+            }
+            if (($data['event_ends_at'] ?? '') !== '' && ($data['event_starts_at'] ?? '') !== '' && $data['event_ends_at'] < $data['event_starts_at']) {
+                $errors['page.event_ends_at'] = 'The end must be after the start.';
+            }
+            if ($data['show_in_bar'] && ($data['expires_at'] ?? '') === '') {
+                $warnings['page.expires_at'] = 'Tip: set an expiry date so the announcement bar clears itself.';
+            }
+        }
         if (isset($data['faqs'])) {
             $data['faqs'] = array_values(array_filter($data['faqs'], static fn ($r) => trim($r['q']) !== '' && trim($r['a']) !== ''));
         }
-        $data['status'] = ($p['status'] ?? '') === 'published' ? 'published' : 'draft';
+        if (!empty($def['schedule'])) {
+            $status = in_array($p['status'] ?? '', ['draft', 'scheduled', 'published'], true) ? $p['status'] : 'draft';
+            $when = self::parseDateTime((string) ($p['published_at'] ?? ''));
+            if ($when === null) {
+                $errors['page.published_at'] = 'Pick a date and time.';
+                $when = '';
+            }
+            if ($status === 'scheduled' && ($when === '' || strtotime($when) <= time())) {
+                $errors['page.published_at'] = 'To schedule, pick a date and time in the future.';
+            }
+            if ($status === 'published' && $when !== '' && strtotime($when) > time()) {
+                $status = 'scheduled'; // a future date always means scheduled
+            }
+            $data['status'] = $status;
+            $data['published_at'] = $when;
+        } else {
+            $data['status'] = ($p['status'] ?? '') === 'published' ? 'published' : 'draft';
+        }
 
         [$seo, $seoErrors] = self::cleanSeo((array) ($in['seo'] ?? []), (int) ($row['seo_id'] ?? 0));
         return [['page' => $data, 'seo' => $seo], $errors + $seoErrors, $warnings];
@@ -263,7 +348,10 @@ final class EntityService
             }
             $seoId = self::saveSeo((int) $row['seo_id'], $state['seo']);
             $cols = ['slug' => $p['slug'], 'seo_id' => $seoId, 'updated_by' => Auth::id(), 'updated_at' => date('Y-m-d H:i:s')];
-            if ($def['status'] === 'status') {
+            if (!empty($def['schedule'])) {
+                $cols['status'] = $p['status'];
+                $cols['published_at'] = $p['published_at'] !== '' ? $p['published_at'] : ($p['status'] === 'draft' ? ($row['published_at'] ?? null) : date('Y-m-d H:i:s'));
+            } elseif ($def['status'] === 'status') {
                 $cols['status'] = $p['status'];
             } else {
                 $cols['is_visible'] = $p['status'] === 'published' ? 1 : 0;
@@ -283,10 +371,16 @@ final class EntityService
                     $v = $p[$k];
                     $cols[$k] = match ($f['type']) {
                         'toggle' => (int) $v,
-                        'image' => $v ?: null,
-                        default => $v === '' && in_array($k, ['established_year', 'map_lat', 'map_lng', 'institution_type', 'city', 'state'], true) ? null : $v,
+                        'image', 'file' => $v ?: null,
+                        'datetime' => $v !== '' ? $v : null,
+                        default => $v === '' && (str_ends_with($k, '_id') || in_array($k, ['established_year', 'map_lat', 'map_lng', 'institution_type', 'city', 'state'], true)) ? null : $v,
                     };
                 }
+            }
+            if ($type === 'post') {
+                [, $toc] = Blog::article((string) $p['body']);
+                $cols['reading_minutes'] = Blog::readingMinutes((string) $p['body']);
+                $cols['toc'] = json_encode($toc, JSON_UNESCAPED_UNICODE);
             }
             if ($type === 'university') {
                 if ($p['is_featured'] && !$row['is_featured']) {
@@ -319,6 +413,16 @@ final class EntityService
                             'field_id' => $r['field_id'] !== '' ? (int) $r['field_id'] : null, 'duration' => $r['duration'] ?: null,
                             'note' => $r['note'] ?: null, 'sort_order' => $i,
                         ]);
+                    }
+                } elseif ($store === 'tags') {
+                    DB::query('DELETE FROM post_tags WHERE post_id = ?', [$id]);
+                    foreach (array_filter(array_map('trim', explode(',', (string) $v))) as $name) {
+                        $tslug = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($name)), '-') ?: 'tag';
+                        $tid = (int) DB::value('SELECT id FROM tags WHERE slug = ? OR name = ?', [$tslug, $name]);
+                        if (!$tid) {
+                            $tid = DB::insert('tags', ['name' => $name, 'slug' => $tslug, 'created_by' => Auth::id(), 'updated_by' => Auth::id()]);
+                        }
+                        DB::query('INSERT IGNORE INTO post_tags (post_id, tag_id) VALUES (?, ?)', [$id, $tid]);
                     }
                 } elseif ($store === 'faqs') {
                     DB::query('DELETE FROM faqs WHERE scope_type = ? AND scope_id = ?', [$def['faq_scope'], $id]);
@@ -383,6 +487,7 @@ final class EntityService
         if ($type === 'service') {
             $row['summary'] = '';
         }
+        $row += $def['create'] ?? [];
         $id = DB::insert($def['table'], $row);
         ActivityLog::log('create', $type, $id, 'Created ' . strtolower($def['label']) . " “{$name}”");
         return $id;
@@ -406,8 +511,19 @@ final class EntityService
             } elseif ($type === 'field') {
                 DB::query('DELETE FROM university_fields WHERE field_id = ?', [$id]);
                 DB::query('UPDATE university_programmes SET field_id = NULL WHERE field_id = ?', [$id]);
+            } elseif ($type === 'post') {
+                DB::query('DELETE FROM post_tags WHERE post_id = ?', [$id]);
+                DB::query('UPDATE post_categories SET featured_post_id = NULL WHERE featured_post_id = ?', [$id]);
+            } elseif ($type === 'post_category') {
+                DB::query('UPDATE posts SET category_id = NULL WHERE category_id = ?', [$id]);
+            } elseif ($type === 'author') {
+                DB::query('UPDATE posts SET author_id = NULL WHERE author_id = ?', [$id]);
+            } elseif ($type === 'tag') {
+                DB::query('DELETE FROM post_tags WHERE tag_id = ?', [$id]);
             }
-            DB::query('DELETE FROM faqs WHERE scope_type = ? AND scope_id = ?', [$def['faq_scope'], $id]);
+            if ($def['faq_scope']) {
+                DB::query('DELETE FROM faqs WHERE scope_type = ? AND scope_id = ?', [$def['faq_scope'], $id]);
+            }
             DB::query('DELETE FROM media_usage WHERE entity_type = ? AND entity_id = ?', [$type, $id]);
             DB::query('DELETE FROM revisions WHERE entity_type = ? AND entity_id = ?', [$type, $id]);
             DB::query("DELETE FROM {$def['table']} WHERE id = ?", [$id]);
@@ -444,7 +560,7 @@ final class EntityService
             return [
                 'id' => (int) $r['id'], 'at' => $r['created_at'], 'by' => $r['admin'] ?? ($snap['by'] ?? 'Unknown'),
                 'note' => $snap['note'] ?? 'Saved', 'title' => $st['page'][$def['title_key']] ?? '',
-                'sections' => null, 'status' => ($st['page']['status'] ?? '') === 'published' ? 'live' : 'hidden',
+                'sections' => null, 'status' => in_array($st['page']['status'] ?? '', ['published', 'scheduled'], true) ? 'live' : 'hidden',
             ];
         }, $rows);
     }

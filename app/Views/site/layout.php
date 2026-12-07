@@ -36,6 +36,9 @@ $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/
 <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
 <script src="<?= e(asset('js/site.js')) ?>" defer></script>
 <?= $this->block('head') ?>
+<?php foreach (\App\Services\Blog::$rel as $relK => $relU): ?><link rel="<?= e($relK) ?>" href="<?= e($relU) ?>">
+<?php endforeach; ?>
+<link rel="alternate" type="application/rss+xml" title="<?= e((string) setting('general.site_name', 'Abroadigo Education')) ?> — Blog" href="/feed.xml">
 </head>
 <body class="<?= e($bodyClass ?? '') ?>">
 <?php if (!empty($previewNote)): ?><div class="preview-ribbon" role="status"><?= icon('eye') ?><?= e($previewNote) ?></div><?php endif; ?>

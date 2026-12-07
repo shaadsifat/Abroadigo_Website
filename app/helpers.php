@@ -332,3 +332,9 @@ function has_text(?string $html): bool
 {
     return trim(html_entity_decode(strip_tags((string) $html))) !== '';
 }
+
+/** Plain public text, NOT escaped (for e(), JSON-LD, attributes): strips "[DUMMY]" and decodes entities. */
+function ptx(?string $text): string
+{
+    return trim(html_entity_decode((string) preg_replace('/\[DUMMY[^\]]*\]\s*/i', '', (string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+}

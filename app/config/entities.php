@@ -15,7 +15,12 @@ declare(strict_types=1);
  *   'store' => 'gallery'    repeater of images → university_gallery
  *   'store' => 'programmes' repeater → university_programmes
  *   'store' => 'faqs'       repeater → faqs (scope_type = entity scope)
- * Option lists written as '@levels' / '@fields' / '@months' are filled at runtime.
+ *   'store' => 'tags'       comma-separated text ↔ tags + post_tags (new tags created on save)
+ *   type 'datetime'         date + time picker (empty = none)
+ *   type 'file'             PDF / image upload into `files` (column holds files.id)
+ *   'when' => [key, value]  only shown while another field (same tab) has that value
+ *   'schedule' => true      status Draft / Scheduled / Published + a publish date (posts, notices)
+ * Option lists written as '@levels' / '@fields' / '@months' / '@categories' / '@authors' / '@posts' are filled at runtime.
  * Tab 'seo' (the shared SEO panel, PLAN 10.11) is always added last.
  */
 $faqRepeater = ['key' => 'faqs', 'label' => 'Questions', 'type' => 'repeater', 'store' => 'faqs', 'min' => 0, 'max' => 20, 'item' => 'Question',
@@ -168,6 +173,109 @@ return [
                 ['key' => 'body', 'label' => 'More about this service', 'type' => 'richtext', 'rule' => 'section_body', 'help' => 'Optional longer text under “How it works”.'],
             ]],
             'faq' => ['label' => 'FAQ', 'icon' => 'circle-help', 'fields' => [$faqRepeater]],
+        ],
+    ],
+
+    // ---------------------------------------------------------------- Phase 8: blog, notices
+    'post' => [
+        'table' => 'posts', 'label' => 'Post', 'plural' => 'Posts', 'icon' => 'newspaper',
+        'admin' => 'blog/posts', 'nav' => 'blog', 'public' => 'blog/', 'title_key' => 'title',
+        'image_key' => 'cover_media_id', 'status' => 'status', 'schedule' => true, 'faq_scope' => 'post', 'min_words' => 600,
+        'create' => ['body' => ''],
+        'tabs' => [
+            'basic' => ['label' => 'Write', 'icon' => 'square-pen', 'fields' => [
+                ['key' => 'title', 'label' => 'Title', 'type' => 'text', 'rule' => 'post_title', 'required' => true],
+                ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
+                ['key' => 'excerpt', 'label' => 'Excerpt', 'type' => 'textarea', 'rule' => 'post_excerpt', 'rows' => 3],
+                ['key' => 'body', 'label' => 'Article', 'type' => 'richtext', 'rule' => 'post_body', 'toolbar' => 'full'],
+            ]],
+            'details' => ['label' => 'Details', 'icon' => 'tag', 'fields' => [
+                ['key' => 'category_id', 'label' => 'Category', 'type' => 'select', 'half' => true, 'options' => '@categories'],
+                ['key' => 'author_id', 'label' => 'Author', 'type' => 'select', 'half' => true, 'options' => '@authors'],
+                ['key' => 'tags', 'label' => 'Tags', 'type' => 'text', 'store' => 'tags', 'rule' => 'tags_text', 'placeholder' => 'e.g. Documents, Budget'],
+                ['key' => 'cover_media_id', 'label' => 'Cover image', 'type' => 'image', 'slot' => 'card_16x9', 'help' => '16:9. Shown at the top of the post and on cards. Leave empty for a clean branded cover.'],
+                ['key' => 'cover_caption', 'label' => 'Cover caption', 'type' => 'text', 'rule' => 'cover_caption'],
+                ['key' => 'is_featured', 'label' => 'Feature at the top of the blog', 'type' => 'toggle'],
+            ]],
+            'faq' => ['label' => 'FAQ', 'icon' => 'circle-help', 'fields' => [$faqRepeater]],
+        ],
+    ],
+    'notice' => [
+        'table' => 'notices', 'label' => 'Notice', 'plural' => 'Notices', 'icon' => 'megaphone',
+        'admin' => 'notices', 'nav' => 'notices', 'public' => 'notices/', 'title_key' => 'title',
+        'image_key' => 'image_media_id', 'status' => 'status', 'schedule' => true, 'faq_scope' => null, 'min_words' => 30,
+        'tabs' => [
+            'basic' => ['label' => 'Notice', 'icon' => 'megaphone', 'fields' => [
+                ['key' => 'title', 'label' => 'Title', 'type' => 'text', 'rule' => 'notice_title', 'required' => true],
+                ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
+                ['key' => 'type', 'label' => 'Type', 'type' => 'select', 'half' => true, 'default' => 'general',
+                 'options' => ['general' => 'General', 'intake' => 'Intake', 'deadline' => 'Deadline', 'event' => 'Event', 'office' => 'Office'],
+                 'help' => 'Events also appear on the Events page.'],
+                ['key' => 'excerpt', 'label' => 'One-line summary', 'type' => 'textarea', 'rule' => 'notice_excerpt', 'rows' => 2],
+                ['key' => 'body', 'label' => 'Text', 'type' => 'richtext', 'rule' => 'notice_body'],
+                ['key' => 'event_starts_at', 'label' => 'Event starts', 'type' => 'datetime', 'half' => true, 'when' => ['type', 'event']],
+                ['key' => 'event_ends_at', 'label' => 'Event ends', 'type' => 'datetime', 'half' => true, 'when' => ['type', 'event'], 'help' => 'Optional.'],
+                ['key' => 'event_location', 'label' => 'Location', 'type' => 'text', 'rule' => 'event_location', 'when' => ['type', 'event']],
+            ]],
+            'files' => ['label' => 'Image & file', 'icon' => 'file-text', 'fields' => [
+                ['key' => 'attachment_file_id', 'label' => 'Attachment', 'type' => 'file', 'help' => 'PDF or image, up to 10 MB. Visitors see the file name and size.'],
+                ['key' => 'image_media_id', 'label' => 'Image', 'type' => 'image', 'slot' => 'card_16x9', 'help' => 'Optional. Shown on the notice page and when it is shared.'],
+            ]],
+            'display' => ['label' => 'Display', 'icon' => 'pin', 'fields' => [
+                ['key' => 'is_pinned', 'label' => 'Pin to the top of the notices list', 'type' => 'toggle'],
+                ['key' => 'is_important', 'label' => 'Mark as important (red label)', 'type' => 'toggle'],
+                ['key' => 'show_in_bar', 'label' => 'Show in the announcement bar on every page', 'type' => 'toggle'],
+                ['key' => 'expires_at', 'label' => 'Expires', 'type' => 'datetime', 'help' => 'Optional. After this time the notice moves to “Archived” and leaves the announcement bar.'],
+                ['key' => 'noindex_after_expiry', 'label' => 'Hide from Google after it expires', 'type' => 'toggle', 'default' => true],
+            ]],
+        ],
+    ],
+    'post_category' => [
+        'table' => 'post_categories', 'label' => 'Category', 'plural' => 'Blog categories', 'icon' => 'tag',
+        'admin' => 'blog/categories', 'nav' => 'blog', 'public' => 'blog/category/', 'title_key' => 'name',
+        'image_key' => 'banner_media_id', 'status' => 'visible', 'faq_scope' => 'post_category', 'min_words' => 60,
+        'tabs' => [
+            'basic' => ['label' => 'Basic', 'icon' => 'info', 'fields' => [
+                ['key' => 'name', 'label' => 'Name', 'type' => 'text', 'rule' => 'cat_name', 'required' => true],
+                ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
+                ['key' => 'page_title', 'label' => 'Page heading (H1)', 'type' => 'text', 'rule' => 'cat_page_title'],
+                ['key' => 'description', 'label' => 'Short description', 'type' => 'textarea', 'rule' => 'cat_description', 'rows' => 2],
+                ['key' => 'icon', 'label' => 'Icon', 'type' => 'icon', 'half' => true],
+                ['key' => 'featured_post_id', 'label' => 'Featured post', 'type' => 'select', 'half' => true, 'options' => '@posts', 'help' => 'Shown large at the top. Empty = the newest post.'],
+                ['key' => 'banner_media_id', 'label' => 'Banner', 'type' => 'image', 'slot' => 'category_banner', 'help' => 'Optional wide strip above the posts. Scenery only — no people.'],
+                ['key' => 'intro', 'label' => 'Intro', 'type' => 'richtext', 'rule' => 'cat_intro'],
+            ]],
+            'more' => ['label' => 'Bottom text & FAQ', 'icon' => 'book-open', 'fields' => [
+                ['key' => 'bottom_text', 'label' => 'Bottom text', 'type' => 'richtext', 'rule' => 'cat_bottom'],
+                $faqRepeater,
+            ]],
+        ],
+    ],
+    'author' => [
+        'table' => 'authors', 'label' => 'Author', 'plural' => 'Authors', 'icon' => 'user',
+        'admin' => 'blog/authors', 'nav' => 'blog', 'public' => 'blog/author/', 'title_key' => 'name',
+        'image_key' => 'photo_media_id', 'status' => 'visible', 'faq_scope' => null, 'min_words' => 0,
+        'tabs' => [
+            'basic' => ['label' => 'Profile', 'icon' => 'user', 'fields' => [
+                ['key' => 'name', 'label' => 'Name', 'type' => 'text', 'rule' => 'author_name', 'required' => true],
+                ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
+                ['key' => 'role_title', 'label' => 'Role', 'type' => 'text', 'rule' => 'author_role'],
+                ['key' => 'bio', 'label' => 'Short bio', 'type' => 'textarea', 'rule' => 'author_bio', 'rows' => 4],
+                ['key' => 'photo_media_id', 'label' => 'Photo', 'type' => 'image', 'slot' => 'author_1x1', 'help' => 'Head and shoulders, square. Only with the person’s permission.'],
+            ]],
+        ],
+    ],
+    'tag' => [
+        'table' => 'tags', 'label' => 'Tag', 'plural' => 'Tags', 'icon' => 'tag',
+        'admin' => 'blog/tags', 'nav' => 'blog', 'public' => 'blog/tag/', 'title_key' => 'name',
+        'image_key' => null, 'status' => 'visible', 'faq_scope' => null, 'min_words' => 0,
+        'tabs' => [
+            'basic' => ['label' => 'Tag', 'icon' => 'tag', 'fields' => [
+                ['key' => 'name', 'label' => 'Name', 'type' => 'text', 'rule' => 'tag_name', 'required' => true],
+                ['key' => 'slug', 'label' => 'Address', 'type' => 'slug'],
+                ['key' => 'description', 'label' => 'Description', 'type' => 'textarea', 'rule' => 'cat_description', 'rows' => 2],
+                ['key' => 'is_indexed', 'label' => 'Let Google index this tag page', 'type' => 'toggle', 'help' => 'Off by default: tag pages are thin lists and can compete with category pages.'],
+            ]],
         ],
     ],
 ];

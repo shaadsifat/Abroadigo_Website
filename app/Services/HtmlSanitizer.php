@@ -7,11 +7,13 @@ namespace App\Services;
 /**
  * Allow-list HTML cleaner for rich text (Quill output). Keeps only the tags the
  * editor toolbar can produce: H2, H3, bold, italic, link, lists, quote, image
- * from the media library. Everything else is unwrapped (text kept) or dropped.
+ * from the media library, and — in articles — tables, callout boxes and YouTube
+ * embeds (youtube.com/embed only). Everything else is unwrapped (text kept) or dropped.
  */
 final class HtmlSanitizer
 {
-    private const KEEP = ['p', 'h2', 'h3', 'strong', 'em', 'a', 'ul', 'ol', 'li', 'blockquote', 'br', 'img'];
+    private const KEEP = ['p', 'h2', 'h3', 'strong', 'em', 'a', 'ul', 'ol', 'li', 'blockquote', 'br', 'img', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'iframe'];
+    private const CALLOUTS = ['tip', 'note', 'warn'];
     private const RENAME = ['b' => 'strong', 'i' => 'em', 'h1' => 'h2', 'h4' => 'h3', 'h5' => 'h3', 'h6' => 'h3', 'div' => 'p'];
     private const DROP = ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button', 'select', 'textarea', 'svg', 'math', 'template', 'noscript', 'link', 'meta'];
 
@@ -53,6 +55,10 @@ final class HtmlSanitizer
                 continue;
             }
             $tag = strtolower($child->tagName);
+            if ($tag === 'iframe' && self::youtube((string) $child->getAttribute('src')) !== null) {
+                self::attributes($child, 'iframe');
+                continue;
+            }
             if (in_array($tag, self::DROP, true) || ($tag === 'span' && str_contains((string) $child->getAttribute('class'), 'ql-ui'))) {
                 $node->removeChild($child);
                 continue;
@@ -95,6 +101,10 @@ final class HtmlSanitizer
                     $keep['rel'] = 'noopener';
                 }
             }
+        } elseif ($tag === 'iframe') {
+            $keep = ['class' => 'ql-video', 'src' => 'https://www.youtube.com/embed/' . self::youtube((string) $el->getAttribute('src')), 'frameborder' => '0', 'allowfullscreen' => 'true'];
+        } elseif ($tag === 'p' && preg_match('/ql-callout-(' . implode('|', self::CALLOUTS) . ')/', (string) $el->getAttribute('class'), $cm)) {
+            $keep['class'] = 'ql-callout-' . $cm[1];
         } elseif ($tag === 'img') {
             $src = trim((string) $el->getAttribute('src'));
             if (preg_match('#^/media/[0-9]{4}/[0-9]{2}/[a-z0-9_\-]+\.(avif|webp|png|jpg)$#i', $src)) {
@@ -113,6 +123,12 @@ final class HtmlSanitizer
         foreach ($keep as $k => $v) {
             $el->setAttribute($k, $v);
         }
+    }
+
+    /** The video id of a YouTube embed / watch / short link, or null. */
+    public static function youtube(string $src): ?string
+    {
+        return preg_match('#^https://(?:www\.)?(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{6,20})#', $src, $m) ? $m[1] : null;
     }
 
     /** http(s), site-relative paths and #anchors only. Never tel:, javascript:, data:. */

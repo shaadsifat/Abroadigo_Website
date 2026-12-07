@@ -44,6 +44,7 @@ $counterAttrs = static fn (?array $rule): string => $rule && empty($rule['rich']
 ) : '';
 $label = $f['label'] . ($req ? ' <span class="req" aria-hidden="true">*</span>' : '');
 $help = $f['help'] ?? null;
+$when = !empty($f['when']) ? ' data-when="' . e($f['when'][0]) . '" data-when-is="' . e($f['when'][1]) . '"' : '';
 
 // ---------------------------------------------------------------- image (shared partial)
 if ($type === 'image') {
@@ -124,11 +125,12 @@ if ($type === 'toggle'): ?>
     <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
     <span class="switch__text"><?= e($f['label']) ?></span>
   </label>
+  <?php if ($help): ?><p class="field__help"><?= e($help) ?></p><?php endif; ?>
 </div>
 <?php return; endif; ?>
-<div class="field sf sf--<?= e($type) ?><?= !empty($f['half']) ? ' sf--half' : '' ?>" data-f="<?= e($key) ?>" data-ft="<?= e($type) ?>"<?= $req ? ' data-required' : '' ?>>
+<div class="field sf sf--<?= e($type) ?><?= !empty($f['half']) ? ' sf--half' : '' ?>" data-f="<?= e($key) ?>" data-ft="<?= e($type) ?>"<?= $req ? ' data-required' : '' ?><?= $when ?>>
   <div class="field__labelrow">
-    <?php if (in_array($type, ['text', 'textarea', 'select'], true)): ?>
+    <?php if (in_array($type, ['text', 'textarea', 'select', 'datetime'], true)): ?>
       <label class="field__label" for="<?= e($id) ?>"><?= $label ?></label>
     <?php else: ?>
       <span class="field__label" id="<?= e($id) ?>-label"><?= $label ?></span>
@@ -150,13 +152,42 @@ if ($type === 'toggle'): ?>
         </select><?= icon('chevrons-up-down', 'icon select__icon') ?>
       </div>
       <?php break;
-    case 'richtext': ?>
-      <div class="rt" data-rich data-wmin="<?= (int) ($rule['words'][0] ?? 0) ?>" data-wmax="<?= (int) ($rule['words'][1] ?? 0) ?>" data-maxw="<?= (int) ($rule['max_words'] ?? 0) ?>" role="group" aria-labelledby="<?= e($id) ?>-label">
+    case 'datetime':
+      $dv = is_string($v) && $v !== '' ? \App\Services\EntityService::inputDateTime($v) : ''; ?>
+      <div class="dtf">
+        <input class="input" type="datetime-local" id="<?= e($id) ?>" data-v value="<?= e($dv) ?>" step="60">
+        <button class="btn btn--ghost btn--sm" type="button" data-dt-clear<?= $dv === '' ? ' hidden' : '' ?>><?= icon('x') ?>Clear</button>
+      </div>
+      <?php break;
+    case 'file':
+      $file = $v ? \App\Core\DB::one('SELECT id, original_name, mime, bytes FROM files WHERE id = ?', [(int) $v]) : null; ?>
+      <div class="filef" data-filef>
+        <input type="hidden" data-v value="<?= $file ? (int) $file['id'] : '' ?>">
+        <div class="filef__box<?= $file ? '' : ' is-empty' ?>" data-filef-box>
+          <span class="filef__ico"><?= icon($file && str_starts_with($file['mime'], 'image/') ? 'image' : 'file-text') ?></span>
+          <span class="filef__meta"><b data-filef-name><?= $file ? e($file['original_name']) : 'No file' ?></b><small data-filef-size><?= $file ? e(strtoupper(pathinfo($file['original_name'], PATHINFO_EXTENSION)) . ' · ' . number_format($file['bytes'] / 1048576, 2) . ' MB') : 'PDF, JPG, PNG or WebP · up to 10 MB' ?></small></span>
+          <label class="btn btn--secondary btn--sm filef__up"><?= icon('upload') ?><span data-filef-btn><?= $file ? 'Replace' : 'Upload file' ?></span><input type="file" accept=".pdf,image/jpeg,image/png,image/webp,application/pdf" data-filef-input hidden></label>
+          <button class="btn btn--ghost btn--sm" type="button" data-filef-remove<?= $file ? '' : ' hidden' ?>><?= icon('trash-2') ?>Remove</button>
+        </div>
+        <div class="filef__bar" data-filef-bar hidden><span></span></div>
+      </div>
+      <?php break;
+    case 'richtext': $full = ($f['toolbar'] ?? '') === 'full'; ?>
+      <div class="rt<?= $full ? ' rt--full' : '' ?>" data-rich<?= $full ? ' data-rich-full' : '' ?> data-wmin="<?= (int) ($rule['words'][0] ?? 0) ?>" data-wmax="<?= (int) ($rule['words'][1] ?? 0) ?>" data-maxw="<?= (int) ($rule['max_words'] ?? 0) ?>" role="group" aria-labelledby="<?= e($id) ?>-label">
         <div class="rt__toolbar">
           <span class="ql-formats"><button type="button" class="ql-header" value="2" aria-label="Heading 2"></button><button type="button" class="ql-header" value="3" aria-label="Heading 3"></button></span>
           <span class="ql-formats"><button type="button" class="ql-bold" aria-label="Bold"></button><button type="button" class="ql-italic" aria-label="Italic"></button><button type="button" class="ql-link" aria-label="Link"></button></span>
           <span class="ql-formats"><button type="button" class="ql-list" value="bullet" aria-label="Bullet list"></button><button type="button" class="ql-list" value="ordered" aria-label="Numbered list"></button><button type="button" class="ql-blockquote" aria-label="Quote"></button></span>
-          <span class="ql-formats"><button type="button" class="rt__img" data-rt-image aria-label="Image from media library"><?= icon('image') ?></button><button type="button" class="ql-clean" aria-label="Clear formatting"></button></span>
+          <span class="ql-formats"><button type="button" class="rt__img" data-rt-image aria-label="Image from media library"><?= icon('image') ?></button><?php if ($full): ?><button type="button" class="ql-video" aria-label="YouTube video"></button><?php endif; ?><button type="button" class="ql-clean" aria-label="Clear formatting"></button></span>
+          <?php if ($full): ?>
+          <span class="ql-formats rt__more">
+            <select class="ql-callout" aria-label="Callout box"><option selected></option><option value="tip">Tip box</option><option value="note">Note box</option><option value="warn">Warning box</option></select>
+            <button type="button" class="rt__tbl" data-rt-table aria-label="Insert table" title="Insert table"><?= icon('layout-grid') ?></button>
+            <button type="button" class="rt__tbl" data-rt-row aria-label="Add table row" title="Add row below"><?= icon('plus') ?>Row</button>
+            <button type="button" class="rt__tbl" data-rt-col aria-label="Add table column" title="Add column right"><?= icon('plus') ?>Col</button>
+            <button type="button" class="rt__tbl" data-rt-deltable aria-label="Delete table" title="Delete table"><?= icon('trash-2') ?></button>
+          </span>
+          <?php endif; ?>
         </div>
         <div class="rt__editor"></div>
         <textarea data-v hidden><?= e((string) $v) ?></textarea>

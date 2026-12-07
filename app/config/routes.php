@@ -16,6 +16,14 @@ use App\Controllers\Admin\LevelsController;
 use App\Controllers\Admin\ProcessController;
 use App\Controllers\Admin\ServicesController;
 use App\Controllers\Admin\FieldsController;
+use App\Controllers\Admin\PostsController;
+use App\Controllers\Admin\NoticesController;
+use App\Controllers\Admin\CategoriesController;
+use App\Controllers\Admin\AuthorsController;
+use App\Controllers\Admin\TagsController;
+use App\Controllers\Admin\FilesController;
+use App\Controllers\Site\BlogController;
+use App\Controllers\Site\NoticeController;
 use App\Controllers\Site\CollectionController;
 use App\Controllers\Site\PageController;
 use App\Controllers\Site\LeadController;
@@ -94,7 +102,9 @@ return static function (Router $r): void {
                 $r->post('universities/featured', [UniversitiesController::class, 'featuredSave']);
                 $r->get('universities/{id}/programmes-csv', [UniversitiesController::class, 'programmesCsv']);
                 $r->post('universities/{id}/feature', [UniversitiesController::class, 'feature']);
-                foreach (['universities' => UniversitiesController::class, 'study-levels' => LevelsController::class, 'fields-of-study' => FieldsController::class, 'services' => ServicesController::class] as $base => $ctl) {
+                foreach (['universities' => UniversitiesController::class, 'study-levels' => LevelsController::class, 'fields-of-study' => FieldsController::class, 'services' => ServicesController::class,
+                          'blog/posts' => PostsController::class, 'notices' => NoticesController::class, 'blog/categories' => CategoriesController::class,
+                          'blog/authors' => AuthorsController::class, 'blog/tags' => TagsController::class] as $base => $ctl) {
                     if ($base !== 'universities') {
                         $r->get($base, [$ctl, 'index']);
                     }
@@ -109,6 +119,11 @@ return static function (Router $r): void {
                     $r->post("$base/{id}/toggle", [$ctl, 'toggle']);
                     $r->post("$base/{id}/delete", [$ctl, 'delete']);
                 }
+
+                // Blog + notices (PLAN 10.7, 10.8)
+                $r->get('blog', [PostsController::class, 'index']);
+                $r->post('notices/{id}/bar', [NoticesController::class, 'bar']);
+                $r->post('files/upload', [FilesController::class, 'upload']);
 
                 // Process steps (PLAN 10.6)
                 $r->get('process', [ProcessController::class, 'index']);
@@ -136,6 +151,16 @@ return static function (Router $r): void {
     $r->get('/study-levels/{slug}', [CollectionController::class, 'level']);
     $r->get('/fields-of-study/{slug}', [CollectionController::class, 'field']);
     $r->get('/services/{slug}', [CollectionController::class, 'service']);
+    // Blog, notices, events, feeds (PLAN 6.12, 6.13, 19.8). /blog, /notices, /events are section-builder pages.
+    $r->get('/blog/feed.xml', [BlogController::class, 'feed']);
+    $r->get('/feed.xml', [BlogController::class, 'feed']);
+    $r->get('/api/blog-cards', [BlogController::class, 'cards']);
+    $r->get('/blog/category/{slug}', [BlogController::class, 'category']);
+    $r->get('/blog/tag/{slug}', [BlogController::class, 'tag']);
+    $r->get('/blog/author/{slug}', [BlogController::class, 'author']);
+    $r->get('/blog/{slug}', [BlogController::class, 'post']);
+    $r->get('/notices/feed.xml', [NoticeController::class, 'feed']);
+    $r->get('/notices/{slug}', [NoticeController::class, 'show']);
     // Pages built with the section builder (must stay last: catches /{slug}).
     $r->get('/{slug}', [PageController::class, 'show']);
 };

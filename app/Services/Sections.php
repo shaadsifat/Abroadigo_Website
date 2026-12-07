@@ -208,6 +208,24 @@ final class Sections
                     $out[$key] = array_values(array_filter(array_unique($vals), static fn ($v) => array_key_exists($v, $f['options'])));
                     break;
 
+                case 'datetime':
+                    $v = EntityService::parseDateTime(is_scalar($raw) ? (string) $raw : '');
+                    if ($v === null) {
+                        $errors[$path] = 'Pick a date and time (or leave it empty).';
+                        $v = '';
+                    }
+                    $out[$key] = $v;
+                    break;
+
+                case 'file':
+                    $id = is_numeric($raw) ? (int) $raw : 0;
+                    if ($id && !DB::value('SELECT id FROM files WHERE id = ?', [$id])) {
+                        $errors[$path] = 'This file was deleted. Upload it again.';
+                        $id = 0;
+                    }
+                    $out[$key] = $id ?: null;
+                    break;
+
                 case 'select':
                     $v = is_scalar($raw) ? (string) $raw : '';
                     $out[$key] = array_key_exists($v, $f['options']) ? $v : (string) ($f['default'] ?? array_key_first($f['options']));

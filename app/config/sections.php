@@ -187,6 +187,28 @@ $types = [
             ['key' => 'wa_label', 'label' => 'WhatsApp button text (beside the counter)', 'type' => 'text', 'rule' => 'cta_label', 'default' => 'Chat on WhatsApp'],
         ],
     ],
+    'blog_index' => [
+        'label' => 'Blog posts list', 'icon' => 'newspaper', 'thumb' => 'cards',
+        'desc' => 'Category chips, search, the featured post and all published posts with pages and “Load more”. Write posts under Blog.',
+        'fields' => [
+            ['key' => 'per_page', 'label' => 'Posts per page', 'type' => 'select', 'options' => ['6' => '6', '9' => '9', '12' => '12'], 'default' => '9'],
+            ['key' => 'show_featured', 'label' => 'Show the featured post large at the top', 'type' => 'toggle', 'default' => true],
+        ],
+    ],
+    'notices_index' => [
+        'label' => 'Notices list', 'icon' => 'megaphone', 'thumb' => 'list',
+        'desc' => 'All live notices, pinned first, with type tabs, search, pages and the Archived tab. Write notices under Notices.',
+        'fields' => [
+            ['key' => 'per_page', 'label' => 'Notices per page', 'type' => 'select', 'options' => ['10' => '10', '15' => '15', '20' => '20'], 'default' => '15'],
+        ],
+    ],
+    'events_list' => [
+        'label' => 'Events list', 'icon' => 'calendar', 'thumb' => 'list',
+        'desc' => 'Upcoming events (notices of type Event) with “Remind me on WhatsApp”, then past events.',
+        'fields' => [
+            ['key' => 'show_past', 'label' => 'Show past events below', 'type' => 'toggle', 'default' => true],
+        ],
+    ],
     'services_grid' => [
         'label' => 'Services grid', 'icon' => 'briefcase', 'thumb' => 'cards',
         'desc' => 'Every visible service as a card, grouped by stage of the journey. Edit the services under Services.',
@@ -257,7 +279,7 @@ $types = [
         ],
     ],
     'latest' => [
-        'label' => 'Latest notices & posts', 'icon' => 'newspaper', 'thumb' => 'latest', 'phase' => 8,
+        'label' => 'Latest notices & posts', 'icon' => 'newspaper', 'thumb' => 'latest',
         'desc' => 'The newest notices (pinned first) and blog posts.',
         'fields' => [
             $eyebrow, $title,
@@ -297,14 +319,14 @@ return [
     'types' => $types,
     // Which section types each page template may use (PLAN 10.4 "only types allowed for that template").
     'templates' => [
-        'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'contact_form', 'map', 'universities_index', 'compare', 'process_timeline']))],
+        'home'             => ['label' => 'Home page', 'types' => array_values(array_diff($all, ['page_header', 'contact_form', 'map', 'universities_index', 'compare', 'process_timeline', 'blog_index', 'notices_index', 'events_list']))],
         'generic-sections' => ['label' => 'Page with sections', 'types' => array_values(array_diff($all, ['intro', 'slider', 'compare']))],
         'about'            => ['label' => 'About', 'types' => array_values(array_diff($all, ['intro', 'slider']))],
         'contact'          => ['label' => 'Contact', 'types' => [...$content, 'map', 'contact_form', 'team']],
         'process'          => ['label' => 'Our process', 'types' => [...$content, 'process_preview', 'process_timeline', 'extra_support']],
         'legal'            => ['label' => 'Legal page', 'types' => ['page_header', 'rich_text']],
         'thank-you'        => ['label' => 'Thank-you page', 'types' => ['page_header', 'rich_text', 'cta']],
-        'index'            => ['label' => 'Listing page', 'types' => ['page_header', 'rich_text', 'faq', 'cta', 'universities_index', 'levels', 'fields', 'compare', 'features', 'services_grid', 'extra_support']],
+        'index'            => ['label' => 'Listing page', 'types' => ['page_header', 'rich_text', 'faq', 'cta', 'universities_index', 'levels', 'fields', 'compare', 'features', 'services_grid', 'extra_support', 'blog_index', 'notices_index', 'events_list', 'latest']],
     ],
     // Recommended words of visible text per template (SEO checklist "word count").
     'min_words' => ['home' => 500, 'legal' => 400, 'thank-you' => 40, 'index' => 80, 'default' => 300],

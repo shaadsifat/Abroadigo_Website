@@ -13,11 +13,14 @@ $title = (string) $p[$def['title_key']];
 $baseUrl = rtrim((string) setting('general.base_url', config('app.url')), '/');
 $url = EntityService::url($def, $row);
 $isUni = $def['type'] === 'university';
+$type = $def['type'];
+$isBlog = in_array($type, ['post', 'post_category', 'author', 'tag'], true);
+$schedule = !empty($def['schedule']);
 $this->layout('admin/layout', [
-    'title'       => $title,
+    'title'       => pt($title) !== '' ? html_entity_decode(pt($title)) : $title,
     'description' => null,
     'active'      => $def['nav'],
-    'crumbs'      => [[$def['plural'], admin_url($def['admin'])], [$title, null]],
+    'crumbs'      => $isBlog ? [['Blog', admin_url('blog/posts')], [$def['plural'], admin_url($def['admin'])], [$title, null]] : [[$def['plural'], admin_url($def['admin'])], [$title, null]],
 ]);
 $defaultOg = (int) setting('seo.og_default_image', 0);
 $defaultOgPic = $defaultOg ? \App\Services\ImageService::picture($defaultOg, 'og_image') : null;
@@ -35,7 +38,8 @@ $cfg = [
     'levels' => array_column(\App\Core\DB::all('SELECT id, name, slug FROM programme_levels ORDER BY sort_order'), null, 'id'),
     'fields' => array_column(\App\Core\DB::all('SELECT id, name, slug FROM study_fields ORDER BY sort_order'), null, 'id'),
 ];
-$statusLabels = $def['status'] === 'status' ? ['draft' => 'Draft (hidden)', 'published' => 'Published'] : ['draft' => 'Hidden', 'published' => 'Visible on the site'];
+$statusLabels = $schedule ? ['draft' => 'Draft (hidden)', 'scheduled' => 'Scheduled', 'published' => 'Published']
+    : ($def['status'] === 'status' ? ['draft' => 'Draft (hidden)', 'published' => 'Published'] : ['draft' => 'Hidden', 'published' => 'Visible on the site']);
 ?>
 <?php $this->start('head'); ?>
 <link rel="stylesheet" href="/assets/admin/vendor/cropper.min.css">
@@ -57,10 +61,28 @@ $statusLabels = $def['status'] === 'status' ? ['draft' => 'Draft (hidden)', 'pub
     <p>University logos are trademarks — upload one only with the university’s permission. Until then a monogram badge (e.g. “MMU”) is shown. Use your own or licensed photos, never ones copied from the university’s website.</p>
     <h3>Programmes</h3>
     <p>Add programmes one by one or import a CSV file. Visitors can filter the table by level and field.</p>
+  <?php elseif ($type === 'post'): ?>
+    <p>Write in the <b>Write</b> tab; category, tags, author and cover are under <b>Details</b>.</p>
+    <h3>Headings make the contents list</h3>
+    <p>Use <b>H2</b> for each main section and <b>H3</b> inside it. The table of contents and reading time are built for you, and a “Chat on WhatsApp” box is added after the 2nd section.</p>
+    <h3>Extras in the toolbar</h3>
+    <p><b>Tip / Note / Warning</b> boxes, <b>tables</b>, <b>YouTube</b> videos (paste the video link; it only loads when a visitor presses play) and images from the media library. Put a short line in <i>italics</i> right under an image to make it the caption.</p>
+    <h3>Publishing</h3>
+    <p>Choose <b>Scheduled</b> and a future date to publish automatically. Questions in the <b>FAQ</b> tab appear under the article and in Google’s FAQ data.</p>
+  <?php elseif ($type === 'notice'): ?>
+    <p>Notices are short and official. Say what is happening, who it is for and what to do next.</p>
+    <h3>Events</h3>
+    <p>Choose type <b>Event</b> to add the date, time and place. Events are listed on the Events page with a “Remind me on WhatsApp” button.</p>
+    <h3>Expiry and the announcement bar</h3>
+    <p>On the <b>Display</b> tab: pin, mark as important, show in the bar on every page, and set an expiry date after which it is archived.</p>
+  <?php elseif ($isBlog): ?>
+    <p>This is the <b><?= e(strtolower($def['label'])) ?></b> page on the blog. Empty blocks are hidden on the site.</p>
   <?php else: ?>
     <p>This is the <b><?= e(strtolower($def['label'])) ?></b> page and the card shown in lists. Empty blocks are hidden on the site.</p>
+    <?php if ($type !== 'service'): ?>
     <h3>Universities on this page</h3>
     <p>The list of universities is automatic: tick this <?= e(strtolower($def['label'])) ?> on each university’s <b>Basic</b> tab.</p>
+    <?php endif; ?>
   <?php endif; ?>
   <h3>Saving</h3>
   <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save. Unsaved work is kept on this device every 20 seconds, and every save keeps the previous version under <b>Revisions</b>.</p>
@@ -88,7 +110,7 @@ $statusLabels = $def['status'] === 'status' ? ['draft' => 'Draft (hidden)', 'pub
     </div>
 
     <section class="pe-panel" id="pe-p-seo" role="tabpanel" aria-labelledby="pe-tab-seo" hidden>
-      <?= $this->partial('admin/partials/seo-panel', ['seo' => $seo, 'titleDefault' => str_replace('{page}', $title, $titlePattern), 'ogHelp' => 'Leave empty to use the ' . ($isUni ? 'cover photo' : 'page image') . ', or the default from Settings → SEO.']) ?>
+      <?= $this->partial('admin/partials/seo-panel', ['seo' => $seo, 'titleDefault' => str_replace('{page}', html_entity_decode(pt($title)), $titlePattern), 'ogHelp' => 'Leave empty to use the ' . ($isUni || $type === 'post' ? 'cover photo' : 'page image') . ', or the default from Settings → SEO.']) ?>
     </section>
   </div>
 
@@ -109,6 +131,14 @@ $statusLabels = $def['status'] === 'status' ? ['draft' => 'Draft (hidden)', 'pub
           </select><?= icon('chevrons-up-down', 'icon select__icon') ?>
         </div>
       </div>
+      <?php if ($schedule): ?>
+        <div class="field sf pe-pubat" data-pe-pubat>
+          <div class="field__labelrow"><label class="field__label" for="pe-pubat">Publish date</label>
+            <span class="tip" data-tip-wrap><button type="button" class="tip__btn" aria-label="About this field" aria-describedby="pe-pubat-tip" aria-expanded="false"><?= icon('info') ?></button><span class="tip__bubble" role="tooltip" id="pe-pubat-tip"><strong>Publish date</strong>Shown on the <?= e(strtolower($def['label'])) ?>. Leave empty to use the moment you publish. A future date with “Scheduled” publishes it automatically.</span></span>
+          </div>
+          <div class="dtf"><input class="input" type="datetime-local" id="pe-pubat" value="<?= e((string) ($p['published_at'] ?? '')) ?>" step="60"><button class="btn btn--ghost btn--sm" type="button" data-dt-clear<?= empty($p['published_at']) ? ' hidden' : '' ?>><?= icon('x') ?>Clear</button></div>
+        </div>
+      <?php endif; ?>
       <div class="pe-pub__btns">
         <button class="btn btn--primary btn--block" type="button" data-pe-save><?= icon('save') ?>Save changes</button>
         <button class="btn btn--secondary btn--block" type="button" data-pe-preview><?= icon('eye') ?>Preview</button>
@@ -127,7 +157,7 @@ $statusLabels = $def['status'] === 'status' ? ['draft' => 'Draft (hidden)', 'pub
     </button>
     <div class="card pe-card ent-danger">
       <h2 class="pe-card__title">Delete</h2>
-      <p class="pe-note">Removes the <?= e(strtolower($def['label'])) ?>, its page<?= $isUni ? ', programmes, gallery links' : '' ?> and FAQs. Photos stay in the media library.</p>
+      <p class="pe-note">Removes the <?= e(strtolower($def['label'])) ?>, its page<?= $isUni ? ', programmes, gallery links' : '' ?><?= $def['faq_scope'] ? ' and FAQs' : '' ?>.<?= in_array($type, ['post_category', 'author'], true) ? ' Its posts stay, without a ' . e(strtolower($def['label'])) . '.' : '' ?> Photos stay in the media library.</p>
       <button class="btn btn--danger-ghost btn--sm" type="button" data-dialog-open="ent-del"><?= icon('trash-2') ?>Delete <?= e(strtolower($def['label'])) ?>…</button>
     </div>
   </aside>

@@ -70,6 +70,7 @@
   function state() {
     const page = collect($('[data-pe-scope="page"]')[0]);
     page.status = $('#pe-status').val();
+    if ($('#pe-pubat').length) page.published_at = $('#pe-pubat').val();
     return {
       page,
       seo: collect($('[data-pe-scope="seo"]')[0]),
@@ -134,6 +135,9 @@
       static value(n) { return { src: n.getAttribute('src'), alt: n.getAttribute('alt') || '', id: n.getAttribute('data-media-id') || '' }; }
     }
     Quill.register(MediaImage, true);
+    // Article extras (posts): callout boxes are a block class on <p>: ql-callout-tip / -note / -warn.
+    const Parchment = Quill.import('parchment');
+    Quill.register(new Parchment.ClassAttributor('callout', 'ql-callout', { scope: Parchment.Scope.BLOCK, whitelist: ['tip', 'note', 'warn'] }), true);
   }
   function richHtml(q) {
     if (!q.getText().trim() && !q.root.querySelector('img')) return '';
@@ -154,12 +158,21 @@
     const ed = $(el).find('.rt__editor')[0];
     if (!window.Quill || quills.get(ed)) return;
     const $ta = $(el).find('textarea[data-v]');
+    const full = $(el).is('[data-rich-full]');
     const q = new Quill(ed, {
       theme: 'snow',
-      modules: { toolbar: $(el).find('.rt__toolbar')[0], clipboard: {} },
-      formats: ['header', 'bold', 'italic', 'link', 'list', 'blockquote', 'image'],
-      placeholder: 'Write here… Use H2/H3 for sub-headings.',
+      modules: full ? { toolbar: $(el).find('.rt__toolbar')[0], clipboard: {}, table: true } : { toolbar: $(el).find('.rt__toolbar')[0], clipboard: {} },
+      formats: ['header', 'bold', 'italic', 'link', 'list', 'blockquote', 'image'].concat(full ? ['video', 'callout', 'table', 'table-row', 'table-body', 'table-container'] : []),
+      placeholder: full ? 'Write your article… Use H2 for main sections and H3 inside them.' : 'Write here… Use H2/H3 for sub-headings.',
     });
+    if (full) {
+      const tbl = q.getModule('table');
+      const need = (fn) => () => { const r = q.getSelection(true); if (!r) return; const [t] = tbl.getTable(r); if (!t) { toast('info', 'Click inside a table first.', 2200); return; } fn(); };
+      $(el).find('[data-rt-table]').on('click', () => { q.getSelection(true); tbl.insertTable(3, 3); });
+      $(el).find('[data-rt-row]').on('click', need(() => tbl.insertRowBelow()));
+      $(el).find('[data-rt-col]').on('click', need(() => tbl.insertColumnRight()));
+      $(el).find('[data-rt-deltable]').on('click', need(() => tbl.deleteTable()));
+    }
     q.clipboard.dangerouslyPasteHTML($ta.val() || '', 'silent');
     q.history.clear();
     quills.set(ed, q);
@@ -515,7 +528,7 @@
         case 'toggle': $v.prop('checked', !!v); break;
         case 'checks': $f.find('[data-chk]').each(function () { this.checked = (v || []).map(String).includes(this.value); }); break;
         case 'image': if (String($v.val() || '') !== String(v || '')) { $v.val(v || ''); $f.find('.if__preview').addClass('is-empty').html(icon(v ? 'refresh-cw' : 'image')); } break;
-        case 'text': case 'textarea': case 'select': $v.val(v); if ($v.is('[data-counter]') && window.AdmCounter) window.AdmCounter($v[0]); break;
+        case 'text': case 'textarea': case 'select': case 'datetime': $v.val(v); if ($v.is('[data-counter]') && window.AdmCounter) window.AdmCounter($v[0]); break;
         default: break;
       }
     });
@@ -534,7 +547,7 @@
         $.post(`${CFG.endpoint}/panels`, { _csrf: CSRF, state: JSON.stringify(d.state) }).done((r) => {
           $('[data-pe-scope="page"]').html(r.html); hydrate($('[data-pe-scope="page"]'));
           fillScope($('[data-pe-scope="seo"]')[0], d.state.seo);
-          $('#pe-status').val(d.state.page.status); statusDot();
+          $('#pe-status').val(d.state.page.status); statusDot(); if (d.state.page.published_at !== undefined) $('#pe-pubat').val(d.state.page.published_at);
           $('#pe-draft').prop('hidden', true);
           markChanged();
           toast('success', 'Your unsaved changes are back. Save to keep them.');

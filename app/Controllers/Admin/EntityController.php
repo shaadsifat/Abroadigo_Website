@@ -31,11 +31,12 @@ abstract class EntityController extends Controller
     {
         $def = $this->def();
         $name = trim(preg_replace('/\s+/u', ' ', $request->str('name')) ?? '');
-        if ($name === '' || mb_strlen($name) > ($this->type === 'university' ? 100 : 40)) {
+        $max = match ($this->type) { 'university', 'notice' => 100, 'post' => 90, 'author' => 60, default => 40 };
+        if ($name === '' || mb_strlen($name) > $max) {
             return $this->back(admin_url($def['admin']), 'error', 'Type a name to create the ' . strtolower($def['label']) . '.');
         }
         $id = EntityService::create($this->type, $name);
-        return $this->back(admin_url($def['admin'] . '/' . $id), 'success', "“{$name}” was created as a hidden draft. Fill it in, then publish.");
+        return $this->back(admin_url($def['admin'] . '/' . $id), 'success', "“{$name}” was created as " . ($def['status'] === 'status' ? 'a draft' : 'a hidden draft') . '. Fill it in, then ' . ($def['status'] === 'status' ? 'publish.' : 'make it visible.'));
     }
 
     public function edit(Request $request, string $id): Response
@@ -154,7 +155,11 @@ abstract class EntityController extends Controller
             return Response::json(['error' => 'Not found.'], 404);
         }
         $live = !EntityService::isLive($def, $row);
-        DB::update($def['table'], $def['status'] === 'status' ? ['status' => $live ? 'published' : 'draft'] : ['is_visible' => (int) $live], 'id = ?', [(int) $id]);
+        $cols = $def['status'] === 'status' ? ['status' => $live ? 'published' : 'draft'] : ['is_visible' => (int) $live];
+        if (!empty($def['schedule']) && $live && (!$row['published_at'] || strtotime((string) $row['published_at']) > time())) {
+            $cols['published_at'] = date('Y-m-d H:i:s');
+        }
+        DB::update($def['table'], $cols, 'id = ?', [(int) $id]);
         ActivityLog::log('update', $this->type, (int) $id, ($live ? 'Published ' : 'Hid ') . "“{$row['name']}”");
         return Response::json(['ok' => true, 'live' => $live]);
     }

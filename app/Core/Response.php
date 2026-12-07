@@ -94,7 +94,7 @@ final class Response
             "default-src 'self'",
             "script-src 'self' 'nonce-$nonce'",
             "style-src 'self' 'unsafe-inline'",
-            "img-src 'self' data: blob:",
+            "img-src 'self' data: blob: https://i.ytimg.com",
             "font-src 'self'",
             "connect-src 'self'",
             "frame-src 'self' https://www.youtube-nocookie.com https://www.google.com",

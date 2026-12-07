@@ -8,7 +8,17 @@ $annOn = (bool) setting('layout.announce_enabled', false) && trim((string) setti
 $annLink = trim((string) setting('layout.announce_link_url', ''));
 $annLabel = trim((string) setting('layout.announce_link_label', ''));
 $annIsWa = strtolower($annLink) === 'whatsapp';
+// No manual announcement? A notice switched to "Show in the announcement bar" uses the same strip (PLAN 6.12).
+$barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
 ?>
+<?php if ($barNotice): ?>
+<div class="announce announce--notice" role="region" aria-label="Announcement" data-id="n-<?= e($barNotice['slug']) ?>">
+  <div class="container announce__inner">
+    <span><span class="announce__tag"><?= e(\App\Services\Blog::NOTICE_TYPES[$barNotice['type']] ?? 'Notice') ?></span><?= e(ptx($barNotice['title'])) ?> — <a href="/notices/<?= e($barNotice['slug']) ?>">Read more</a></span>
+    <button class="announce__close" type="button" aria-label="Close announcement"><?= icon('x', 'icon icon--sm') ?></button>
+  </div>
+</div>
+<?php endif; ?>
 <?php if ($annOn): ?>
 <div class="announce" role="region" aria-label="Announcement" data-id="<?= e(substr(md5((string) setting('layout.announce_text')), 0, 8)) ?>">
   <div class="container announce__inner">

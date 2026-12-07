@@ -177,4 +177,65 @@
       toast(unknown.size ? 'info' : 'success', msg, 9000);
     }).catch(() => toast('error', 'That file could not be read. Save it as CSV (UTF-8) and try again.'));
   });
+
+  /* ---------- fields shown only for one value of another field ("Event" date, place) ---------- */
+  function syncWhen() {
+    $('[data-when]').each(function () {
+      const $src = $(this).siblings(`[data-f="${this.dataset.when}"]`).find('[data-v]').first();
+      if ($src.length) this.hidden = String($src.val()) !== this.dataset.whenIs;
+    });
+  }
+  $(document).on('change', '[data-pe-scope="page"] [data-ft="select"] [data-v]', syncWhen);
+  syncWhen();
+  new MutationObserver(syncWhen).observe(document.querySelector('[data-pe-scope="page"]') || document.body, { childList: true });
+
+  /* ---------- date + time: clear button ---------- */
+  $(document).on('input change', '.dtf input', function () { $(this).siblings('[data-dt-clear]').prop('hidden', !this.value); });
+  $(document).on('click', '[data-dt-clear]', function () {
+    $(this).siblings('input').val('').trigger('input').trigger('change');
+    $(this).prop('hidden', true);
+  });
+
+  /* ---------- attachment (PDF / image ≤ 10 MB) ---------- */
+  $(document).on('change', '[data-filef-input]', function () {
+    const f = this.files && this.files[0];
+    const $w = $(this).closest('[data-filef]');
+    this.value = '';
+    if (!f) return;
+    if (f.size > 10 * 1048576) { toast('error', `“${f.name}” is ${(f.size / 1048576).toFixed(1)} MB. The limit is 10 MB.`); return; }
+    if (!/\.(pdf|jpe?g|png|webp)$/i.test(f.name)) { toast('error', 'Upload a PDF, JPG, PNG or WebP file.'); return; }
+    const fd = new FormData(); fd.append('_csrf', CSRF); fd.append('file', f);
+    const $bar = $w.find('[data-filef-bar]').prop('hidden', false), $fill = $bar.children('span').css('width', '0%');
+    $.ajax({
+      url: $('meta[name="admin-base"]').attr('content') + '/files/upload', method: 'POST', data: fd, processData: false, contentType: false,
+      xhr() { const x = $.ajaxSettings.xhr(); x.upload.addEventListener('progress', (e) => { if (e.lengthComputable) $fill.css('width', `${Math.round(e.loaded / e.total * 100)}%`); }); return x; },
+    }).done((r) => {
+      $w.find('[data-v]').val(r.id).trigger('change');
+      $w.find('[data-filef-box]').removeClass('is-empty');
+      $w.find('[data-filef-name]').text(r.name);
+      $w.find('[data-filef-size]').text(r.meta);
+      $w.find('[data-filef-btn]').text('Replace');
+      $w.find('[data-filef-remove]').prop('hidden', false);
+      $w.find('.filef__ico').html($(`<svg class="icon" aria-hidden="true"><use href="${$('use[href*="sprite"]').first().attr('href').split('#')[0]}#i-${r.image ? 'image' : 'file-text'}"></use></svg>`));
+      toast('success', 'File uploaded. Save to attach it.', 2400);
+    }).fail(fail).always(() => setTimeout(() => $bar.prop('hidden', true), 400));
+  });
+  $(document).on('click', '[data-filef-remove]', function () {
+    const $w = $(this).closest('[data-filef]');
+    $w.find('[data-v]').val('').trigger('change');
+    $w.find('[data-filef-box]').addClass('is-empty');
+    $w.find('[data-filef-name]').text('No file');
+    $w.find('[data-filef-size]').text('PDF, JPG, PNG or WebP · up to 10 MB');
+    $w.find('[data-filef-btn]').text('Upload file');
+    $(this).prop('hidden', true);
+  });
+
+  /* ---------- list filters: submit on change; notice "announcement bar" switch ---------- */
+  $(document).on('change', '[data-autosubmit]', function () { this.form.submit(); });
+  $(document).on('change', '[data-notice-bar]', function () {
+    const el = this;
+    $.post(el.dataset.noticeBar, { _csrf: CSRF }).done((r) => {
+      toast('success', r.on ? 'Shown in the announcement bar (the newest switched-on notice is used).' : 'Removed from the announcement bar.', 3000);
+    }).fail((x) => { el.checked = !el.checked; fail(x); });
+  });
 })(jQuery);

@@ -2264,12 +2264,21 @@ html.rvx-lock { overflow: hidden; }
 .uh-logo--solo { width: 140px; height: 140px; border-radius: 32px; padding: 18px; justify-self: center; }
 .uh-prose { font-size: 1.0625rem; line-height: 1.75; }
 .uh-prose p { margin-bottom: 1em; }
-.uh-facts { margin: 18px 0 0; display: grid; gap: 10px; }
-@media (min-width: 640px) { .uh-facts { grid-template-columns: 1fr 1fr; } }
-.uh-fact { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--navy-50, #F1F6FC); }
-.uh-fact__ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fff; color: var(--red-600); }
-.uh-fact dt { margin: 0 0 2px; font: 700 .75rem/1.3 var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-500); }
-.uh-fact dd { margin: 0; font-weight: 600; color: var(--navy-800); line-height: 1.45; }
+.ug { margin-top: 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(6 38 74 / .04), 0 24px 48px -36px rgb(6 38 74 / .4); overflow: hidden; }
+.ug__grid { margin: 0; display: grid; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .ug__grid { grid-template-columns: 1fr 1fr; } }
+.ug__item, .ug__row { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+@media (min-width: 640px) { .ug__item:nth-child(odd) { border-right: 1px solid var(--line); } }
+.ug__ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--navy-800); color: #fff; }
+.ug__ic .icon { width: 20px; height: 20px; }
+.ug__ic--red { background: var(--red-600); }
+.ug__item dt, .ug__lbl { margin: 0 0 3px; font-size: .8125rem; font-weight: 500; color: var(--ink-500); }
+.ug__item dd { margin: 0; font: 700 1.0625rem/1.4 var(--font-head); color: var(--navy-800); }
+.ug__pills { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ug__pills li { padding: 5px 12px; border-radius: 999px; background: var(--navy-50, #F1F6FC); border: 1px solid #DCE6F2; font-size: .84375rem; font-weight: 600; color: var(--navy-800); }
+.ug__fee { display: flex; gap: 14px; align-items: center; padding: 16px 22px; background: #FFF7F7; }
+.ug__fee p { margin: 0; color: var(--ink-700); font-size: .9375rem; line-height: 1.5; }
+.ug__fee b { display: block; font: 700 1rem/1.3 var(--font-head); color: var(--navy-800); margin-bottom: 2px; }
 .uh-sub { margin: 28px 0 12px; font-size: 1.25rem; }
 .uh-steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
 .uh-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: .9375rem; color: var(--navy-800); line-height: 1.45; }

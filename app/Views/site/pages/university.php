@@ -40,15 +40,18 @@ $hasMap = trim((string) ($p['address'] ?? '')) !== '' || (($p['map_lat'] ?? '') 
 $months = EntityService::MONTHS;
 $intakeMonths = array_values(array_unique(array_map(static fn ($i) => $months[$i['month']] ?? '', $intakes)));
 
+// "At a glance" card: short facts in two columns, lists as pills, fees as a note underneath.
 $facts = [
     ['building-2', 'Type', ($p['institution_type'] ?? '') ?: 'Ask us'],
     ['calendar', 'Established', ($p['established_year'] ?? '') ?: 'Ask us'],
     ['map-pin', 'Location', $place],
-    ['layers', 'Study levels', $levels ? implode(', ', $levels) : 'Ask us which levels are open'],
-    ['compass', 'Fields of study', $fields ? implode(', ', $fields) : 'Ask us which fields are taught'],
     ['calendar-days', 'Intakes', $intakeMonths ? implode(', ', $intakeMonths) : (trim(html_entity_decode(pt($p['intake_note'] ?? ''), ENT_QUOTES)) ?: 'Ask us for the next intake')],
-    ['wallet', 'Fees', ($p['fee_note'] ?? '') !== '' ? trim(html_entity_decode(pt($p['fee_note']), ENT_QUOTES)) : 'Ask us on WhatsApp for current fees'],
 ];
+$factLists = array_filter([
+    ['layers', 'Study levels', $levels],
+    ['compass', 'Fields of study', $fields],
+], static fn ($f) => $f[2]);
+$feeText = ($p['fee_note'] ?? '') !== '' ? trim(html_entity_decode(pt($p['fee_note']), ENT_QUOTES)) : 'Fees change by programme and intake. Ask us on WhatsApp for the current fees.';
 $tabs = array_filter([
     'overview' => $hasOverview ? 'Overview' : null,
     'glance' => 'At a glance',
@@ -140,9 +143,17 @@ $ld = array_filter([
       </section>
       <section class="uni-sec" id="glance" aria-labelledby="h-glance">
         <h2 id="h-glance">At a glance</h2>
-        <dl class="uh-facts">
-          <?php foreach ($facts as [$ic, $lbl, $val]): ?><div class="uh-fact"><span class="uh-fact__ic"><?= icon($ic, 'icon icon--sm') ?></span><div><dt><?= e($lbl) ?></dt><dd><?= e($val) ?></dd></div></div><?php endforeach; ?>
-        </dl>
+        <div class="ug">
+          <dl class="ug__grid">
+            <?php foreach ($facts as [$ic, $lbl, $val]): ?>
+              <div class="ug__item"><span class="ug__ic"><?= icon($ic) ?></span><div><dt><?= e($lbl) ?></dt><dd><?= e($val) ?></dd></div></div>
+            <?php endforeach; ?>
+          </dl>
+          <?php foreach ($factLists as [$ic, $lbl, $list]): ?>
+            <div class="ug__row"><span class="ug__ic"><?= icon($ic) ?></span><div><p class="ug__lbl"><?= e($lbl) ?></p><ul class="ug__pills" role="list"><?php foreach ($list as $x): ?><li><?= e($x) ?></li><?php endforeach; ?></ul></div></div>
+          <?php endforeach; ?>
+          <div class="ug__fee"><span class="ug__ic ug__ic--red"><?= icon('wallet') ?></span><p><b>Fees</b><?= e($feeText) ?></p></div>
+        </div>
         <?php if ($highlights): ?>
           <h3 class="uh-sub">Highlights</h3>
           <ul class="fd-skills" role="list"><?php foreach ($highlights as $h): ?><li><span class="fd-skills__ic"><?= icon('check', 'icon icon--sm') ?></span><?= e($h) ?></li><?php endforeach; ?></ul>

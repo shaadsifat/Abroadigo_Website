@@ -72,7 +72,7 @@ $others = array_values(array_filter(Catalog::fields(), static fn ($f) => (int) $
       <?php if ($careers): ?>
         <div class="topic__block" data-reveal>
           <h2>Where it can lead</h2>
-          <ul class="ticks careers"><?php foreach ($careers as $c): ?><li><span class="ticks__icon"><?= icon('arrow-up-right', 'icon icon--sm') ?></span><?= e($c) ?></li><?php endforeach; ?></ul>
+          <ul class="fd-skills fd-skills--careers" role="list"><?php foreach ($careers as $c): ?><li><span class="fd-skills__ic"><?= icon('arrow-up-right', 'icon icon--sm') ?></span><?= e($c) ?></li><?php endforeach; ?></ul>
           <p class="uni-note"><?= icon('info', 'icon icon--sm') ?>Career directions, not promises. Your path depends on your programme, results and experience.</p>
         </div>
       <?php endif; ?>

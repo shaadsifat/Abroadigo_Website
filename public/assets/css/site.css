@@ -2229,3 +2229,5 @@ html.rvx-lock { overflow: hidden; }
 .lvp-logos .monogram { width: 56%; height: auto; aspect-ratio: 1; }
 .topic-more--3 { grid-template-columns: 1fr; }
 @media (min-width: 768px) { .topic-more--3 { grid-template-columns: repeat(3, 1fr); } }
+
+.mega__all { display: inline-flex; margin: 10px 0 0 10px; font-size: .875rem; font-weight: 600; }

@@ -128,6 +128,12 @@ final class SiteData
         ];
     }
 
+    /** "View all" link under each Study in Malaysia menu column. */
+    public static function studyMegaAll(): array
+    {
+        return ['Study Levels' => ['All study levels', '/study-levels'], 'Fields of Study' => ['All fields of study', '/fields-of-study']];
+    }
+
     public static function footerColumns(): array
     {
         return [

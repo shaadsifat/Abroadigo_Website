@@ -113,6 +113,7 @@ $barNotice = !$annOn ? \App\Services\Blog::barNotice() : null;
                             <?php endif; ?>
                           <?php endforeach; ?>
                         </ul>
+                        <?php if ($all = SiteData::studyMegaAll()[$title] ?? null): ?><a class="mega__all link-arrow" href="<?= e($all[1]) ?>"><?= e($all[0]) ?> <?= icon('arrow-right') ?></a><?php endif; ?>
                       </div>
                     <?php endforeach; ?>
                     <div class="mega-promo">

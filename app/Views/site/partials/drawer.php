@@ -34,6 +34,7 @@ $social = SiteData::social();
                 <?php foreach (SiteData::studyMega() as $title => $links): ?>
                   <li class="mnav__group"><?= e($title) ?></li>
                   <?php foreach ($links as $l): ?><li><a href="<?= e($l['url']) ?>"><?= e($l['label']) ?></a></li><?php endforeach; ?>
+                  <?php if ($all = SiteData::studyMegaAll()[$title] ?? null): ?><li><a class="mnav__all" href="<?= e($all[1]) ?>"><?= e($all[0]) ?></a></li><?php endif; ?>
                 <?php endforeach; ?>
               <?php elseif ($type === 'mega_universities'): $unis = SiteData::universities(); ?>
                 <?php foreach (array_slice($unis, 0, 8) as $u): ?><li><a href="/universities/<?= e($u['slug']) ?>"><?= e($u['name']) ?></a></li><?php endforeach; ?>

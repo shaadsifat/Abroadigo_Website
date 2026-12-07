@@ -1,93 +1,102 @@
-/* Your study journey.
-   Desktop (wide + tall enough): the section pins under the sticky header; everything is scrubbed by scroll
-   position (no motion of its own). Smaller screens: a swipe slider that advances by itself when left alone. */
+/* Your study journey: a picture story. One wide SVG world, one scene per step.
+   Desktop: section pins; scroll position alone drives the camera and every action (nothing moves by itself).
+   Phones/tablets: swipe or wait; it glides to the next scene every few seconds. */
 export default function initJourney(root) {
-  const n = Number(getComputedStyle(root).getPropertyValue('--n')) || 11;
-  const mqDesk = matchMedia('(min-width: 1024px) and (min-height: 620px)');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const ease = (t) => 1 - Math.pow(1 - t, 3);
-
-  /* ---------- Desktop: scrubbed chat story ---------- */
+  const svg = root.querySelector('.jr__svg');
+  const n = root.querySelectorAll('[data-scene]').length;
+  const W = 600;
   const pin = root.querySelector('.jr__pin');
-  const steps = [...root.querySelectorAll('[data-jr-step]')];
+  const desk = matchMedia('(min-width: 1024px) and (min-height: 620px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (t) => t * t * (3 - 2 * t);
+
+  // "x:-330>0 y:-120>0 r:-30>0 o:0>1@0,.45" → per-property tweens within the scene's action.
+  const fx = [...svg.querySelectorAll('[data-fx]')].map((el) => {
+    const scene = +el.closest('[data-scene]').dataset.scene;
+    const [body, range = '0,1'] = el.dataset.fx.split('@');
+    const [r0, r1] = range.split(',').map(Number);
+    const props = body.trim().split(/\s+/).map((p) => { const [k, v] = p.split(':'); const [a, b] = v.split('>').map(Number); return { k, a, b }; });
+    el.style.transformBox = 'fill-box'; el.style.transformOrigin = 'center';
+    return { el, scene, r0, r1, props };
+  });
+  const par = [...svg.querySelectorAll('[data-par]')].map((el) => ({ el, f: +el.dataset.par }));
+  const names = [...root.querySelectorAll('[data-jr-name]')];
   const dots = [...root.querySelectorAll('[data-jr-go]')];
-  const body = root.querySelector('.jr-phone__body');
-  const feed = root.querySelector('.jr-phone__feed');
-  const msgs = [...root.querySelectorAll('.jr-m')].map((el) => ({ el, s: +el.dataset.s, k: +el.dataset.k }));
-  const perStep = Array.from({ length: n }, (_, s) => msgs.filter((m) => m.s === s));
-  let ends = [], cur = -1, frame = 0;
+  const num = root.querySelector('[data-jr-num]');
+  let shown = -1;
 
-  const top = () => parseFloat(getComputedStyle(pin).top) || 0;
-  const measure = () => {
-    const H = body.clientHeight;
-    ends = Array.from({ length: n }, (_, s) => {
-      const last = perStep[s].at(-1)?.el;
-      return last ? Math.max(0, last.offsetTop + last.offsetHeight + 16 - H) : 0;
-    });
-  };
-  const setStep = (i) => {
-    if (i === cur) return; cur = i;
-    steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    dots.forEach((d, k) => { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); });
-  };
-  const render = () => {
-    frame = 0;
-    if (!mqDesk.matches) return;
-    const r = root.getBoundingClientRect();
-    const total = root.offsetHeight - pin.offsetHeight;
-    const p = clamp((top() - r.top) / total, 0, 1);
-    const pos = p * n;                       // 0 … n
-    const i = Math.min(n - 1, Math.floor(pos));
-    const t = pos - i;                       // progress inside this step, 0 … 1
-    setStep(i);
-    root.style.setProperty('--p', (i + Math.min(1, t * 2.5)) / n);
-    // Messages: earlier steps fully in; this step's messages slide in one after another during its first half.
-    for (const m of msgs) {
-      let o = m.s < i ? 1 : m.s > i ? 0 : clamp((t * 2.2 - m.k * .45) / .5, 0, 1);
-      if (reduce) o = o > 0 ? 1 : 0;
-      m.el.style.opacity = o;
-      m.el.style.transform = o < 1 ? `translateY(${(1 - ease(o)) * 18}px) scale(${.96 + .04 * ease(o)})` : '';
+  const render = (pos) => {
+    pos = clamp(pos, 0, n - 1e-4);
+    const k = Math.floor(pos), lt = pos - k, last = k === n - 1;
+    const act = last ? clamp(lt / .8) : clamp(lt / .6);
+    const cam = last ? k : k + smooth(clamp((lt - .65) / .35));
+    for (const p of par) p.el.style.transform = `translate(${-cam * W * p.f}px, 0)`;
+    for (const f of fx) {
+      const st = f.scene < k ? 1 : f.scene > k ? 0 : act;
+      const t = smooth(clamp((st - f.r0) / (f.r1 - f.r0)));
+      let x = 0, y = 0, r = 0, s = 1, o = null;
+      for (const { k: key, a, b } of f.props) {
+        const v = a + (b - a) * t;
+        if (key === 'x') x = v; else if (key === 'y') y = v; else if (key === 'r') r = v; else if (key === 's') s = v; else if (key === 'o') o = v;
+      }
+      f.el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
+      if (o !== null) f.el.style.opacity = o;
     }
-    // Feed scroll: glide from the previous step's end to this one's.
-    const from = i ? ends[i - 1] : 0, to = ends[i];
-    feed.style.transform = `translateY(${-(from + (to - from) * ease(clamp(t * 2.2, 0, 1)))}px)`;
+    const cur = Math.round(cam);
+    if (cur !== shown) {
+      shown = cur;
+      names.forEach((el, i) => el.classList.toggle('is-on', i === cur));
+      dots.forEach((el, i) => { el.classList.toggle('is-on', i === cur); el.classList.toggle('is-done', i < cur); });
+      num.textContent = String(cur + 1).padStart(2, '0');
+    }
+    root.style.setProperty('--p', (pos / (n - 1e-4)).toFixed(4));
   };
-  const queue = () => { if (!frame) frame = requestAnimationFrame(render); };
-  const setupDesk = () => { if (mqDesk.matches) { measure(); render(); } };
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', () => { setupDesk(); }, { passive: true });
-  mqDesk.addEventListener('change', setupDesk);
-  document.fonts?.ready.then(setupDesk);
-  setupDesk();
-  dots.forEach((d, k) => d.addEventListener('click', () => {
-    const total = root.offsetHeight - pin.offsetHeight;
-    const y = root.getBoundingClientRect().top + scrollY - top() + total * (k + .6) / n;
-    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-  }));
 
-  /* ---------- Phones: swipe slider with auto advance ---------- */
-  const track = root.querySelector('[data-jr-track]');
-  const slides = [...root.querySelectorAll('[data-jr-slide]')];
-  const sdots = [...root.querySelectorAll('[data-jr-sgo]')];
-  let si = 0, idleUntil = 0, seen = false;
-  const go = (k, smooth = true) => {
-    const s = slides[(k + slides.length) % slides.length];
-    track.scrollTo({ left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  /* Desktop: scrubbed by scroll */
+  const top = () => parseFloat(getComputedStyle(pin).top) || 0;
+  const span = () => root.offsetHeight - pin.offsetHeight;
+  let raf = 0;
+  const onScroll = () => {
+    raf = 0;
+    if (!desk.matches) return;
+    const p = clamp((top() - root.getBoundingClientRect().top) / span());
+    render(p * n);
   };
-  const onTrack = () => {
-    const mid = track.scrollLeft + track.clientWidth / 2;
-    let best = 0, dist = Infinity;
-    slides.forEach((s, k) => { const c = s.offsetLeft - track.offsetLeft + s.offsetWidth / 2; const dd = Math.abs(c - mid); if (dd < dist) { dist = dd; best = k; } });
-    si = best; sdots.forEach((d, k) => d.classList.toggle('is-on', k === best));
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+
+  /* Phones: glide between resting points (scene done, camera centred) */
+  const rest = (i) => (i === n - 1 ? n - 1 + .85 : i + .6);
+  let at = 0, pos = 0, anim = 0, idle = 0, seen = false;
+  const tween = (to, ms = 1600) => {
+    cancelAnimationFrame(anim);
+    if (reduce) { pos = to; render(pos); return; }
+    const from = pos, t0 = performance.now();
+    const step = (now) => { const t = clamp((now - t0) / ms); pos = from + (to - from) * smooth(t); render(pos); if (t < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
   };
-  track.addEventListener('scroll', () => requestAnimationFrame(onTrack), { passive: true });
-  const hold = () => { idleUntil = Date.now() + 7000; };
-  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach((ev) => track.addEventListener(ev, hold, { passive: true }));
-  sdots.forEach((d, k) => d.addEventListener('click', () => { hold(); go(k); }));
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(track);
-  if (!reduce) setInterval(() => {
-    if (mqDesk.matches || !seen || document.hidden || Date.now() < idleUntil) return;
-    go(si + 1);
-  }, 4500);
+  const goTo = (i) => {
+    i = (i + n) % n;
+    if (i < at) { pos = i; }               // going back: jump, then play the scene
+    at = i; tween(rest(i), Math.abs(rest(i) - pos) > 1.2 ? 1600 : 1200);
+  };
+  const hold = () => { idle = Date.now() + 7000; };
+  let x0 = null;
+  svg.addEventListener('pointerdown', (e) => { x0 = e.clientX; hold(); });
+  svg.addEventListener('pointerup', (e) => { if (desk.matches || x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) goTo(at + (dx < 0 ? 1 : -1)); });
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    if (seen && !desk.matches && pos === 0) goTo(0);
+  }, { threshold: .45 }).observe(svg);
+  setInterval(() => { if (!desk.matches && seen && !document.hidden && Date.now() > idle && !reduce) goTo(at + 1); }, 4800);
+
+  dots.forEach((d, i) => d.addEventListener('click', () => {
+    hold();
+    if (desk.matches) scrollTo({ top: root.getBoundingClientRect().top + scrollY - top() + span() * (i + .62) / n, behavior: reduce ? 'auto' : 'smooth' });
+    else goTo(i);
+  }));
+  const setup = () => { if (desk.matches) onScroll(); else render(pos); };
+  desk.addEventListener('change', setup);
+  setup();
 }

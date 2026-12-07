@@ -1891,7 +1891,6 @@ html:not(.js) .proc__plane, .proc:not(.is-ready) .proc__plane { display: none; }
   .fx__sub { margin: 0; font-size: .8125rem; line-height: 1.45; }
   .fx__chips { display: none; }
 }
-}
 
 
 /* ---------- Your study journey: picture story (pinned + scroll-scrubbed on desktop, swipe on phones) ---------- */
@@ -2336,3 +2335,11 @@ main > .section:nth-of-type(n+3):not(.jr-sec) { content-visibility: auto; contai
 .ucard__go { top: calc((var(--inner) - (var(--n) - 1) * var(--gap)) / var(--n) * 9 / 16 + 14px); }
 @media (max-width: 1023px) { .ugal { --n: 3; --gap: 16px; } }
 @media (max-width: 599px) { .ugal { --n: 2; --gap: 12px; } .ugal__track { gap: var(--gap); padding-left: var(--edge); } .ucard { width: calc((var(--inner) - var(--gap)) / 2); } .ucard__logo { top: calc((var(--inner) - var(--gap)) / 2 * 9 / 16 - 20px); } }
+/* Journey on phones/tablets: heading on top, animation in the middle, step text underneath, with room between */
+@media not all and (min-width: 1024px) and (min-height: 620px) {
+  .jr__head { padding-bottom: 22px; }
+  .jr__svg { margin-bottom: 26px; }
+  .jr__text { padding-top: 22px; border-top: 1px solid var(--line); margin-inline: var(--gutter); padding-inline: 0; }
+  .jr__dots { padding-top: 20px; }
+  .jr__btn--m { padding-top: 18px; }
+}

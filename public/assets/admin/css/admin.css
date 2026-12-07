@@ -1517,3 +1517,10 @@ tr.is-muted td { opacity: .55; }
 
 .adm-bell { position: relative; }
 .adm-bell__n { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #DC0D1D; color: #fff; font: 700 .6875rem/18px var(--font-body, sans-serif); text-align: center; }
+/* My account */
+.acct { max-width: 860px; }
+.acct__grid { display: grid; gap: 16px; padding: 20px 24px; }
+@media (min-width: 760px) { .acct__grid { grid-template-columns: 1fr 1fr; } }
+.acct__grid--confirm { border-top: 1px solid var(--line, #E2E8F0); background: #F8FAFC; }
+.acct__f { display: grid; gap: 6px; font-size: .875rem; font-weight: 600; color: #334155; }
+.acct__f.has-error .input { border-color: #DC2626; }

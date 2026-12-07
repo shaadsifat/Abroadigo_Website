@@ -115,6 +115,7 @@ $palette = [];
               <strong><?= e($user['name'] ?? '') ?></strong>
               <span><?= e($user['email'] ?? '') ?></span>
             </div>
+            <a role="menuitem" href="<?= e(admin_url('account')) ?>"><?= icon('user-cog') ?>My account &amp; password</a>
             <a role="menuitem" href="/" target="_blank" rel="noopener"><?= icon('globe') ?>View website</a>
             <?php if (Auth::hasRole('super_admin')): ?>
               <a role="menuitem" href="<?= e(admin_url('settings')) ?>"><?= icon('settings') ?>Settings</a>

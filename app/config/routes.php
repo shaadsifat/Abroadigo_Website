@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Controllers\Admin\AccountController;
 use App\Controllers\Admin\SeoToolsController;
 use App\Controllers\Admin\LeadsController;
 use App\Controllers\Admin\ActivityController;
@@ -50,6 +51,8 @@ return static function (Router $r): void {
         // Every screen below needs a signed-in admin.
         $r->group('', ['auth'], static function (Router $r): void {
             $r->get('', [DashboardController::class, 'index']);
+            $r->get('account', [AccountController::class, 'edit']);
+            $r->post('account', [AccountController::class, 'update']);
             // Leads: every role (counsellors work them).
             $r->get('leads', [LeadsController::class, 'index']);
             $r->get('leads/export.csv', [LeadsController::class, 'export']);

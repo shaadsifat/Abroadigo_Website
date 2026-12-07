@@ -278,7 +278,8 @@ final class ImageService
 
         $formats = match ($kind) {
             'social' => ['jpg'],
-            'logo'   => array_merge(self::avifSupported() ? ['avif'] : [], ['webp', 'png']),
+            // No AVIF for logos: its colour subsampling smears thin coloured edges. Lossless WebP + PNG stay pixel-sharp.
+            'logo'   => ['webp', 'png'],
             default  => array_merge(self::avifSupported() ? ['avif'] : [], ['webp']),
         };
 
@@ -350,10 +351,12 @@ final class ImageService
         if (!$set) {
             return null;
         }
+        // Logos (transparent graphics) get no blurred placeholder: it would show through the empty areas as a haze.
+        $isLogo = (self::slots()[$cropKey]['kind'] ?? '') === 'logo' || in_array('png', $set['formats'] ?? [], true);
         $data = $set + [
             'alt' => $alt ?? (string) ($m['alt_text'] ?? ''),
-            'color' => $m['dominant_color'],
-            'lqip' => $m['lqip'],
+            'color' => $isLogo ? null : $m['dominant_color'],
+            'lqip' => $isLogo ? null : $m['lqip'],
             'focal' => [(float) $m['focal_x'], (float) $m['focal_y']],
         ];
         if ($cropKey !== 'free' && ($mob = self::variantSet($id, $cropKey . '-m'))) {

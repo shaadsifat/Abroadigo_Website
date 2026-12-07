@@ -28,6 +28,21 @@ if (!$admin) {
     fwrite(STDERR, "No admin with that email. Admins: $list\n");
     exit(1);
 }
-DB::update('admins', ['password_hash' => Auth::hashPassword($password), 'is_active' => 1], 'id = ?', [(int) $admin['id']]);
+$hash = Auth::hashPassword($password);
+DB::update('admins', ['password_hash' => $hash, 'is_active' => 1], 'id = ?', [(int) $admin['id']]);
+// Same change for the live site: paste this file into phpMyAdmin (SQL tab) on the live database.
+$dir = storage_path('deploy');
+if (!is_dir($dir)) {
+    mkdir($dir, 0775, true);
+}
+file_put_contents($dir . '/fix-admin-login.sql', "-- Paste into phpMyAdmin (SQL tab) on the LIVE database: sets the same password there and clears lockouts.
+"
+    . 'UPDATE admins SET password_hash = ' . DB::pdo()->quote($hash) . ', is_active = 1 WHERE email = ' . DB::pdo()->quote($email) . ";
+"
+    . "DELETE FROM login_attempts;
+DELETE FROM rate_limits;
+");
+echo "Live site: paste storage/deploy/fix-admin-login.sql into phpMyAdmin (SQL tab) on the live database.
+";
 DB::query("DELETE FROM rate_limits WHERE k LIKE 'login:%'");
 echo "Password updated for $email. Sign in at " . rtrim((string) config('app.url'), '/') . '/' . config('app.admin_path', 'admin') . "\n";

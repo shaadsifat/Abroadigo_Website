@@ -21,6 +21,7 @@ use App\Controllers\Admin\CategoriesController;
 use App\Controllers\Admin\AuthorsController;
 use App\Controllers\Admin\TagsController;
 use App\Controllers\Admin\FilesController;
+use App\Controllers\Site\SeoController;
 use App\Controllers\Site\BlogController;
 use App\Controllers\Site\NoticeController;
 use App\Controllers\Site\CollectionController;
@@ -140,6 +141,8 @@ return static function (Router $r): void {
 
     // ---------------------------------------------------------------- Public site
     $r->get('/', [HomeController::class, 'index']);
+    $r->get('/sitemap.xml', [SeoController::class, 'sitemap']);
+    $r->get('/robots.txt', [SeoController::class, 'robots']);
     $r->get('/style-guide', [StyleGuideController::class, 'index']);
     // Forms + small public APIs (no session, no cookies).
     $r->post('/inquiry', [LeadController::class, 'submit']);

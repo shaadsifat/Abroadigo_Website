@@ -28,9 +28,9 @@ $canonical ??= rtrim((string) setting('general.base_url', config('app.url')), '/
 <meta property="og:title" content="<?= e(!empty($ogTitle) ? $ogTitle : $title) ?>">
 <?php if (!empty($ogDescription) || $description !== ''): ?><meta property="og:description" content="<?= e(!empty($ogDescription) ? $ogDescription : $description) ?>"><?php endif; ?>
 <?php if ($ogImage): ?><meta property="og:image" content="<?= e($ogImage) ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><?php endif; ?>
-<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
-<link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="icon" href="/assets/brand/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/assets/brand/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=2">
 <link rel="preload" href="/assets/fonts/PlusJakartaSans-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
